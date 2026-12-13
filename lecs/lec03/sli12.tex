@@ -1,4 +1,6 @@
 \documentclass [xcolor=svgnames, t] {beamer} 
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, patterns, calc}
 \usepackage[utf8]{inputenc}
 \usepackage{booktabs, comment} 
 \usepackage[absolute, overlay]{textpos} 
@@ -100,7 +102,74 @@ donde $\rho$ es la densidad del mercurio. Note que la altura $h$ de la columns e
 \end{block}
 \column{0.5\textwidth}
 \begin{textblock*}{6.5cm}(6.8cm,2.3cm) % {block width} (coords)
-\includegraphics[width=0.9\textwidth]{baro1}
+\begin{textblock*}{6.6cm}(6.4cm,1.55cm) % {block width} (coords)
+\begin{tikzpicture}[
+    scale=0.86,
+    mercurio/.style={fill=cyan!25!gray!35},
+    cota/.style={<->, >={Stealth[length=2.2mm]}, black!80, semithick},
+    punto/.style={fill=red!85!black, circle, inner sep=1.5pt},
+    etiqueta/.style={font=\small, text=black!85}
+]
+
+% 1. Mercurio en el recipiente y en el tubo (relleno continuo)
+\path[mercurio] 
+    (0.3, 1.1) -- (1.35, 1.1) -- (1.35, 5.1) .. controls (1.35, 5.18) and (1.95, 5.18) .. (1.95, 5.1) -- (1.95, 1.1) -- (3.0, 1.1) -- (2.75, 0.0) -- (0.55, 0.0) -- cycle;
+
+% Superficie libre del mercurio en el recipiente y menisco superior
+\draw[black!80, thin] (0.3, 1.1) .. controls (1.0, 1.1) and (1.35, 1.12) .. (1.35, 1.0);
+\draw[black!80, thin] (1.95, 1.0) .. controls (1.95, 1.12) and (2.3, 1.1) .. (3.0, 1.1);
+\draw[black!80, thin] (1.35, 5.1) .. controls (1.35, 5.18) and (1.95, 5.18) .. (1.95, 5.1);
+
+% 2. Paredes del recipiente (trazo grueso)
+\draw[black!85, line width=1.4pt, line join=round] 
+    (0.1, 1.65) -- (0.55, 0.0) -- (2.75, 0.0) -- (3.2, 1.65);
+
+% 3. Tubo invertido de ensayo
+\draw[black!85, thick] 
+    (1.35, 0.65) -- (1.35, 5.75) arc (180:0:0.3) -- (1.95, 0.65);
+
+% 4. Sección transversal A (elipse azul)
+\filldraw[fill=blue!65!cyan!85!black, draw=black!85, thin] (1.65, 3.45) ellipse (0.3 and 0.14);
+\node[etiqueta, right] at (2.02, 3.45) {$A$};
+
+% 5. Puntos B y C y etiqueta Vacuum
+\node[punto] at (1.65, 1.1) {};
+\node[etiqueta, above right] at (1.98, 1.12) {$B$};
+
+\node[punto] at (1.65, 5.15) {};
+\node[etiqueta, right] at (2.02, 5.15) {$C$};
+
+\draw[black!80, thin] (1.8, 5.65) -- (2.25, 6.05);
+\node[etiqueta, right] at (2.22, 6.15) {Vacuum};
+\node[etiqueta] at (1.65, 0.45) {Mercury};
+
+% 6. Cota de altura h izquierda
+\draw[black!70, thin] (0.5, 1.1) -- (1.2, 1.1);
+\draw[black!70, thin] (0.5, 5.15) -- (1.2, 5.15);
+\draw[cota] (0.65, 1.1) -- (0.65, 5.15) node[midway, left, etiqueta] {$h$};
+
+% 7. Diagrama de cuerpo libre de la columna (más separado hacia la derecha)
+\filldraw[mercurio, draw=red!85!black, dashed, thick] (5.15, 1.1) rectangle (5.75, 5.15);
+\node[etiqueta, above] at (5.45, 5.2) {$P \approx 0$};
+
+% Peso W (con espacio suficiente respecto a A y B)
+\node[punto] at (5.45, 3.15) {};
+\draw[-{Stealth[length=2.4mm, width=1.9mm]}, green!60!black, line width=1.5pt] (5.45, 3.15) -- (5.45, 1.85);
+\node[etiqueta, left] at (5.05, 2.5) {$W = \rho g h A$};
+
+% Flechas verdes de Patm en la base
+\foreach \x in {5.22, 5.37, 5.53, 5.68} {
+    \draw[-{Stealth[length=1.8mm, width=1.4mm]}, green!60!black, semithick] (\x, 0.25) -- (\x, 1.05);
+}
+\node[etiqueta, below] at (5.45, 0.25) {$P_{\text{atm}}$};
+
+% 8. Cota de altura h derecha
+\draw[black!70, thin] (5.9, 1.1) -- (6.6, 1.1);
+\draw[black!70, thin] (5.9, 5.15) -- (6.6, 5.15);
+\draw[cota] (6.45, 1.1) -- (6.45, 5.15) node[midway, right, etiqueta] {$h$};
+
+\end{tikzpicture}
+\end{textblock*}
 \end{textblock*}
 \end{columns}
 \end{frame}
@@ -156,7 +225,52 @@ $$
 %\begin{figure}[h]
 %\centering
 \begin{textblock*}{4.5cm}(9.0cm,4.7cm) % {block width} (coords)
-\includegraphics[width=0.6\textwidth]{mano3}
+\begin{textblock*}{4.5cm}(8.7cm,4.55cm) % {block width} (coords)
+\begin{tikzpicture}[
+    scale=0.78,
+    cota/.style={<->, >={Stealth[length=2mm]}, black!80, semithick},
+    etiqueta/.style={font=\footnotesize, text=black!85}
+]
+
+% 1. Capas de los tres fluidos (más anchas para quitar lo compacto)
+% Fluid 3 (inferior - verde)
+\fill[green!55!gray!45] (0, 0) rectangle (3.3, 1.2);
+% Fluid 2 (medio - durazno/naranja claro)
+\fill[orange!65!red!35] (0, 1.2) rectangle (3.3, 2.65);
+% Fluid 1 (superior - azul celeste)
+\fill[cyan!35!blue!20] (0, 2.65) rectangle (3.3, 4.25);
+
+% 2. Paredes azules del recipiente en forma de U abierta
+\draw[cyan!60!blue, line width=3pt, line join=round] 
+    (0, 4.55) -- (0, 0) -- (3.3, 0) -- (3.3, 4.55);
+
+% 3. Símbolo de superficie libre (triángulo invertido y líneas) + Patm
+\draw[black!80, semithick] (2.45, 4.25) -- (2.32, 4.48) -- (2.58, 4.48) -- cycle;
+\draw[black!80, semithick] (2.30, 4.16) -- (2.60, 4.16);
+\draw[black!80, semithick] (2.38, 4.08) -- (2.52, 4.08);
+\node[etiqueta, above left] at (2.28, 4.30) {$P_{\text{atm}}$};
+
+% 4. Etiquetas internas de los fluidos
+\node[etiqueta, right] at (0.18, 3.92) {Fluid 1};
+\node[etiqueta, right] at (0.18, 2.32) {Fluid 2};
+\node[etiqueta, right] at (0.18, 0.88) {Fluid 3};
+
+% 5. Punto 1 en el fondo
+\fill[red!85!black] (1.65, 0.09) circle (2.3pt);
+\node[etiqueta, above] at (1.65, 0.14) {$1$};
+
+% 6. Cotas laterales h1, h2, h3
+\draw[black!75, thin] (3.42, 4.25) -- (3.85, 4.25);
+\draw[black!75, thin] (3.42, 2.65) -- (3.85, 2.65);
+\draw[black!75, thin] (3.42, 1.2) -- (3.85, 1.2);
+\draw[black!75, thin] (3.42, 0.0) -- (3.85, 0.0);
+
+\draw[cota] (3.68, 2.65) -- (3.68, 4.25) node[midway, right, etiqueta] {$h_1$};
+\draw[cota] (3.68, 1.2) -- (3.68, 2.65) node[midway, right, etiqueta] {$h_2$};
+\draw[cota] (3.68, 0.0) -- (3.68, 1.2) node[midway, right, etiqueta] {$h_3$};
+
+\end{tikzpicture}
+\end{textblock*}
 \end{textblock*}
 %\caption{Tres tipos de fluido en reposo de diferente $\rho$ ubicados unos sobre el otro.}
 %\label{mano3}
@@ -182,7 +296,90 @@ P_{rA} = \gamma h
 $$
 \column{0.4\textwidth}
 \begin{textblock*}{5.5cm}(6.0cm,5.3cm) % {block width} (coords)
-\includegraphics[width=1.2\textwidth]{piezo}
+\begin{textblock*}{6.8cm}(5.75cm,4.85cm) % {block width} (coords)
+\begin{tikzpicture}[
+    scale=0.56,
+    fluido/.style={fill=cyan!25!gray!35},
+    cota/.style={<->, >={Stealth[length=1.8mm]}, black!80, semithick},
+    etiqueta/.style={font=\scriptsize, text=black!85}
+]
+
+% ==========================================
+% IZQUIERDA: Vista en perspectiva
+% ==========================================
+% 1. Cilindro de la tubería inclinada
+\fill[fluido] (1.3, 0.95) -- (3.5, 1.8) arc (90:-90:0.4 and 0.72) -- (1.3, -0.45) -- cycle;
+\draw[black!85, semithick] (1.3, 0.95) -- (3.5, 1.8) arc (90:-90:0.4 and 0.72) -- (1.3, -0.45);
+
+% Sección frontal del cilindro
+\filldraw[fill=gray!25, draw=black!85, semithick] (1.3, 0.25) ellipse (0.42 and 0.72);
+\filldraw[fluido, draw=black!85, thin] (1.3, 0.25) ellipse (0.30 and 0.55);
+
+% 2. Piezómetro vertical superior (detrás)
+\fill[white] (2.42, 1.38) -- (2.42, 3.05) -- (2.58, 3.05) -- (2.58, 1.44) -- cycle;
+\fill[fluido] (2.42, 1.38) -- (2.42, 2.55) -- (2.58, 2.55) -- (2.58, 1.44) -- cycle;
+\draw[black!85, semithick] (2.42, 1.38) -- (2.42, 3.05);
+\draw[black!85, semithick] (2.58, 1.44) -- (2.58, 3.05);
+\draw[black!85, thin] (2.5, 3.05) ellipse (0.08 and 0.03);
+\draw[black!85, thin] (2.42, 2.55) -- (2.58, 2.55);
+
+% 3. Piezómetro lateral en L (delante)
+\fill[white] (2.68, 0.75) -- (3.35, 0.45) -- (3.35, 2.45) -- (3.51, 2.45) -- (3.51, 0.35) -- (2.68, 0.60) -- cycle;
+\fill[fluido] (2.68, 0.75) -- (3.35, 0.45) -- (3.35, 1.95) -- (3.51, 1.95) -- (3.51, 0.35) -- (2.68, 0.60) -- cycle;
+\draw[black!85, semithick] (2.68, 0.75) -- (3.35, 0.45) -- (3.35, 2.45);
+\draw[black!85, semithick] (2.68, 0.60) -- (3.51, 0.35) -- (3.51, 2.45);
+\draw[black!85, thin] (3.43, 2.45) ellipse (0.08 and 0.03);
+\draw[black!85, thin] (3.35, 1.95) -- (3.51, 1.95);
+\draw[black!85, thin] (2.68, 0.675) ellipse (0.05 and 0.08);
+
+% Etiquetas y flechas izquierda
+\node[etiqueta, align=left, left] at (0.85, 1.35) {Depósito o\\tubería\\completamente\\lleno de fluido};
+\draw[->, >={Stealth[length=1.6mm]}, black!80, thin] (0.82, 1.15) -- (1.45, 0.92);
+
+\node[etiqueta, below] at (3.65, 0.05) {Piezómetro};
+\draw[->, >={Stealth[length=1.6mm]}, black!80, thin] (3.55, 0.08) -- (3.42, 0.34);
+
+% ==========================================
+% DERECHA: Plano Transversal
+% ==========================================
+\node[etiqueta, above] at (6.45, 3.25) {Plano Transversal};
+
+% 1. Tubo piezométrico superior con graduaciones
+\fill[fluido] (5.82, 1.15) rectangle (5.98, 2.35);
+\draw[black!85, thin] (5.82, 1.15) -- (5.82, 2.8);
+\draw[black!85, thin] (5.98, 1.15) -- (5.98, 2.8);
+\draw[black!85, thin] (5.82, 2.35) -- (5.98, 2.35);
+\foreach \y in {1.35, 1.55, 1.75, 1.95, 2.15} {
+    \draw[black!75, very thin] (5.82, \y) -- (5.89, \y);
+}
+
+% 2. Sección circular de la tubería
+\filldraw[fill=gray!25, draw=black!85, semithick] (5.9, 0.5) circle (0.68);
+\filldraw[fluido, draw=black!85, thin] (5.9, 0.5) circle (0.55);
+
+% 3. Tubo piezométrico lateral en L
+\fill[fluido] (6.44, 0.42) -- (7.32, 0.42) -- (7.32, 2.35) -- (7.16, 2.35) -- (7.16, 0.58) -- (6.44, 0.58) -- cycle;
+\draw[fluido, line width=1.8pt] (6.44, 0.44) -- (6.44, 0.56);
+\draw[black!85, thin] (6.44, 0.58) -- (7.16, 0.58) -- (7.16, 2.65);
+\draw[black!85, thin] (6.44, 0.42) -- (7.32, 0.42) -- (7.32, 2.65);
+
+% Nivel B y flecha Po
+\draw[black!85, semithick] (7.16, 2.35) -- (7.32, 2.35);
+\node[etiqueta, left] at (7.08, 2.35) {$B$};
+\draw[->, >={Stealth[length=1.7mm]}, black!80, semithick] (7.24, 2.98) -- (7.24, 2.45);
+\node[etiqueta, right] at (7.32, 2.88) {$P_o$};
+
+% Punto A en el interior
+\fill[black!85] (5.9, 0.5) circle (1.8pt);
+\node[etiqueta, fill=white, inner sep=1.2pt, left] at (5.82, 0.45) {$A$};
+
+% 4. Cota de altura h desde A hasta B
+\draw[black!75, thin] (7.42, 0.5) -- (7.85, 0.5);
+\draw[black!75, thin] (7.42, 2.35) -- (7.85, 2.35);
+\draw[cota] (7.7, 0.5) -- (7.7, 2.35) node[midway, right, etiqueta] {$h$};
+
+\end{tikzpicture}
+\end{textblock*}
 \end{textblock*}
 % Figura 2.15 (Duarte)
 \end{columns}
@@ -192,8 +389,56 @@ $$
 \begin{columns}
 \column{0.5\textwidth}
 Para el caso en que la presi\'on del liquido es menor que $P_{atm}$ (e.g. cavitaci\'on en tuber\'ias), el tubo piezom\'etrico deber\'a tener la siguiente forma:
-\begin{textblock*}{5.5cm}(0.5cm,4.3cm) % {block width} (coords)
-\includegraphics[width=\textwidth]{mano216}
+\begin{textblock*}{5.8cm}(0.5cm,4.35cm) % {block width} (coords)
+\begin{tikzpicture}[
+    scale=0.78,
+    fluido/.style={fill=cyan!25!gray!35},
+    cota/.style={<->, >={Stealth[length=1.8mm]}, black!80, semithick},
+    etiqueta/.style={font=\footnotesize, text=black!85}
+]
+
+% Título superior
+\node[etiqueta, above] at (2.8, 3.35) {Plano Transversal};
+
+% 1. Fluido interno en la tubería y el tubo en U invertida
+\fill[fluido] (1.6, 1.45) circle (0.95);
+\fill[fluido] (2.48, 1.52) -- (3.32, 1.52) -- (3.32, -0.35) -- (4.15, -0.35) -- (4.15, 0.72) -- (3.92, 0.72) -- (3.92, -0.12) -- (3.10, -0.12) -- (3.10, 1.30) -- (2.48, 1.30) -- cycle;
+
+% 2. Contorno de la tubería circular
+\draw[black!85, semithick] (2.51, 1.53) arc (5:355:0.95);
+% Líneas horizontales suaves de textura de líquido en el depósito
+\foreach \y in {0.75, 0.95, 1.15, 1.35, 1.55, 1.75, 1.95, 2.15} {
+    \pgfmathsetmacro{\dx}{sqrt(max(0, 0.88^2 - (\y - 1.45)^2))}
+    \draw[black!40, very thin] ({1.6 - \dx}, \y) -- ({1.6 + \dx}, \y);
+}
+
+% 3. Contorno del tubo en U abierto a la atmósfera
+\draw[black!85, semithick] (2.51, 1.53) -- (3.32, 1.53) -- (3.32, -0.35) -- (4.15, -0.35) -- (4.15, 2.75);
+\draw[black!85, semithick] (2.51, 1.29) -- (3.10, 1.29) -- (3.10, -0.12) -- (3.92, -0.12) -- (3.92, 2.75);
+
+% Menisco c - c
+\draw[black!85, semithick] (3.92, 0.72) -- (4.15, 0.72);
+\node[etiqueta, left] at (3.88, 0.72) {$c$};
+\node[etiqueta, right] at (4.18, 0.72) {$c$};
+
+% Flecha interna de presión atmosférica Po
+\draw[->, >={Stealth[length=2mm]}, black!80, thick] (4.035, 1.75) -- (4.035, 0.85);
+\node[etiqueta, right] at (4.25, 1.95) {$P_o$};
+
+% Punto A en el centro de la tubería (con fondo limpio)
+\fill[black!85] (1.6, 1.45) circle (2pt);
+\node[etiqueta, fill=white, inner sep=1.5pt, left] at (1.50, 1.40) {$A$};
+
+% Etiqueta inferior izquierda y flecha
+\node[etiqueta, align=left, left] at (0.95, -0.05) {Depósito o\\tubería};
+\draw[->, >={Stealth[length=1.8mm]}, black!80, semithick] (0.55, 0.15) -- (0.98, 0.68);
+
+% 4. Cota de altura h entre el centro A y el menisco c-c
+\draw[black!75, thin] (4.45, 1.45) -- (4.92, 1.45);
+\draw[black!75, thin] (4.45, 0.72) -- (4.92, 0.72);
+\draw[cota] (4.72, 0.72) -- (4.72, 1.45) node[midway, right, etiqueta] {$h$};
+
+\end{tikzpicture}
 \end{textblock*}
 % Figura 2.16 (Duarte)
 \column{0.5\textwidth}
@@ -240,8 +485,67 @@ P_A = P_{atm}+\gamma_{Hg}h - \gamma h_1
 $$
 Note que $P_B = P_C$ (B y C en el mismo plano horiozontal).
 \column{0.5\textwidth}
-\begin{textblock*}{4.5cm}(8.0cm,2.3cm) % {block width} (coords)
-\includegraphics[width=\textwidth]{manome1}
+\begin{textblock*}{5.6cm}(7.45cm,1.95cm) % {block width} (coords)
+\begin{tikzpicture}[
+    scale=0.73,
+    fluidoA/.style={fill=cyan!25!gray!30},
+    mercurio/.style={fill=gray!65!blue!25},
+    cota/.style={<->, >={Stealth[length=1.8mm]}, black!80, semithick},
+    etiqueta/.style={font=\scriptsize, text=black!85}
+]
+
+% 1. Fluido del recipiente (gamma) desde A hasta el menisco B
+\fill[fluidoA] (1.35, 1.45) circle (0.95);
+\fill[fluidoA] (2.25, 1.54) -- (3.12, 1.54) -- (3.12, 0.58) -- (2.92, 0.58) -- (2.92, 1.36) -- (2.25, 1.36) -- cycle;
+
+% 2. Mercurio (gamma_Hg) desde B pasando por el fondo hasta D
+\fill[mercurio] (2.92, 0.58) -- (3.12, 0.58) -- (3.12, -0.32) -- (3.72, -0.32) -- (3.72, 2.38) -- (3.92, 2.38) -- (3.92, -0.50) -- (2.92, -0.50) -- cycle;
+
+% 3. Contorno del recipiente circular A
+\draw[black!85, semithick] (2.28, 1.54) arc (6:354:0.95);
+
+% Punto A en el centro (con recuadro blanco limpio)
+\fill[black!85] (1.35, 1.45) circle (1.8pt);
+\node[etiqueta, fill=white, inner sep=1.3pt, left] at (1.25, 1.45) {$A$};
+
+% Etiqueta gamma y flecha hacia el fluido del recipiente
+\node[etiqueta, below left] at (0.85, 0.35) {$\gamma$};
+\draw[->, >={Stealth[length=1.6mm]}, black!80, semithick] (0.78, 0.32) -- (1.12, 0.72);
+
+% 4. Contorno del tubo en U abierto
+\draw[black!85, semithick] (2.28, 1.54) -- (3.12, 1.54) -- (3.12, -0.32) -- (3.72, -0.32) -- (3.72, 2.95);
+\draw[black!85, semithick] (2.28, 1.36) -- (2.92, 1.36) -- (2.92, -0.50) -- (3.92, -0.50) -- (3.92, 2.95);
+
+% Meniscos B y D
+\draw[black!85, semithick] (2.92, 0.58) -- (3.12, 0.58);
+\node[etiqueta, left] at (2.86, 0.62) {$B$};
+
+\draw[black!85, semithick] (3.72, 2.38) -- (3.92, 2.38);
+\node[etiqueta, left] at (3.66, 2.38) {$D$};
+
+% Punto C en la rama derecha al mismo nivel que B
+\node[etiqueta, left] at (3.68, 0.68) {$C$};
+
+% Flecha de presión atmosférica Po en la boca superior
+\draw[->, >={Stealth[length=1.7mm]}, black!80, semithick] (3.82, 2.92) -- (3.82, 2.45);
+\node[etiqueta, right] at (3.98, 2.82) {$P_o$};
+
+% Etiqueta gamma_Hg y flecha hacia el mercurio inferior
+\node[etiqueta, right] at (4.22, -0.35) {$\gamma_{Hg}$};
+\draw[->, >={Stealth[length=1.6mm]}, black!80, semithick] (4.20, -0.35) -- (3.78, -0.41);
+
+% 5. Líneas de referencia horizontales y cotas h1 y h
+\draw[black!75, thin, dashed] (3.18, 1.45) -- (4.55, 1.45);
+\draw[black!75, thin, dashed] (3.12, 0.58) -- (5.15, 0.58);
+\draw[black!75, thin, dashed] (3.95, 2.38) -- (5.15, 2.38);
+
+% Cota h1 (entre nivel de A y menisco B)
+\draw[cota] (4.42, 0.58) -- (4.42, 1.45) node[midway, right, etiqueta] {$h_1$};
+
+% Cota h (entre nivel B-C y menisco D)
+\draw[cota] (5.00, 0.58) -- (5.00, 2.38) node[midway, right, etiqueta] {$h$};
+
+\end{tikzpicture}
 \end{textblock*}
 %Figura 2.17 (Duarte)
 \end{columns}
@@ -254,8 +558,66 @@ P_A = P_{atm}-\gamma_{Hg}h - \gamma h_1
 $$
 Note que $P_D = P_{atm}$ y que $P_C = P_D$.
 \column{0.5\textwidth}
-\begin{textblock*}{4.5cm}(8.0cm,5.3cm) % {block width} (coords)
-\includegraphics[width=\textwidth]{mano218}
+\begin{textblock*}{5.6cm}(7.45cm,5.15cm) % {block width} (coords)
+\begin{tikzpicture}[
+    scale=0.73,
+    fluidoA/.style={fill=cyan!25!gray!30},
+    mercurio/.style={fill=gray!65!blue!25},
+    cota/.style={<->, >={Stealth[length=1.8mm]}, black!80, semithick},
+    etiqueta/.style={font=\scriptsize, text=black!85}
+]
+
+% 1. Fluido del recipiente (gamma) desde A hasta el menisco superior (nivel B implícito)
+\fill[fluidoA] (1.35, 1.45) circle (0.95);
+\fill[fluidoA] (2.25, 1.54) -- (3.12, 1.54) -- (3.12, 1.05) -- (2.92, 1.05) -- (2.92, 1.36) -- (2.25, 1.36) -- cycle;
+
+% 2. Mercurio (gamma_Hg) desde el menisco izquierdo (y=1.05) pasando por el fondo hasta D (y=0.35)
+\fill[mercurio] (2.92, 1.05) -- (3.12, 1.05) -- (3.12, -0.32) -- (3.72, -0.32) -- (3.72, 0.35) -- (3.92, 0.35) -- (3.92, -0.50) -- (2.92, -0.50) -- cycle;
+
+% 3. Contorno del recipiente circular A
+\draw[black!85, semithick] (2.28, 1.54) arc (6:354:0.95);
+
+% Punto A en el centro (con recuadro blanco limpio)
+\fill[black!85] (1.35, 1.45) circle (1.8pt);
+\node[etiqueta, fill=white, inner sep=1.3pt, left] at (1.25, 1.45) {$A$};
+
+% Etiqueta gamma y flecha hacia el fluido del recipiente
+\node[etiqueta, below left] at (0.85, 0.35) {$\gamma$};
+\draw[->, >={Stealth[length=1.6mm]}, black!80, semithick] (0.78, 0.32) -- (1.12, 0.72);
+
+% 4. Contorno del tubo en U abierto
+\draw[black!85, semithick] (2.28, 1.54) -- (3.12, 1.54) -- (3.12, -0.32) -- (3.72, -0.32) -- (3.72, 2.75);
+\draw[black!85, semithick] (2.28, 1.36) -- (2.92, 1.36) -- (2.92, -0.50) -- (3.92, -0.50) -- (3.92, 2.75);
+
+% Menisco izquierdo y punto C (a la misma altura que el menisco derecho D)
+\draw[black!85, semithick] (2.92, 1.05) -- (3.12, 1.05);
+\node[etiqueta, left] at (2.86, 0.35) {$C$};
+
+% Menisco derecho D y flecha que lo señala
+\draw[black!85, semithick] (3.72, 0.35) -- (3.92, 0.35);
+\node[etiqueta, right] at (4.15, 0.18) {$D$};
+\draw[->, >={Stealth[length=1.5mm]}, black!80, thin] (4.15, 0.22) -- (3.95, 0.33);
+
+% Flecha de presión atmosférica Po en la rama derecha
+\draw[->, >={Stealth[length=1.7mm]}, black!80, semithick] (3.82, 2.55) -- (3.82, 1.95);
+\node[etiqueta, right] at (3.98, 2.35) {$P_o$};
+
+% Etiqueta gamma_Hg y flecha hacia el mercurio inferior
+\node[etiqueta, right] at (4.22, -0.35) {$\gamma_{Hg}$};
+\draw[->, >={Stealth[length=1.6mm]}, black!80, semithick] (4.20, -0.35) -- (3.78, -0.41);
+
+% 5. Líneas de referencia horizontales y cotas h1 y h
+\draw[black!75, thin, dashed] (3.18, 1.45) -- (4.65, 1.45);
+\draw[black!75, thin, dashed] (3.12, 1.05) -- (4.65, 1.05);
+\draw[black!75, thin, dashed] (3.92, 0.35) -- (4.85, 0.35);
+
+% Cota h1 (entre el eje de A y el menisco superior del mercurio)
+\draw[cota] (4.45, 1.05) -- (4.45, 1.45) node[midway, right, etiqueta] {$h_1$};
+
+% Cota h (entre el menisco izquierdo y el nivel C-D)
+\draw[cota] (4.45, 0.35) -- (4.45, 1.05) node[midway, right, etiqueta] {$h$};
+
+\end{tikzpicture}
 \end{textblock*}
 %Figura 2.18 (Duarte)
 \end{columns}
@@ -270,8 +632,75 @@ Note que $P_D = P_{atm}$ y que $P_C = P_D$.
 \column{0.6\textwidth}
 Estos dispositivos, como su nombre lo indica, se utilizan para determinar diferencias de presi\'on en donde el(los) $\gamma$ de los liquidos deben ser mayores al $\gamma$ del sistema e inmisibles. Para establecer la presi\'on entre A y E, se procede siguiendo los siguientes pasos
 \column{0.4\textwidth}
-\begin{textblock*}{4.5cm}(7.7cm,1.0cm) % {block width} (coords)
-\includegraphics[width=\textwidth]{manome2}
+\begin{textblock*}{4.6cm}(7.6cm,1.1cm) % {block width} (coords)
+\begin{tikzpicture}[
+    scale=0.58,
+    fluido1/.style={fill=cyan!25!gray!28},
+    fluido2/.style={fill=blue!45!gray!65},
+    fluidom/.style={fill=gray!65!blue!35},
+    cota/.style={<->, >={Stealth[length=1.7mm]}, black!80, semithick},
+    etiqueta/.style={font=\scriptsize, text=black!85}
+]
+
+% 1. Fluido 1 (gamma_1): recipiente circular A y tramo hasta menisco izquierdo (y=2.25)
+\fill[fluido1] (1.1, 3.2) circle (0.85);
+\fill[fluido1] (1.92, 3.29) -- (2.92, 3.29) -- (2.92, 2.25) -- (2.74, 2.25) -- (2.74, 3.11) -- (1.92, 3.11) -- cycle;
+
+% 2. Fluido manométrico (gamma_m): desde y=2.25 en rama izq hasta y=1.15 en rama der
+\fill[fluidom] (2.74, 2.25) -- (2.92, 2.25) -- (2.92, 0.35) -- (5.12, 0.35) -- (5.12, 1.15) -- (5.30, 1.15) -- (5.30, 0.17) -- (2.74, 0.17) -- cycle;
+
+% 3. Fluido 2 (gamma_2): tanque rectangular E y tramo hasta menisco derecho (y=1.15)
+\fill[fluido2] (6.15, 1.55) rectangle (7.45, 2.65);
+\fill[fluido2] (5.12, 1.15) -- (5.30, 1.15) -- (5.30, 2.02) -- (6.15, 2.02) -- (6.15, 2.20) -- (5.12, 2.20) -- cycle;
+
+% 4. Contornos de los recipientes y tuberías
+% Recipiente circular A
+\draw[black!85, semithick] (1.93, 3.29) arc (6:354:0.85);
+\fill[black!85] (1.1, 3.2) circle (1.8pt);
+\node[etiqueta, fill=white, inner sep=1.3pt, left] at (1.02, 3.2) {$A$};
+\draw[->, >={Stealth[length=1.5mm]}, black!80, thin] (1.1, 3.95) -- (1.1, 3.28);
+
+% Etiqueta gamma_1
+\node[etiqueta, below left] at (0.62, 2.15) {$\gamma_1$};
+\draw[->, >={Stealth[length=1.6mm]}, black!80, semithick] (0.58, 2.22) -- (0.85, 2.58);
+
+% Recipiente rectangular E
+\draw[black!85, semithick] (6.15, 2.20) -- (6.15, 2.65) -- (7.45, 2.65) -- (7.45, 1.55) -- (6.15, 1.55) -- (6.15, 2.02);
+\node[etiqueta, fill=white, inner sep=1.8pt] at (6.95, 2.1) {$E$};
+
+% Etiqueta gamma_2
+\node[etiqueta, below] at (6.85, 1.05) {$\gamma_2$};
+\draw[->, >={Stealth[length=1.6mm]}, black!80, semithick] (6.65, 1.15) -- (6.65, 1.52);
+
+% Tubo en U conectando A y E
+\draw[black!85, semithick] (1.93, 3.29) -- (2.92, 3.29) -- (2.92, 0.35) -- (5.12, 0.35) -- (5.12, 2.20) -- (6.15, 2.20);
+\draw[black!85, semithick] (1.93, 3.11) -- (2.74, 3.11) -- (2.74, 0.17) -- (5.30, 0.17) -- (5.30, 2.02) -- (6.15, 2.02);
+
+% Meniscos de separación
+\draw[black!85, semithick] (2.74, 2.25) -- (2.92, 2.25);
+\draw[black!85, semithick] (5.12, 1.15) -- (5.30, 1.15);
+
+% Etiqueta gamma_m y flecha
+\node[etiqueta, right] at (5.68, 0.05) {$\gamma_m$};
+\draw[->, >={Stealth[length=1.6mm]}, black!80, semithick] (5.65, 0.08) -- (5.24, 0.25);
+
+% 5. Cotas h1, h2 y h3
+% Líneas auxiliares
+\draw[black!75, thin] (3.02, 3.2) -- (3.42, 3.2);
+\draw[black!75, thin] (3.02, 2.25) -- (3.42, 2.25);
+\draw[black!75, thin, dashed] (2.95, 1.15) -- (5.05, 1.15);
+\draw[black!75, thin] (4.42, 2.11) -- (5.05, 2.11);
+
+% Cota h1 (eje de A a menisco izquierdo)
+\draw[cota] (3.25, 2.25) -- (3.25, 3.2) node[midway, right, etiqueta] {$h_1$};
+
+% Cota h2 (menisco izquierdo a nivel del menisco derecho)
+\draw[cota] (3.25, 1.15) -- (3.25, 2.25) node[midway, right, etiqueta] {$h_2$};
+
+% Cota h3 (eje de E a menisco derecho)
+\draw[cota] (4.58, 1.15) -- (4.58, 2.11) node[midway, right, etiqueta] {$h_3$};
+
+\end{tikzpicture}
 \end{textblock*}
 %Figura 2.19 (Duarte)
 \end{columns}
@@ -296,8 +725,75 @@ $$
 \frac{P_A - P_E}{\gamma_{H_2 O}} = \frac{\gamma_2 h_3 - \gamma_1 h_1 - \gamma_m h_2}{\gamma_{H_2 O}} = S_2 h_3 - S_1 h_1 - S_m h_2
 $$
 \column{0.4\textwidth}
-\begin{textblock*}{5.0cm}(7.5cm,1.8cm) % {block width} (coords)
-\includegraphics[width=\textwidth]{manome2}
+\begin{textblock*}{5.5cm}(7.15cm,1.55cm) % {block width} (coords)
+\begin{tikzpicture}[
+    scale=0.68,
+    fluido1/.style={fill=cyan!25!gray!28},
+    fluido2/.style={fill=blue!45!gray!65},
+    fluidom/.style={fill=gray!65!blue!35},
+    cota/.style={<->, >={Stealth[length=1.7mm]}, black!80, semithick},
+    etiqueta/.style={font=\scriptsize, text=black!85}
+]
+
+% 1. Fluido 1 (gamma_1): recipiente circular A y tramo hasta menisco izquierdo (y=2.25)
+\fill[fluido1] (1.1, 3.2) circle (0.85);
+\fill[fluido1] (1.92, 3.29) -- (2.92, 3.29) -- (2.92, 2.25) -- (2.74, 2.25) -- (2.74, 3.11) -- (1.92, 3.11) -- cycle;
+
+% 2. Fluido manométrico (gamma_m): desde y=2.25 en rama izq hasta y=1.15 en rama der
+\fill[fluidom] (2.74, 2.25) -- (2.92, 2.25) -- (2.92, 0.35) -- (5.12, 0.35) -- (5.12, 1.15) -- (5.30, 1.15) -- (5.30, 0.17) -- (2.74, 0.17) -- cycle;
+
+% 3. Fluido 2 (gamma_2): tanque rectangular E y tramo hasta menisco derecho (y=1.15)
+\fill[fluido2] (6.15, 1.55) rectangle (7.45, 2.65);
+\fill[fluido2] (5.12, 1.15) -- (5.30, 1.15) -- (5.30, 2.02) -- (6.15, 2.02) -- (6.15, 2.20) -- (5.12, 2.20) -- cycle;
+
+% 4. Contornos de los recipientes y tuberías
+% Recipiente circular A
+\draw[black!85, semithick] (1.93, 3.29) arc (6:354:0.85);
+\fill[black!85] (1.1, 3.2) circle (1.8pt);
+\node[etiqueta, fill=white, inner sep=1.3pt, left] at (1.02, 3.2) {$A$};
+\draw[->, >={Stealth[length=1.5mm]}, black!80, thin] (1.1, 3.95) -- (1.1, 3.28);
+
+% Etiqueta gamma_1
+\node[etiqueta, below left] at (0.62, 2.15) {$\gamma_1$};
+\draw[->, >={Stealth[length=1.6mm]}, black!80, semithick] (0.58, 2.22) -- (0.85, 2.58);
+
+% Recipiente rectangular E
+\draw[black!85, semithick] (6.15, 2.20) -- (6.15, 2.65) -- (7.45, 2.65) -- (7.45, 1.55) -- (6.15, 1.55) -- (6.15, 2.02);
+\node[etiqueta, fill=white, inner sep=1.8pt] at (6.95, 2.1) {$E$};
+
+% Etiqueta gamma_2
+\node[etiqueta, below] at (6.85, 1.05) {$\gamma_2$};
+\draw[->, >={Stealth[length=1.6mm]}, black!80, semithick] (6.65, 1.15) -- (6.65, 1.52);
+
+% Tubo en U conectando A y E
+\draw[black!85, semithick] (1.93, 3.29) -- (2.92, 3.29) -- (2.92, 0.35) -- (5.12, 0.35) -- (5.12, 2.20) -- (6.15, 2.20);
+\draw[black!85, semithick] (1.93, 3.11) -- (2.74, 3.11) -- (2.74, 0.17) -- (5.30, 0.17) -- (5.30, 2.02) -- (6.15, 2.02);
+
+% Meniscos de separación
+\draw[black!85, semithick] (2.74, 2.25) -- (2.92, 2.25);
+\draw[black!85, semithick] (5.12, 1.15) -- (5.30, 1.15);
+
+% Etiqueta gamma_m y flecha
+\node[etiqueta, right] at (5.68, 0.05) {$\gamma_m$};
+\draw[->, >={Stealth[length=1.6mm]}, black!80, semithick] (5.65, 0.08) -- (5.24, 0.25);
+
+% 5. Cotas h1, h2 y h3
+% Líneas auxiliares
+\draw[black!75, thin] (3.02, 3.2) -- (3.42, 3.2);
+\draw[black!75, thin] (3.02, 2.25) -- (3.42, 2.25);
+\draw[black!75, thin, dashed] (2.95, 1.15) -- (5.05, 1.15);
+\draw[black!75, thin] (4.42, 2.11) -- (5.05, 2.11);
+
+% Cota h1 (eje de A a menisco izquierdo)
+\draw[cota] (3.25, 2.25) -- (3.25, 3.2) node[midway, right, etiqueta] {$h_1$};
+
+% Cota h2 (menisco izquierdo a nivel del menisco derecho)
+\draw[cota] (3.25, 1.15) -- (3.25, 2.25) node[midway, right, etiqueta] {$h_2$};
+
+% Cota h3 (eje de E a menisco derecho)
+\draw[cota] (4.58, 1.15) -- (4.58, 2.11) node[midway, right, etiqueta] {$h_3$};
+
+\end{tikzpicture}
 \end{textblock*}
 %Figura 2.19 (Duarte)
 \end{columns}
@@ -320,8 +816,74 @@ P_1 + \gamma_1 (a+h) - \gamma_2 h - \gamma_1 a = P_2
 $$
 \vspace{0.5cm}
 \column{0.4\textwidth}
-\begin{textblock*}{4.5cm}(8cm,1cm) % {block width} (coords)
-\includegraphics[width=\textwidth]{mano4}
+\begin{textblock*}{4.9cm}(7.65cm,1.50cm) % {block width} (coords)
+\begin{tikzpicture}[
+    scale=0.62,
+    fluido1/.style={fill=cyan!22!white},
+    fluido2/.style={fill=orange!75!red!85},
+    tuberia/.style={draw=blue!65!black, line width=1.6pt},
+    cota/.style={<->, >={Stealth[length=1.7mm]}, black!80, semithick},
+    etiqueta/.style={font=\scriptsize, text=black!85}
+]
+
+% 1. Fluido 1 (rho_1) en la tubería principal (alargada a la izquierda para dar aire a "Fluid")
+\fill[fluido1] (-0.55, 3.35) rectangle (6.65, 4.95);
+% Rama izquierda (desde toma 1 hasta menisco A en y=1.35)
+\fill[fluido1] (1.02, 3.35) -- (1.02, 2.75) -- (4.05, 2.22) -- (4.05, 1.35) -- (4.27, 1.35) -- (4.27, 2.38) -- (1.24, 2.91) -- (1.24, 3.35) -- cycle;
+% Rama derecha (desde toma 2 hasta menisco superior en y=2.35)
+\fill[fluido1] (5.13, 3.35) rectangle (5.35, 2.35);
+
+% 2. Fluido manométrico 2 (rho_2) en la curva inferior en U (de y=1.35 a y=2.35)
+\fill[fluido2] (4.05, 1.35) -- (4.05, 1.15) arc (180:360:0.65 and 0.65) -- (5.35, 2.35) -- (5.13, 2.35) -- (5.13, 1.15) arc (360:180:0.43 and 0.43) -- (4.27, 1.35) -- cycle;
+
+% 3. Paredes de la tubería principal
+\draw[tuberia] (-0.55, 4.95) -- (6.65, 4.95);
+\draw[tuberia] (-0.55, 3.35) -- (1.02, 3.35);
+\draw[tuberia] (1.24, 3.35) -- (5.13, 3.35);
+\draw[tuberia] (5.35, 3.35) -- (6.65, 3.35);
+
+% 4. Paredes del tubo manométrico en U
+% Pared exterior
+\draw[tuberia] (1.02, 3.35) -- (1.02, 2.75) -- (4.05, 2.22) -- (4.05, 1.15) arc (180:360:0.65 and 0.65) -- (5.35, 3.35);
+% Pared interior
+\draw[tuberia] (1.24, 3.35) -- (1.24, 2.91) -- (4.27, 2.38) -- (4.27, 1.15) arc (180:360:0.43 and 0.43) -- (5.13, 3.35);
+
+% Meniscos de separación
+\draw[black!85, thin] (4.05, 1.35) -- (4.27, 1.35);
+\draw[black!85, thin] (5.13, 2.35) -- (5.35, 2.35);
+
+% 5. Recuadro discontinuo rojo ("A flow section or flow device")
+\draw[red!80!black, dashed, thick] (1.28, 3.55) rectangle (5.15, 4.75);
+\node[etiqueta, align=center, above] at (3.65, 5.15) {A flow section\\or flow device};
+\draw[->, >={Stealth[length=1.6mm]}, black!80, semithick] (2.75, 5.45) to[bend right=22] (2.35, 4.65);
+
+% 6. Flujo (con espacio holgado) y puntos 1 y 2
+\node[etiqueta, above] at (0.15, 4.42) {Fluid};
+\draw[->, >={Stealth[length=1.8mm]}, blue!65!black, thick] (-0.32, 4.35) -- (0.62, 4.35);
+\draw[->, >={Stealth[length=1.8mm]}, blue!65!black, thick] (5.65, 4.35) -- (6.45, 4.35);
+
+\node[draw=black!85, circle, fill=white, inner sep=1.2pt, etiqueta] at (0.85, 3.72) {$1$};
+\node[draw=black!85, circle, fill=white, inner sep=1.2pt, etiqueta] at (5.58, 3.72) {$2$};
+
+% 7. Etiquetas rho_1, rho_2, A y B
+\node[etiqueta, below left] at (2.25, 1.95) {$\rho_1$};
+\draw[->, >={Stealth[length=1.6mm]}, black!80, semithick] (2.12, 1.98) to[bend left=22] (2.68, 2.55);
+
+\node[etiqueta, left] at (3.65, 0.65) {$\rho_2$};
+\draw[->, >={Stealth[length=1.6mm]}, black!80, semithick] (3.68, 0.65) to[bend right=15] (4.35, 0.72);
+
+\node[etiqueta, left] at (3.98, 1.35) {$A$};
+\node[etiqueta, right] at (5.42, 1.35) {$B$};
+
+% 8. Cotas a y h entre los meniscos
+\draw[black!75, thin] (4.42, 3.35) -- (4.88, 3.35);
+\draw[black!75, thin] (4.42, 2.35) -- (5.05, 2.35);
+\draw[black!75, thin] (4.42, 1.35) -- (4.88, 1.35);
+
+\draw[cota] (4.68, 2.35) -- (4.68, 3.35) node[midway, fill=white, inner sep=1pt, etiqueta] {$a$};
+\draw[cota] (4.68, 1.35) -- (4.68, 2.35) node[midway, fill=white, inner sep=1pt, etiqueta] {$h$};
+
+\end{tikzpicture}
 \end{textblock*}
 \end{columns}
 Note que los puntos a una distancia $a$ tienen una misma presi\'on por estar al mismo nivel en el manometro, simplificando:
@@ -337,8 +899,99 @@ Si el fluido que fluye a lo largo de la tuberia es gas, $\gamma_1 \ll \gamma_2$ 
 \column{0.6\textwidth}
 Cuando la diferencia de presi\'on es apreciable, se pueden usar man\'ometros diferenciales con diferentes l\'iquidos como se muestra en la figura. Siguiendo el procedimiento anterior, la suma de presiones es:
 \column{0.4\textwidth}
-\begin{textblock*}{7.5cm}(7.5cm,1.0cm) % {block width} (coords)
-\includegraphics[width=0.7\textwidth]{manome3}
+\begin{textblock*}{5.2cm}(7.45cm,1.35cm) % {block width} (coords)
+\begin{tikzpicture}[
+    scale=0.55,
+    fluido1/.style={fill=cyan!25!gray!28},
+    fluidom1/.style={fill=gray!68!blue!35},
+    fluidom2/.style={fill=cyan!15!gray!18},
+    fluidom3/.style={fill=blue!45!gray!60},
+    cota/.style={<->, >={Stealth[length=1.6mm]}, black!80, semithick},
+    etiqueta/.style={font=\scriptsize, text=black!85}
+]
+
+% ==========================================
+% 1. RELLENOS DE LOS 4 FLUIDOS (de izquierda a derecha)
+% ==========================================
+% Fluido 1 (gamma_1): recipiente A hasta menisco 1 (x=2.75..2.91, y=1.35)
+\fill[fluido1] (1.05, 3.25) circle (0.85);
+\fill[fluido1] (1.85, 3.33) -- (2.91, 3.33) -- (2.91, 1.35) -- (2.75, 1.35) -- (2.75, 3.17) -- (1.85, 3.17) -- cycle;
+
+% Fluido manométrico 1 (gamma_m1): desde y=1.35 en rama 1, baja al fondo (y=0.35), sube hasta y=3.25 en rama 2
+\fill[fluidom1] (2.75, 1.35) -- (2.91, 1.35) -- (2.91, 0.51) -- (3.75, 0.51) -- (3.75, 3.25) -- (3.91, 3.25) -- (3.91, 0.35) -- (2.75, 0.35) -- cycle;
+
+% Fluido manométrico 2 (gamma_m2): desde y=3.25 en rama 2, sube al puente superior (y=4.35), baja hasta y=1.95 en rama 3
+\fill[fluidom2] (3.75, 3.25) -- (3.91, 3.25) -- (3.91, 4.19) -- (4.75, 4.19) -- (4.75, 1.95) -- (4.91, 1.95) -- (4.91, 4.35) -- (3.75, 4.35) -- cycle;
+
+% Fluido manométrico 3 / Fluido 2 (gamma_m3 y gamma_2): desde y=1.95 en rama 3, baja al fondo (y=0.35), sube a rama 4 y llena B
+\fill[fluidom3] (4.75, 1.95) -- (4.91, 1.95) -- (4.91, 0.51) -- (5.75, 0.51) -- (5.75, 3.18) -- (6.65, 3.18) -- (6.65, 3.02) -- (5.91, 3.02) -- (5.91, 0.35) -- (4.75, 0.35) -- cycle;
+\fill[fluidom3] (6.65, 2.55) rectangle (7.95, 3.65);
+
+% ==========================================
+% 2. CONTORNOS DE RECIPIENTES Y SERPENTÍN
+% ==========================================
+% Recipiente circular A
+\draw[black!85, semithick] (1.88, 3.33) arc (6:354:0.85);
+\fill[black!85] (1.05, 3.25) circle (1.7pt);
+\node[etiqueta, fill=white, inner sep=1.2pt, left] at (0.96, 3.25) {$A$};
+
+% Etiqueta gamma_1
+\node[etiqueta, below left] at (0.55, 2.25) {$\gamma_1$};
+\draw[->, >={Stealth[length=1.5mm]}, black!80, semithick] (0.52, 2.30) -- (0.82, 2.65);
+
+% Recipiente rectangular B
+\draw[black!85, semithick] (6.65, 3.18) -- (6.65, 3.65) -- (7.95, 3.65) -- (7.95, 2.55) -- (6.65, 2.55) -- (6.65, 3.02);
+\fill[black!85] (7.12, 3.10) circle (1.7pt);
+\node[etiqueta, fill=white, inner sep=1.5pt, right] at (7.22, 3.10) {$B$};
+
+% Etiqueta gamma_2
+\node[etiqueta, below right] at (7.35, 2.15) {$\gamma_2$};
+\draw[->, >={Stealth[length=1.5mm]}, black!80, semithick] (7.38, 2.20) -- (7.05, 2.58);
+
+% Tubería en serpentín (4 columnas verticales)
+\draw[black!85, semithick] (1.88, 3.33) -- (2.91, 3.33) -- (2.91, 0.51) -- (3.75, 0.51) -- (3.75, 4.35) -- (4.91, 4.35) -- (4.91, 0.51) -- (5.75, 0.51) -- (5.75, 3.18) -- (6.65, 3.18);
+\draw[black!85, semithick] (1.88, 3.17) -- (2.75, 3.17) -- (2.75, 0.35) -- (3.91, 0.35) -- (3.91, 4.19) -- (4.75, 4.19) -- (4.75, 0.35) -- (5.91, 0.35) -- (5.91, 3.02) -- (6.65, 3.02);
+
+% Meniscos de separación entre fluidos
+\draw[black!85, semithick] (2.75, 1.35) -- (2.91, 1.35);
+\draw[black!85, semithick] (3.75, 3.25) -- (3.91, 3.25);
+\draw[black!85, semithick] (4.75, 1.95) -- (4.91, 1.95);
+
+% ==========================================
+% 3. ETIQUETAS DE FLUIDOS MANOMÉTRICOS
+% ==========================================
+\node[etiqueta, below left] at (2.85, -0.05) {$\gamma_{m1}$};
+\draw[->, >={Stealth[length=1.5mm]}, black!80, semithick] (2.82, 0.0) -- (3.22, 0.38);
+
+\node[etiqueta, above] at (4.15, 4.65) {$\gamma_{m2}$};
+\draw[->, >={Stealth[length=1.5mm]}, black!80, semithick] (4.35, 4.72) -- (4.15, 4.32);
+
+\node[etiqueta, below right] at (5.65, -0.05) {$\gamma_{m3}$};
+\draw[->, >={Stealth[length=1.5mm]}, black!80, semithick] (5.68, 0.0) -- (5.38, 0.38);
+
+% ==========================================
+% 4. COTAS h1, h2, h3, h4 y h5
+% ==========================================
+% Líneas auxiliares horizontales
+\draw[black!75, thin, dashed] (2.05, 1.35) -- (2.72, 1.35);
+\draw[black!75, thin] (5.00, 3.10) -- (5.55, 3.10);
+\draw[black!75, thin] (5.00, 2.55) -- (5.55, 2.55);
+\draw[black!75, thin] (5.00, 1.95) -- (5.55, 1.95);
+
+% Cota h1 (eje de A a menisco 1, a la izquierda de rama 1)
+\draw[cota] (2.32, 1.35) -- (2.32, 3.25) node[midway, fill=white, inner sep=1pt, etiqueta] {$h_1$};
+
+% Cota h2 (menisco 1 a menisco 2, entre rama 1 y rama 2)
+\draw[cota] (3.33, 1.35) -- (3.33, 3.25) node[midway, fill=white, inner sep=1pt, etiqueta] {$h_2$};
+
+% Cota h3 (menisco 2 a menisco 3, entre rama 2 y rama 3)
+\draw[cota] (4.33, 1.95) -- (4.33, 3.25) node[midway, fill=white, inner sep=1pt, etiqueta] {$h_3$};
+
+% Cotas h4 y h5 (entre rama 3 y rama 4)
+\draw[cota] (5.33, 1.95) -- (5.33, 2.55) node[midway, fill=white, inner sep=0.8pt, etiqueta] {$h_4$};
+\draw[cota] (5.33, 2.55) -- (5.33, 3.10) node[midway, fill=white, inner sep=0.8pt, etiqueta] {$h_5$};
+
+\end{tikzpicture}
 \end{textblock*}
 %Figura 2.20 (Duarte)
 \end{columns}

@@ -1,4 +1,6 @@
 \documentclass [xcolor=svgnames, t] {beamer} 
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,calc}
 \usepackage[utf8]{inputenc}
 \usepackage{booktabs, comment} 
 \usepackage[absolute, overlay]{textpos} 
@@ -88,15 +90,169 @@ Necesaria en la estimaci\'on de fuerzas sobre estructuras hidr\'aulicas curvas c
 \item compuertas radiales
 \item cara superior tipo par\'abola en presas
 \end{itemize}
-\begin{textblock*}{10.5cm}(1.0cm,4.3cm) % {block width} (coords)
-\includegraphics[width=\textwidth]{curb1}
+\begin{textblock*}{11.2cm}(0.8cm,4.45cm) % {block width} (coords)
+\begin{tikzpicture}[
+    scale=0.82,
+    agua/.style={fill=cyan!18!white},
+    concreto/.style={fill=gray!35, pattern=north east lines, pattern color=gray!65},
+    suelo/.style={line width=1.6pt, black!85},
+    estructura/.style={line width=1.3pt, black!85},
+    etiqueta/.style={font=\scriptsize\bfseries, text=black!85, align=center}
+]
+
+% ==========================================
+% 1. COMPUERTA TIPO TAMBOR
+% ==========================================
+\begin{scope}[shift={(0,0)}]
+    % Agua a la izquierda del tambor y del vástago
+    \fill[agua] (0.0, 0.0) -- (1.85, 0.0) arc (-90:-270:0.75) -- (1.85, 2.25) -- (0.0, 2.25) -- cycle;
+    % Superficie libre y triángulo invertido
+    \draw[black!80, semithick] (0.0, 2.25) -- (1.85, 2.25);
+    \draw[black!85, semithick, fill=white] (0.75, 2.38) -- (0.95, 2.38) -- (0.85, 2.25) -- cycle;
+    \draw[black!70, thin] (0.45, 2.02) -- (1.15, 2.02);
+    \draw[black!70, thin] (0.25, 1.78) -- (0.85, 1.78);
+    \draw[black!70, thin] (0.15, 1.52) -- (0.95, 1.52);
+    \draw[black!70, thin] (0.35, 1.15) -- (0.88, 1.15);
+    \draw[black!70, thin] (0.25, 0.85) -- (0.92, 0.85);
+    \draw[black!70, thin] (0.55, 0.55) -- (1.02, 0.55);
+
+    % Fondo
+    \draw[suelo] (0.0, 0.0) -- (3.35, 0.0);
+
+    % Tambor circular y vástago vertical
+    \draw[estructura, fill=white] (1.85, 0.75) circle (0.75);
+    \draw[estructura, fill=white] (1.79, 1.50) rectangle (1.91, 2.55);
+
+    \node[etiqueta] at (1.7, -0.45) {Compuerta tipo tambor};
+\end{scope}
+
+% ==========================================
+% 2. COMPUERTA TIPO RADIAL
+% ==========================================
+\begin{scope}[shift={(4.65,0)}]
+    % Agua a la izquierda de la base y de la compuerta curva
+    \fill[agua] (0.0, 0.0) -- (1.35, 0.0) -- (1.55, 0.85) arc (175:115:1.45) -- (0.0, 2.08) -- cycle;
+    % Superficie libre y triángulo invertido
+    \draw[black!80, semithick] (0.0, 2.08) -- (2.15, 2.08);
+    \draw[black!85, semithick, fill=white] (0.45, 2.21) -- (0.65, 2.21) -- (0.55, 2.08) -- cycle;
+    \draw[black!70, thin] (0.25, 1.85) -- (0.95, 1.85);
+    \draw[black!70, thin] (0.65, 1.60) -- (1.28, 1.60);
+    \draw[black!70, thin] (0.45, 1.32) -- (1.15, 1.32);
+    \draw[black!70, thin] (0.65, 1.02) -- (1.25, 1.02);
+    \draw[black!70, thin] (0.50, 0.72) -- (1.15, 0.72);
+    \draw[black!70, thin] (0.65, 0.42) -- (1.18, 0.42);
+
+    % Fondo
+    \draw[suelo] (0.0, 0.0) -- (3.45, 0.0);
+
+    % Base trapezoidal de concreto
+    \fill[gray!28] (1.35, 0.0) -- (1.55, 0.85) -- (2.65, 0.85) -- (2.85, 0.0) -- cycle;
+    \fill[concreto] (1.35, 0.0) -- (1.55, 0.85) -- (2.65, 0.85) -- (2.85, 0.0) -- cycle;
+    \draw[estructura] (1.35, 0.0) -- (1.55, 0.85) -- (2.65, 0.85) -- (2.85, 0.0);
+
+    % Arco de la compuerta radial
+    \draw[estructura, line width=1.6pt] (1.55, 0.85) arc (175:112:1.45);
+
+    \node[etiqueta] at (1.75, -0.45) {Compuerta tipo radial};
+\end{scope}
+
+% ==========================================
+% 3. PRESA CON TALUD TIPO PARÁBOLA
+% ==========================================
+\begin{scope}[shift={(9.35,0)}]
+    % Agua a la izquierda de la cara parabólica
+    \fill[agua] (0.0, 0.0) -- (0.95, 0.0) .. controls (1.45, 0.65) and (1.75, 1.35) .. (1.78, 1.98) -- (0.0, 1.98) -- cycle;
+    % Superficie libre y triángulo invertido
+    \draw[black!80, semithick] (0.0, 1.98) -- (1.78, 1.98);
+    \draw[black!85, semithick, fill=white] (0.45, 2.11) -- (0.65, 2.11) -- (0.55, 1.98) -- cycle;
+    \draw[black!70, thin] (0.65, 1.75) -- (1.28, 1.75);
+    \draw[black!70, thin] (0.45, 1.48) -- (1.15, 1.48);
+    \draw[black!70, thin] (0.60, 1.18) -- (1.25, 1.18);
+    \draw[black!70, thin] (0.40, 0.88) -- (1.10, 0.88);
+    \draw[black!70, thin] (0.50, 0.58) -- (1.02, 0.58);
+    \draw[black!70, thin] (0.35, 0.28) -- (0.85, 0.28);
+
+    % Cuerpo de la presa (cara aguas arriba parabólica, corona plana, respaldo vertical)
+    \fill[gray!28] (0.95, 0.0) .. controls (1.45, 0.65) and (1.75, 1.35) .. (1.78, 2.18) -- (2.32, 2.18) -- (2.32, 0.0) -- cycle;
+    \fill[concreto] (0.95, 0.0) .. controls (1.45, 0.65) and (1.75, 1.35) .. (1.78, 2.18) -- (2.32, 2.18) -- (2.32, 0.0) -- cycle;
+    \draw[estructura] (1.78, 2.18) -- (2.32, 2.18) -- (2.32, 0.0);
+
+    % Fondo
+    \draw[suelo] (0.0, 0.0) -- (3.05, 0.0);
+
+    \node[etiqueta] at (1.55, -0.52) {Presa con talud\\tipo par\'abola};
+\end{scope}
+
+\end{tikzpicture}
 \end{textblock*}
 \end{frame} 
 
 \begin{frame}{Fuerzas sobre superficies curvas: Fuerzas}
 En una superficie curva sumergida, la fuerza hidroest\'atica cambia de direcci\'on dependiendo de la posici\'on sobre la superficie. Para facilitar el c\'alculo, es necesario estimar las componentes horizontal $F_H$ y vertical $F_V$ de  la fuerza resultante $F_R$ sobre la superficie curva. 
-\begin{textblock*}{6.5cm}(3.0cm,4.3cm) % {block width} (coords)
-\includegraphics[width=\textwidth]{curb2}
+\begin{textblock*}{6.8cm}(3.0cm,4.15cm) % {block width} (coords)
+\begin{tikzpicture}[
+    scale=0.88,
+    agua/.style={fill=cyan!16!white},
+    pared/.style={line width=1.4pt, black!85},
+    etiqueta/.style={font=\scriptsize\bfseries, text=black!85}
+]
+
+% 1. Fluido líquido dentro del tanque (con esquina inferior izquierda curva A-B)
+\fill[agua] (0.0, 3.65) -- (6.2, 3.65) -- (6.2, 0.0) -- (1.85, 0.0) arc (-90:-180:1.85) -- (0.0, 3.65) -- cycle;
+
+% Superficie libre y triángulo invertido
+\draw[black!80, semithick] (0.0, 3.65) -- (6.2, 3.65);
+\draw[black!85, semithick, fill=white] (3.85, 3.80) -- (4.09, 3.80) -- (3.97, 3.65) -- cycle;
+
+% Líneas horizontales discontinuas del líquido
+\draw[black!65, thin] (0.85, 3.35) -- (1.65, 3.35);
+\draw[black!65, thin] (2.65, 3.35) -- (3.45, 3.35);
+\draw[black!65, thin] (4.85, 3.35) -- (5.65, 3.35);
+\draw[black!65, thin] (1.60, 2.95) -- (2.35, 2.95);
+\draw[black!65, thin] (4.85, 2.05) -- (5.65, 2.05);
+\draw[black!65, thin] (3.55, 1.05) -- (4.35, 1.05);
+\draw[black!65, thin] (4.85, 1.05) -- (5.65, 1.05);
+\draw[black!65, thin] (3.15, 0.55) -- (3.95, 0.55);
+\draw[black!65, thin] (4.85, 0.45) -- (5.65, 0.45);
+
+% Etiqueta "Fluido líquido"
+\node[etiqueta, font=\small\bfseries, align=center] at (4.15, 2.35) {Fluido\\l\'iquido};
+
+% 2. Paredes del tanque y arco AB (centro en (1.85, 1.85), radio 1.85)
+\draw[pared] (0.0, 4.05) -- (0.0, 1.85) arc (180:270:1.85) -- (6.2, 0.0) -- (6.2, 4.05);
+
+% Puntos A y B
+\node[etiqueta, left] at (-0.12, 1.85) {$A$};
+\node[etiqueta, below right] at (1.85, -0.02) {$B$};
+
+% 3. Distribución de presión normal a la superficie curva AB
+\draw[black!80, semithick]
+    plot[smooth, domain=180:270, samples=25]
+    ({1.85 + (1.85 - (0.30 + 0.44*((\x-180)/90)))*cos(\x)},
+     {1.85 + (1.85 - (0.30 + 0.44*((\x-180)/90)))*sin(\x)});
+
+% Vectores normales de presión desde la envolvente hacia el arco AB
+\foreach \ang in {180, 195, 210, 225, 240, 255, 270} {
+    \pgfmathsetmacro{\len}{0.30 + 0.44*((\ang-180)/90)}
+    \draw[->, >={Stealth[length=1.4mm]}, black!80, semithick]
+        ({1.85 + (1.85 - \len)*cos(\ang)}, {1.85 + (1.85 - \len)*sin(\ang)}) --
+        ({1.85 + 1.85*cos(\ang)}, {1.85 + 1.85*sin(\ang)});
+}
+
+% 4. Fuerza resultante F_R pegada abajo sobre el arco, y componentes F_H, F_V
+% Flecha resultante F_R (llegando hasta el arco AB en 232 grados)
+\draw[->, >={Stealth[length=2.1mm]}, black!90, line width=1.4pt] (1.42, 1.85) -- (0.71, 0.92);
+\node[etiqueta, above right] at (1.38, 1.83) {$F_R$};
+
+% Componente horizontal F_H (saliendo del punto medio de F_R, letra arriba sin tocar líneas)
+\draw[->, >={Stealth[length=1.6mm]}, black!85, semithick] (1.14, 1.48) -- (0.58, 1.48);
+\node[etiqueta, above] at (0.65, 1.54) {$F_H$};
+
+% Componente vertical F_V (saliendo del punto medio de F_R, letra a la derecha despejada)
+\draw[->, >={Stealth[length=1.6mm]}, black!85, semithick] (1.14, 1.48) -- (1.14, 0.94);
+\node[etiqueta, right] at (1.22, 1.24) {$F_V$};
+
+\end{tikzpicture}
 \end{textblock*}
 \end{frame}
 
@@ -108,8 +264,52 @@ $$
 F_H=\gamma[h_c A]_{\text{proyecci\'on}} 
 $$
 \column{0.6\textwidth}
-\begin{textblock*}{6cm}(6.8cm,1cm) % {block width} (coords)
-\includegraphics[width=0.9\textwidth]{curb3}
+\begin{textblock*}{6.0cm}(6.35cm,1.35cm) % {block width} (coords)
+\begin{tikzpicture}[
+    scale=0.85,
+    agua/.style={fill=cyan!16!white},
+    pared/.style={line width=1.5pt, black!85},
+    etiqueta/.style={font=\scriptsize\bfseries, text=black!85}
+]
+
+% 1. Fluido líquido a la derecha de la pared y sobre el arco AB
+\fill[agua] (2.45, 3.65) -- (5.35, 3.65) -- (5.35, 0.0) -- (4.30, 0.0) arc (-90:-180:1.85) -- (2.45, 3.65) -- cycle;
+
+% Superficie libre y triángulo invertido
+\draw[black!80, semithick] (2.45, 3.65) -- (5.35, 3.65);
+\draw[black!85, semithick, fill=white] (3.85, 3.80) -- (4.09, 3.80) -- (3.97, 3.65) -- cycle;
+
+% Líneas horizontales discontinuas del líquido
+\draw[black!65, thin] (2.65, 3.35) -- (3.35, 3.35);
+\draw[black!65, thin] (3.25, 3.02) -- (3.95, 3.02);
+\draw[black!65, thin] (2.85, 2.68) -- (3.55, 2.68);
+\draw[black!65, thin] (4.05, 2.68) -- (4.75, 2.68);
+\draw[black!65, thin] (3.45, 2.30) -- (4.15, 2.30);
+\draw[black!65, thin] (4.15, 1.92) -- (4.85, 1.92);
+
+% 2. Pared vertical, arco AB y fondo (centro en (4.30, 1.85), radio 1.85)
+\draw[pared] (2.45, 4.05) -- (2.45, 1.85) arc (180:270:1.85) -- (5.25, 0.0);
+
+% Puntos A y B
+\node[etiqueta, right] at (2.62, 1.82) {$A$};
+\node[etiqueta, above] at (4.42, 0.08) {$B$};
+
+% 3. Fuerza horizontal F_H
+\draw[->, >={Stealth[length=1.8mm]}, black!90, line width=1.2pt] (3.95, 0.68) -- (3.32, 0.68);
+\node[etiqueta, above] at (3.68, 0.72) {$F_H$};
+
+% 4. Proyección vertical del área AB a la izquierda
+\draw[black!80, dashed, semithick] (1.25, 1.85) -- (2.42, 1.85);
+\draw[black!80, dashed, semithick] (1.25, 0.0) -- (4.25, 0.0);
+
+% Segmento vertical de proyección
+\draw[pared] (1.55, 0.0) -- (1.55, 1.85);
+
+% Etiqueta "Área AB proyectada en plano vertical" y flecha curva
+\node[etiqueta, align=left, left] at (1.95, 3.15) {\'Area AB\\proyectada\\en plano\\vertical};
+\draw[->, >={Stealth[length=1.7mm]}, black!85, semithick] (1.28, 2.15) to[bend right=45] (1.50, 1.05);
+
+\end{tikzpicture}
 \end{textblock*}
 \end{columns}
 \vspace{1.5cm}
@@ -146,8 +346,44 @@ $$
 F_V = \gamma [V]_{arriba}
 $$
 \column{0.4\textwidth}
-\begin{textblock*}{3cm}(8cm,1.1cm) % {block width} (coords)
-\includegraphics[width=0.9\textwidth]{curb4}
+\begin{textblock*}{3.2cm}(8.65cm,1.05cm) % {block width} (coords)
+\begin{tikzpicture}[
+    scale=0.58,
+    agua/.style={fill=cyan!16!white},
+    volumen/.style={pattern=north east lines, pattern color=cyan!55!blue!65},
+    pared/.style={line width=1.4pt, black!85},
+    etiqueta/.style={font=\scriptsize\bfseries, text=black!85}
+]
+
+% 1. Fluido líquido general (a la derecha de la pared)
+\fill[agua] (0.0, 3.65) -- (3.15, 3.65) -- (3.15, 0.0) -- (1.65, 0.0) arc (-90:-180:1.65) -- (0.0, 3.65) -- cycle;
+
+% 2. Volumen de fluido directamente arriba de la superficie AB (achurado)
+\fill[volumen] (0.0, 3.65) -- (1.65, 3.65) -- (1.65, 0.0) arc (-90:-180:1.65) -- (0.0, 3.65) -- cycle;
+
+% Línea vertical discontinua que delimita el volumen arriba de B
+\draw[black!80, dashed, thick] (1.65, 0.0) -- (1.65, 3.65);
+
+% Superficie libre y triángulo invertido
+\draw[black!80, semithick] (0.0, 3.65) -- (3.15, 3.65);
+\draw[black!85, semithick, fill=white] (2.42, 3.80) -- (2.66, 3.80) -- (2.54, 3.65) -- cycle;
+
+% 3. Pared vertical, arco AB y fondo (centro en (1.65, 1.65), radio 1.65)
+\draw[pared] (0.0, 4.05) -- (0.0, 1.65) arc (180:270:1.65) -- (3.15, 0.0);
+
+% Puntos A y B
+\node[etiqueta, left] at (-0.12, 1.65) {$A$};
+\node[etiqueta, above right] at (1.68, 0.05) {$B$};
+
+% 4. Etiqueta superior "Volumen arriba de la superficie AB" y flecha
+\node[etiqueta, align=left, above right] at (0.05, 4.18) {Volumen arriba\\de la superficie AB};
+\draw[->, >={Stealth[length=1.6mm]}, black!85, line width=1.0pt] (0.92, 3.15) -- (1.22, 4.08);
+
+% 5. Fuerza vertical F_V
+\node[etiqueta, fill=cyan!16!white, inner sep=1.0pt] at (0.72, 2.30) {$F_V$};
+\draw[->, >={Stealth[length=1.7mm]}, black!90, line width=1.1pt] (0.72, 1.92) -- (0.72, 1.28);
+
+\end{tikzpicture}
 \end{textblock*}
 \end{columns}
 \vspace{0.8cm}
@@ -184,8 +420,64 @@ $$
 Las ecuaciones  vistas hasta el momento son v\'alidas para fluidos de densidad uniforme. Si el fluido esta conformado por capas de fluidos de diferentes densidades, la distribuci\'on lineal de presiones cambia en cada capa. 
 % Fig 3.39 Cengel
 \column{0.6\textwidth}
-\begin{textblock*}{6cm}(6cm,1.5cm) % {block width} (coords)
-\includegraphics[width=\textwidth]{mden}
+\begin{textblock*}{7.2cm}(5.55cm,1.45cm) % {block width} (coords)
+\begin{tikzpicture}[
+    scale=1.12,
+    aceite/.style={fill=orange!45!yellow!45},
+    agua/.style={fill=cyan!22!white},
+    placa/.style={fill=orange!50!red!40, draw=black!85, thick},
+    presion/.style={->, >={Stealth[length=1.5mm]}, green!60!black, semithick},
+    resultante/.style={->, >={Stealth[length=2.3mm]}, green!60!black, line width=1.8pt},
+    cota/.style={<->, >={Stealth[length=1.7mm]}, black!80, semithick},
+    etiqueta/.style={font=\small, text=black!85}
+]
+
+% 1. Capas de fluido: Water abajo (y=0..2.5) y Oil arriba (y=2.5..5.1)
+\fill[agua] (0.55, 0.0) rectangle (6.15, 2.50);
+\fill[aceite] (0.55, 2.50) rectangle (6.15, 5.10);
+
+% Línea de interfaz entre aceite y agua
+\draw[black!55, thin] (0.55, 2.50) -- (6.15, 2.50);
+
+% Etiquetas de los fluidos
+\node[etiqueta, font=\normalsize] at (4.65, 4.25) {Oil};
+\node[etiqueta, font=\normalsize] at (4.65, 1.75) {Water};
+
+% 2. Pared vertical y placa sumergida
+\draw[black!85, line width=1.3pt] (0.55, 0.0) -- (0.55, 5.10);
+\draw[placa] (0.55, 0.45) rectangle (0.68, 4.45);
+
+% 3. Perfil de distribución de presiones (quiebre de pendiente en y=2.50)
+\draw[black!85, thick] (1.75, 4.45) -- (2.05, 2.50) -- (3.10, 0.45);
+
+% Flechas horizontales de presión en Oil (y = 2.50 hasta 4.45)
+\foreach \y in {2.50, 2.78, 3.06, 3.34, 3.62, 3.90, 4.18, 4.45} {
+    \pgfmathsetmacro{\xval}{2.05 - 0.30*((\y - 2.50)/(4.45 - 2.50))}
+    \draw[presion] (\xval, \y) -- (0.68, \y);
+}
+
+% Flechas horizontales de presión en Water (y = 0.45 hasta 2.22)
+\foreach \y in {0.45, 0.74, 1.03, 1.32, 1.61, 1.90, 2.19} {
+    \pgfmathsetmacro{\xval}{3.10 - 1.05*((\y - 0.45)/(2.50 - 0.45))}
+    \draw[presion] (\xval, \y) -- (0.68, \y);
+}
+
+% 4. Fuerzas resultantes F_R1 y F_R2
+\draw[resultante] (3.05, 3.15) -- (0.68, 3.15);
+\node[etiqueta, above] at (3.02, 3.22) {$F_{R_1}$};
+
+\draw[resultante] (4.15, 1.15) -- (0.68, 1.15);
+\node[etiqueta, above] at (3.18, 1.55) {$F_{R_2}$};
+
+% 5. Cotas b1 y b2 a la izquierda de la pared
+\draw[black!75, thin] (0.08, 4.45) -- (0.48, 4.45);
+\draw[black!75, thin] (0.08, 2.50) -- (0.48, 2.50);
+\draw[black!75, thin] (0.08, 0.45) -- (0.48, 0.45);
+
+\draw[cota] (0.26, 2.50) -- (0.26, 4.45) node[midway, fill=white, inner sep=1pt, etiqueta] {$b_1$};
+\draw[cota] (0.26, 0.45) -- (0.26, 2.50) node[midway, fill=white, inner sep=1pt, etiqueta] {$b_2$};
+
+\end{tikzpicture}
 \end{textblock*}
 \end{columns}
 \end{frame}
@@ -227,8 +519,90 @@ La \emph{fuerza de flotaci\'on ($F_B$)} es una fuerza vertical hacia arriba que 
 Consideremos una placa de espesor $h$ y are\'a $A$ sumergida en un liquido de densidad $\rho$ y que es paralela a la superficie libre. El balance de fuerzas sobre la placa, con base en presiones manom\'etricas es:
 
 \column{0.5\textwidth}
-\begin{textblock*}{5cm}(7.5cm,1cm) % {block width} (coords)
-\includegraphics[width=\textwidth]{flota}
+\begin{textblock*}{5.2cm}(7.25cm,1.1cm) % {block width} (coords)
+\begin{tikzpicture}[
+    scale=0.68,
+    fluido/.style={fill=yellow!35!white},
+    placa/.style={fill=blue!28!violet!42},
+    placaborde/.style={fill=blue!38!violet!55},
+    fuerza/.style={->, >={Stealth[length=2.1mm]}, green!62!black, line width=1.6pt},
+    cota/.style={<->, >={Stealth[length=1.5mm]}, black!80, semithick},
+    flecha/.style={->, >={Stealth[length=1.5mm]}, black!80, semithick},
+    etiqueta/.style={font=\footnotesize, text=black!85}
+]
+
+% 1. Fondo del fluido y superficie libre
+\fill[fluido] (0.0, 0.0) rectangle (7.2, 5.25);
+
+% Símbolo de superficie libre (triángulo invertido y líneas de nivel)
+\draw[black!85, semithick, fill=white] (3.92, 5.45) -- (4.18, 5.45) -- (4.05, 5.25) -- cycle;
+\draw[black!85, semithick] (3.82, 5.16) -- (4.28, 5.16);
+\draw[black!85, thin] (3.92, 5.08) -- (4.18, 5.08);
+
+% 2. Placa irregular 3D sumergida (espesor h, área A)
+% Canto lateral inferior (espesor h)
+\fill[placaborde]
+    (2.15, 2.55)
+    .. controls (2.15, 2.05) and (3.35, 1.95) .. (4.45, 2.05)
+    .. controls (5.25, 2.12) and (5.68, 2.32) .. (5.68, 2.58)
+    -- (5.68, 2.40)
+    .. controls (5.68, 2.14) and (5.25, 1.94) .. (4.45, 1.87)
+    .. controls (3.35, 1.77) and (2.15, 1.87) .. (2.15, 2.37)
+    -- cycle;
+
+% Cara superior de la placa
+\fill[placa]
+    (2.15, 2.55)
+    .. controls (2.15, 2.82) and (2.75, 2.88) .. (3.35, 2.86)
+    .. controls (3.95, 2.84) and (4.35, 3.04) .. (4.95, 3.00)
+    .. controls (5.45, 2.97) and (5.68, 2.78) .. (5.68, 2.58)
+    .. controls (5.68, 2.32) and (5.25, 2.12) .. (4.45, 2.05)
+    .. controls (3.35, 1.95) and (2.15, 2.05) .. (2.15, 2.55)
+    -- cycle;
+
+% Contornos y arista blanca iluminada de la placa
+\draw[black!85, semithick]
+    (2.15, 2.55)
+    .. controls (2.15, 2.82) and (2.75, 2.88) .. (3.35, 2.86)
+    .. controls (3.95, 2.84) and (4.35, 3.04) .. (4.95, 3.00)
+    .. controls (5.45, 2.97) and (5.68, 2.78) .. (5.68, 2.58)
+    -- (5.68, 2.40)
+    .. controls (5.68, 2.14) and (5.25, 1.94) .. (4.45, 1.87)
+    .. controls (3.35, 1.77) and (2.15, 1.87) .. (2.15, 2.37)
+    -- cycle;
+
+\draw[white, thick]
+    (2.17, 2.53)
+    .. controls (2.20, 2.06) and (3.35, 1.96) .. (4.45, 2.06)
+    .. controls (5.25, 2.13) and (5.65, 2.33) .. (5.66, 2.56);
+
+% 3. Cotas s (profundidad superior) y h (espesor de placa)
+\draw[black!75, thin] (1.35, 2.42) -- (1.98, 2.42);
+\draw[black!75, thin] (1.35, 2.24) -- (1.98, 2.24);
+
+% Cota s
+\draw[cota] (1.62, 2.42) -- (1.62, 5.25) node[midway, fill=yellow!35!white, inner sep=1.5pt, etiqueta] {$s$};
+
+% Cota h con flecha curva desde la izquierda
+\draw[flecha] (1.62, 1.75) -- (1.62, 2.24);
+\node[etiqueta, left] at (1.18, 2.82) {$h$};
+\draw[flecha] (1.12, 2.65) to[bend right=35] (1.52, 2.33);
+
+% 4. Etiqueta de área A (caras superior e inferior)
+\node[etiqueta, right] at (6.22, 2.42) {$A$};
+\draw[flecha] (6.18, 2.54) to[bend right=65] (5.05, 2.65);
+\draw[flecha] (6.18, 2.30) to[bend left=65] (5.08, 2.02);
+
+% 5. Fuerzas hidrostáticas superior e inferior
+% Fuerza superior: rho_f g s A
+\draw[fuerza] (4.05, 3.82) -- (4.05, 2.52);
+\node[etiqueta, above] at (4.05, 3.86) {$\rho_f g s A$};
+
+% Fuerza inferior: rho_f g (s + h) A
+\draw[fuerza] (4.05, 0.85) -- (4.05, 1.85);
+\node[etiqueta, below] at (4.05, 0.80) {$\rho_f g (s + h) A$};
+
+\end{tikzpicture}
 \end{textblock*}
 \end{columns}
 \vspace{1.1cm}
@@ -271,8 +645,55 @@ Analizando la ecuaci\'on anterior, un objeto inmerso en un fluido:
 \item flota cuando $\rho < \rho_f$
 \end{enumerate}
 \column{0.5\textwidth}
-\begin{textblock*}{6cm}(6.5cm,1cm) % {block width} (coords)
-\includegraphics[width=\textwidth]{flota2}
+\begin{textblock*}{5.6cm}(6.65cm,1.15cm) % {block width} (coords)
+\begin{tikzpicture}[
+    scale=0.68,
+    fluido/.style={fill=yellow!35!white},
+    fondo/.style={fill=brown!45!gray!55},
+    esfera/.style={shading=ball, ball color=cyan!35!blue!35, draw=black!85, semithick},
+    esferasum/.style={shading=ball, ball color=gray!45!yellow!45, draw=black!85, semithick},
+    etiqueta/.style={font=\footnotesize, text=black!85}
+]
+
+% 1. Fluido y fondo sólido
+\fill[fluido] (0.0, 0.55) rectangle (7.8, 4.95);
+\fill[fondo] (0.0, 0.0) rectangle (7.8, 0.55);
+\draw[black!85, thick] (0.0, 0.55) -- (7.8, 0.55);
+
+% Superficie libre y triángulo invertido
+\draw[brown!75!black, line width=1.1pt] (0.0, 4.95) -- (7.8, 4.95);
+\draw[black!85, semithick, fill=white] (6.32, 5.15) -- (6.58, 5.15) -- (6.45, 4.95) -- cycle;
+\draw[black!85, semithick] (6.22, 4.86) -- (6.68, 4.86);
+\draw[black!85, thin] (6.32, 4.78) -- (6.58, 4.78);
+
+% Etiquetas del fluido
+\node[etiqueta, font=\small] at (5.35, 4.35) {Fluid};
+\node[etiqueta, font=\small] at (0.95, 1.05) {$\rho_f$};
+
+% 2. Cuerpo flotante (rho < rho_f) parcialmente sumergido en y=4.95
+% Esfera completa arriba (celeste)
+\shade[ball color=cyan!32!blue!32] (1.65, 5.12) circle (0.88);
+% Recorte de la parte sumergida (amarillenta por el fluido)
+\begin{scope}
+    \clip (0.0, 0.55) rectangle (3.5, 4.95);
+    \shade[ball color=gray!45!yellow!45] (1.65, 5.12) circle (0.88);
+\end{scope}
+\draw[black!85, semithick] (1.65, 5.12) circle (0.88);
+\draw[brown!75!black, line width=1.1pt] (0.78, 4.95) -- (2.52, 4.95);
+\node[etiqueta] at (1.65, 5.28) {$\rho < \rho_f$};
+\node[etiqueta, align=left, right] at (2.62, 5.55) {Floating\\body};
+
+% 3. Cuerpo suspendido (rho = rho_f)
+\draw[esferasum] (3.15, 3.15) circle (0.88);
+\node[etiqueta] at (3.15, 3.15) {$\rho = \rho_f$};
+\node[etiqueta, align=left, right] at (4.12, 3.15) {Suspended body\\(neutrally buoyant)};
+
+% 4. Cuerpo hundido (rho > rho_f) apoyado en el fondo y=0.55
+\draw[esferasum] (5.45, 1.43) circle (0.88);
+\node[etiqueta] at (5.45, 1.43) {$\rho > \rho_f$};
+\node[etiqueta, align=left, right] at (6.42, 1.43) {Sinking\\body};
+
+\end{tikzpicture}
 \end{textblock*}
 \end{columns}
 \vspace{0.5cm}
@@ -304,9 +725,108 @@ La \textbf{estabilidad de rotaci\'on} de un cuerpo cuerpo sumergido depende de l
 \end{enumerate}
 \end{block}
 \column{0.3\textwidth}
-\begin{textblock*}{4cm}(8.5cm,1cm) % {block width} (coords)
-\includegraphics[width=\textwidth]{rota}
+\begin{textblock*}{4.2cm}(8.45cm,1.08cm) % {block width} (coords)
+\begin{tikzpicture}[
+    xscale=0.52,
+    yscale=0.58,
+    fluido/.style={fill=orange!25!yellow!28, draw=black!65, semithick},
+    esfera/.style={shading=ball, ball color=cyan!25!blue!25, draw=black!85, semithick},
+    peso/.style={fill=blue!28!violet!48, draw=black!85, semithick},
+    fuerza/.style={->, >={Stealth[length=1.7mm]}, green!62!black, line width=1.35pt},
+    punto/.style={fill=red!85!black, circle, inner sep=1.2pt},
+    etiqueta/.style={font=\scriptsize, text=black!85}
+]
+
+% 1. Contenedor de fluido más ancho y alargado
+\fill[fluido] (0.0, 0.0) rectangle (7.3, 12.2);
+\node[etiqueta, font=\footnotesize, above right] at (0.18, 11.55) {Fluid};
+
+% ==========================================
+% (a) STABLE (peso abajo -> G debajo de B)
+% ==========================================
+\begin{scope}[shift={(1.72, 9.95)}]
+    \draw[esfera] (0, 0) circle (1.35);
+    % Lastre inferior (Weight)
+    \begin{scope}
+        \clip (0, 0) circle (1.35);
+        \fill[peso] (-1.4, -1.4) rectangle (1.4, -0.95);
+    \end{scope}
+    \draw[black!85, semithick] (-0.97, -0.95) -- (0.97, -0.95);
+    \draw[black!85, semithick] (0, 0) circle (1.35);
+
+    % Etiqueta Weight
+    \node[etiqueta, below left] at (-0.25, -1.48) {Weight};
+    \draw[black!80, thin] (-0.55, -1.48) -- (-0.18, -1.12);
+
+    % Puntos B y G y fuerzas F_B y W
+    \node[punto] (B1) at (0, 0.05) {};
+    \node[etiqueta, right] at (0.05, 0.05) {$B$};
+    \draw[fuerza] (0, 0.14) -- (0, 0.95);
+    \node[etiqueta, right] at (0.08, 0.68) {$F_B$};
+
+    \node[punto] (G1) at (0, -0.22) {};
+    \node[etiqueta, left] at (-0.05, -0.24) {$G$};
+    \draw[fuerza] (0, -0.31) -- (0, -0.88);
+    \node[etiqueta, left] at (-0.08, -0.64) {$W$};
+
+    \node[etiqueta, right] at (1.50, 0.0) {$(a)$ Stable};
+\end{scope}
+
+% ==========================================
+% (b) NEUTRALLY STABLE (G y B coinciden)
+% ==========================================
+\begin{scope}[shift={(1.72, 5.85)}]
+    \draw[esfera] (0, 0) circle (1.35);
+
+    % Punto coincidente G = B
+    \node[punto] (GB) at (0, 0) {};
+    \node[etiqueta, left] at (-0.06, 0.0) {$G$};
+    \node[etiqueta, right] at (0.06, 0.0) {$B$};
+
+    \draw[fuerza] (0, 0.10) -- (0, 0.95);
+    \node[etiqueta, right] at (0.08, 0.65) {$F_B$};
+
+    \draw[fuerza] (0, -0.10) -- (0, -0.95);
+    \node[etiqueta, left] at (-0.08, -0.65) {$W$};
+
+    \node[etiqueta, align=left, right] at (1.50, 0.0) {$(b)$ Neutrally\\[-2pt]\phantom{$(b)$ }stable};
+\end{scope}
+
+% ==========================================
+% (c) UNSTABLE (peso arriba -> G encima de B)
+% ==========================================
+\begin{scope}[shift={(1.72, 1.85)}]
+    \draw[esfera] (0, 0) circle (1.35);
+    % Lastre superior (Weight)
+    \begin{scope}
+        \clip (0, 0) circle (1.35);
+        \fill[peso] (-1.4, 0.95) rectangle (1.4, 1.4);
+    \end{scope}
+    \draw[black!85, semithick] (-0.97, 0.95) -- (0.97, 0.95);
+    \draw[black!85, semithick] (0, 0) circle (1.35);
+
+    % Etiqueta Weight
+    \node[etiqueta, above left] at (-0.25, 1.48) {Weight};
+    \draw[black!80, thin] (-0.55, 1.48) -- (-0.18, 1.12);
+
+    % Punto G arriba y fuerza W hacia abajo
+    \node[punto] (G3) at (0, 0.45) {};
+    \node[etiqueta, right] at (0.06, 0.45) {$G$};
+    \draw[fuerza] (0, 0.36) -- (0, -0.22);
+    \node[etiqueta, left] at (-0.08, 0.08) {$W$};
+
+    % Punto B abajo y fuerza F_B hacia arriba
+    \node[punto] (B3) at (0, -0.45) {};
+    \node[etiqueta, right] at (0.06, -0.45) {$B$};
+    \draw[fuerza] (0, -0.54) -- (0, -1.15);
+    \node[etiqueta, left] at (-0.08, -0.82) {$F_B$};
+
+    \node[etiqueta, right] at (1.50, 0.0) {$(c)$ Unstable};
+\end{scope}
+
+\end{tikzpicture}
 \end{textblock*}
+
 \end{columns}
 \end{frame}
 
@@ -316,8 +836,60 @@ La \textbf{estabilidad de rotaci\'on} de un cuerpo cuerpo sumergido depende de l
 \column{0.6\textwidth}
 Si en un cuerpo $G$ no esta verticalmente alineado con $B$ no es apropiado hablar de estabilidad ya que el cuerpo no esta en un estado de equilibrio y tratara de rotar o moverse por si solo para alcanzar su estado estable. El \emph{momento restaurador} que act\'ua en contra de las manecillas del reloj, tratar\'a de rotar el cuerpo en la misma direcci\'on con el fin de alinear $G$ y $B$ verticalmente.
 \column{0.4\textwidth}
-\begin{textblock*}{5cm}(7.5cm,2.3cm) % {block width} (coords)
-\includegraphics[width=\textwidth]{rota2}
+\begin{textblock*}{4.4cm}(7.55cm,2.10cm) % {block width} (coords)
+\begin{tikzpicture}[
+    scale=0.68,
+    fluido/.style={fill=orange!25!yellow!28, draw=black!65, semithick},
+    esfera/.style={shading=ball, ball color=cyan!25!blue!25, draw=black!85, semithick},
+    peso/.style={fill=blue!28!violet!48, draw=black!85, semithick},
+    fuerza/.style={->, >={Stealth[length=1.7mm]}, green!62!black, line width=1.4pt},
+    momento/.style={->, >={Stealth[length=1.8mm]}, green!62!black, line width=1.5pt},
+    punto/.style={fill=red!85!black, circle, inner sep=1.2pt},
+    etiqueta/.style={font=\scriptsize, text=black!85}
+]
+
+% 1. Contenedor de fluido
+\fill[fluido] (0.0, 0.0) rectangle (6.2, 4.45);
+
+% 2. Esfera inclinada en el centro (3.15, 2.15), radio 1.35
+\begin{scope}[shift={(3.15, 2.15)}]
+    \draw[esfera] (0, 0) circle (1.35);
+
+    % Lastre inclinado (rotado -22 grados)
+    \begin{scope}[rotate=-22]
+        \begin{scope}
+            \clip (0, 0) circle (1.35);
+            \fill[peso] (-1.4, -1.4) rectangle (1.4, -0.95);
+        \end{scope}
+        \draw[black!85, semithick] (-0.97, -0.95) -- (0.97, -0.95);
+    \end{scope}
+    \draw[black!85, semithick] (0, 0) circle (1.35);
+
+    % Etiqueta Weight y línea indicadora
+    \node[etiqueta, below left] at (-0.28, -1.42) {Weight};
+    \draw[black!80, thin] (-0.65, -1.42) -- (-0.42, -1.05);
+
+    % Centro de flotación B (en el centro geométrico) y fuerza F_B hacia arriba
+    \node[punto] (B) at (0, 0) {};
+    \node[etiqueta, right] at (0.08, 0.0) {$B$};
+    \draw[fuerza] (0, 0.12) -- (0, 0.92);
+    \node[etiqueta, right] at (0.08, 0.65) {$F_B$};
+
+    % Centro de gravedad G (desplazado hacia abajo y a la izquierda) y peso W hacia abajo
+    \node[punto] (G) at (-0.26, -0.42) {};
+    \node[etiqueta, above left] at (-0.26, -0.38) {$G$};
+    \draw[fuerza] (-0.26, -0.52) -- (-0.26, -1.22);
+    \node[etiqueta, right] at (-0.20, -0.88) {$W$};
+
+    % Flecha curva verde del momento restaurador (antihorario)
+    \draw[momento] (102:0.98) arc (102:205:0.98);
+
+    % Etiqueta "Restoring moment" y línea quebrada hacia el arco
+    \draw[black!80, semithick] (-1.38, 1.65) -- (-1.05, 1.65) -- (-0.68, 0.68);
+    \node[etiqueta, right] at (-1.00, 1.65) {Restoring moment};
+\end{scope}
+
+\end{tikzpicture}
 \end{textblock*}
 \end{columns}
 \end{block}
@@ -326,8 +898,142 @@ Si en un cuerpo $G$ no esta verticalmente alineado con $B$ no es apropiado habla
 \begin{frame}{Estabilidad de cuerpos sumergidos y flotantes}
 \begin{block}{Estabilidad de rotaci\'on}
 La estabilidad de rotaci\'on es similar para cuerpos flotantes. Sin embargo, a diferencia de un cuerpo sumergido, un cuerpo flotante puede permanecer estable incluso cuando $G$ esta arriba de $B$. Esto se logra gracias a que $B$ se desplaza hacia $B'$ generando un momento restaurador entre las dos fuerzas para retornar el objeto a su posici\'on  original. 
-\begin{textblock*}{8cm}(2.5cm,5cm) % {block width} (coords)
-\includegraphics[width=\textwidth]{rota3}
+\begin{textblock*}{10.5cm}(2.05cm,5.15cm) % {block width} (coords)
+\begin{tikzpicture}[
+    xscale=0.66,
+    yscale=0.62,
+    agua/.style={fill=cyan!18!white},
+    casco/.style={left color=gray!45!blue!35, right color=gray!25!blue!18, middle color=white, draw=black!85, semithick},
+    cabina1/.style={fill=cyan!45!blue!65, draw=black!85, semithick},
+    cabina2/.style={fill=blue!22!violet!45, draw=black!85, semithick},
+    fuerza/.style={->, >={Stealth[length=1.6mm]}, green!62!black, line width=1.35pt},
+    momento/.style={->, >={Stealth[length=1.7mm]}, green!62!black, line width=1.5pt},
+    punto/.style={fill=red!85!black, circle, inner sep=1.1pt},
+    eje/.style={black!75, dash pattern=on 5pt off 2pt on 1.5pt off 2pt, thin},
+    etiqueta/.style={font=\scriptsize, text=black!85}
+]
+
+% Comando auxiliar para dibujar el casco (permite rotación limpia en TikZ)
+\newcommand{\dibujarbarco}[1]{
+    \begin{scope}[rotate=#1]
+        % Superestructura superior
+        \filldraw[cabina2] (-0.75, 1.85) -- (0.75, 1.85) -- (0.68, 2.15) -- (-0.68, 2.15) -- cycle;
+        \filldraw[cabina1] (-1.02, 1.38) -- (1.02, 1.38) -- (0.90, 1.85) -- (-0.90, 1.85) -- cycle;
+        % Ventanas/paneles cabina
+        \draw[black!85, thin] (-0.52, 1.38) -- (-0.46, 1.85);
+        \draw[black!85, thin] (0.0, 1.38) -- (0.0, 1.85);
+        \draw[black!85, thin] (0.52, 1.38) -- (0.46, 1.85);
+        % Barandilla de cubierta
+        \draw[black!85, thin] (-1.32, 1.38) -- (-1.32, 1.50) -- (1.32, 1.50) -- (1.32, 1.38);
+        \foreach \x in {-1.10, -0.85, -0.60, -0.35, 0.35, 0.60, 0.85, 1.10} {
+            \draw[black!85, thin] (\x, 1.38) -- (\x, 1.50);
+        }
+        % Casco con quilla
+        \filldraw[casco] (-1.38, 1.38)
+            .. controls (-1.38, 0.35) and (-0.42, -0.35) .. (0.0, -0.78)
+            .. controls (0.42, -0.35) and (1.38, 0.35) .. (1.38, 1.38)
+            -- cycle;
+        % Eje de simetría del barco
+        \draw[eje] (0, -1.65) -- (0, 2.95);
+    \end{scope}
+}
+
+% 1. Masa de agua y superficie libre
+\fill[agua] (0.0, 0.0) rectangle (13.2, 2.55);
+
+% ==========================================
+% (a) STABLE (vertical, G debajo de B)
+% ==========================================
+\begin{scope}[shift={(2.10, 1.85)}]
+    \dibujarbarco{0}
+
+    % Punto B arriba y fuerza F_B hacia arriba
+    \node[punto] at (0, 0.40) {};
+    \node[etiqueta, right] at (0.07, 0.40) {$B$};
+    \draw[fuerza] (0, 0.50) -- (0, 1.22);
+    \node[etiqueta, left] at (-0.07, 0.42) {$F_B$};
+
+    % Punto G abajo y peso W hacia abajo
+    \node[punto] at (0, 0.02) {};
+    \node[etiqueta, right] at (0.07, 0.02) {$G$};
+    \draw[fuerza] (0, -0.08) -- (0, -0.65);
+    \node[etiqueta, left] at (-0.07, -0.35) {$W$};
+\end{scope}
+\node[etiqueta] at (2.10, -0.38) {$(a)$ Stable};
+
+% Símbolo de superficie libre entre barco (a) y barco (b)
+\draw[black!85, semithick, fill=white] (4.30, 2.75) -- (4.55, 2.75) -- (4.425, 2.55) -- cycle;
+\draw[black!85, semithick] (4.21, 2.47) -- (4.64, 2.47);
+\draw[black!85, thin] (4.30, 2.40) -- (4.55, 2.40);
+
+% ==========================================
+% (b) STABLE (inclinado -11°, M encima de G)
+% ==========================================
+\begin{scope}[shift={(6.60, 1.85)}]
+    \dibujarbarco{-11}
+
+    % Punto G sobre el eje inclinado (-11°)
+    \coordinate (Gb) at ({0.78*sin(11)}, {0.78*cos(11)});
+    \node[punto] at (Gb) {};
+    \node[etiqueta, left] at ($(Gb) + (-0.04, 0.04)$) {$G$};
+    \draw[fuerza] (Gb) -- ++(0, -0.78);
+
+    % Nuevo centro de flotación B' desplazado a la derecha (x = 0.41)
+    \coordinate (Bp) at (0.41, 0.06);
+    \node[punto] at (Bp) {};
+    \node[etiqueta, right] at (0.47, 0.06) {$B'$};
+    \draw[fuerza] (0.41, -0.60) -- (0.41, -0.04);
+
+    % Línea vertical discontinua cortando el eje inclinado en M
+    \draw[black!80, dashed, semithick] (0.41, 0.12) -- (0.41, 2.65);
+    \coordinate (Mb) at (0.41, 2.11);
+    \node[punto] at (Mb) {};
+    \node[etiqueta, right] at (0.47, 2.11) {$M$};
+
+    % Etiqueta "Metacenter" con flecha curva
+    \node[etiqueta, left] at (0.10, 2.88) {Metacenter};
+    \draw[->, >={Stealth[length=1.4mm]}, black!80, thin] (0.18, 2.88) to[bend left=45] (0.82, 2.02);
+
+    % Flecha curva verde de momento restaurador (antihorario)
+    \draw[momento] (-0.10, -0.82) arc (-108:-32:1.15);
+    \node[etiqueta, align=left, below right] at (-0.02, -0.88) {Restoring\\moment};
+\end{scope}
+\node[etiqueta] at (6.60, -0.38) {$(b)$ Stable};
+
+% ==========================================
+% (c) UNSTABLE (más inclinado -19°, G alto -> M debajo de G)
+% ==========================================
+\begin{scope}[shift={(10.95, 1.85)}]
+    \dibujarbarco{-19}
+
+    % Punto G alto sobre el eje inclinado (-19°)
+    \coordinate (Gc) at ({1.05*sin(19)}, {1.05*cos(19)});
+    \node[punto] at (Gc) {};
+    \node[etiqueta, right] at ($(Gc) + (0.05, -0.04)$) {$G$};
+    \draw[fuerza] (Gc) -- ++(0, -0.78);
+
+    % Nuevo centro de flotación B'' (x = 0.14)
+    \coordinate (Bpp) at (0.14, 0.04);
+    \node[punto] at (Bpp) {};
+    \node[etiqueta, right] at (0.20, 0.04) {$B''$};
+    \draw[fuerza] (0.14, -0.62) -- (0.14, -0.06);
+
+    % Línea vertical discontinua cortando el eje inclinado en M (debajo de G)
+    \draw[black!80, dashed, semithick] (0.14, 0.10) -- (0.14, 1.65);
+    \coordinate (Mc) at (0.14, 0.41);
+    \node[punto] at (Mc) {};
+    \node[etiqueta, left] at (0.08, 0.41) {$M$};
+
+    % Flecha curva verde de momento volcador (horario)
+    \draw[momento] (1.35, 0.15) arc (-22:-82:1.45);
+    \node[etiqueta, align=left, below right] at (0.28, -0.72) {Overturning\\moment};
+\end{scope}
+\node[etiqueta] at (10.95, -0.38) {$(c)$ Unstable};
+
+% Línea blanca de superficie libre sobre los cascos
+\draw[white, line width=1.1pt] (0.0, 2.55) -- (13.2, 2.55);
+
+\end{tikzpicture}
 \end{textblock*}
 \end{block}
 \end{frame}
@@ -337,8 +1043,142 @@ La estabilidad de rotaci\'on es similar para cuerpos flotantes. Sin embargo, a d
 \vspace{-0.5cm}
 \begin{block}{Altura metacentrica}
 Una medida de la estabilidad de un cuerpo flotante es la \textbf{altura metacentrica} $GM$, la cual es la distancia entre $G$ y el \emph{metacentro} $M$ (punto de intersecci\'on entre la linea de acci\'on de las fuerza flotante antes y despu\'es de la rotaci\'on). Con base en la posici\'on de $M$, un cuerpo flotante es estable si $M$ esta arriba de $G$ por lo que $GM$ es positiva y es inestable si $M$ esta abajo de $G$ por lo que $GM$ es negativa. Si es inestable, el peso y la fuerza de flotaci\'on actuando sobre el cuerpo inclinado genera un momento de volcamiento en lugar de un momento restaurador. Entre m\'as grande es $GM$, m\'as estable es el cuerpo flotante. Note que un bote puede inclinarse hasta cierto angulo m\'aximo sin volcarse, sin embargo, si dicho \'angulo es excedido el bote se voltear\'a y se hundir\'a.  
-\begin{textblock*}{5cm}(4.2cm,6cm) % {block width} (coords)
-\includegraphics[width=\textwidth]{rota3}
+\begin{textblock*}{7.2cm}(3.45cm,6.35cm) % {block width} (coords)
+\begin{tikzpicture}[
+    xscale=0.45,
+    yscale=0.42,
+    agua/.style={fill=cyan!18!white},
+    casco/.style={left color=gray!45!blue!35, right color=gray!25!blue!18, middle color=white, draw=black!85, semithick},
+    cabina1/.style={fill=cyan!45!blue!65, draw=black!85, semithick},
+    cabina2/.style={fill=blue!22!violet!45, draw=black!85, semithick},
+    fuerza/.style={->, >={Stealth[length=1.4mm]}, green!62!black, line width=1.2pt},
+    momento/.style={->, >={Stealth[length=1.5mm]}, green!62!black, line width=1.35pt},
+    punto/.style={fill=red!85!black, circle, inner sep=0.95pt},
+    eje/.style={black!75, dash pattern=on 4pt off 1.5pt on 1.2pt off 1.5pt, thin},
+    etiqueta/.style={font=\tiny, text=black!85}
+]
+
+% Comando auxiliar para dibujar el casco (permite rotación limpia en TikZ)
+\newcommand{\dibujarbarco}[1]{
+    \begin{scope}[rotate=#1]
+        % Superestructura superior
+        \filldraw[cabina2] (-0.75, 1.85) -- (0.75, 1.85) -- (0.68, 2.15) -- (-0.68, 2.15) -- cycle;
+        \filldraw[cabina1] (-1.02, 1.38) -- (1.02, 1.38) -- (0.90, 1.85) -- (-0.90, 1.85) -- cycle;
+        % Ventanas/paneles cabina
+        \draw[black!85, thin] (-0.52, 1.38) -- (-0.46, 1.85);
+        \draw[black!85, thin] (0.0, 1.38) -- (0.0, 1.85);
+        \draw[black!85, thin] (0.52, 1.38) -- (0.46, 1.85);
+        % Barandilla de cubierta
+        \draw[black!85, thin] (-1.32, 1.38) -- (-1.32, 1.50) -- (1.32, 1.50) -- (1.32, 1.38);
+        \foreach \x in {-1.10, -0.85, -0.60, -0.35, 0.35, 0.60, 0.85, 1.10} {
+            \draw[black!85, thin] (\x, 1.38) -- (\x, 1.50);
+        }
+        % Casco con quilla
+        \filldraw[casco] (-1.38, 1.38)
+            .. controls (-1.38, 0.35) and (-0.42, -0.35) .. (0.0, -0.78)
+            .. controls (0.42, -0.35) and (1.38, 0.35) .. (1.38, 1.38)
+            -- cycle;
+        % Eje de simetría del barco
+        \draw[eje] (0, -1.65) -- (0, 2.95);
+    \end{scope}
+}
+
+% 1. Masa de agua y superficie libre
+\fill[agua] (0.0, 0.0) rectangle (13.2, 2.55);
+
+% ==========================================
+% (a) STABLE (vertical, G debajo de B)
+% ==========================================
+\begin{scope}[shift={(2.10, 1.85)}]
+    \dibujarbarco{0}
+
+    % Punto B arriba y fuerza F_B hacia arriba
+    \node[punto] at (0, 0.40) {};
+    \node[etiqueta, right] at (0.07, 0.40) {$B$};
+    \draw[fuerza] (0, 0.50) -- (0, 1.22);
+    \node[etiqueta, left] at (-0.07, 0.42) {$F_B$};
+
+    % Punto G abajo y peso W hacia abajo
+    \node[punto] at (0, 0.02) {};
+    \node[etiqueta, right] at (0.07, 0.02) {$G$};
+    \draw[fuerza] (0, -0.08) -- (0, -0.65);
+    \node[etiqueta, left] at (-0.07, -0.35) {$W$};
+\end{scope}
+\node[etiqueta] at (2.10, -0.42) {$(a)$ Stable};
+
+% Símbolo de superficie libre entre barco (a) y barco (b)
+\draw[black!85, semithick, fill=white] (4.30, 2.75) -- (4.55, 2.75) -- (4.425, 2.55) -- cycle;
+\draw[black!85, semithick] (4.21, 2.47) -- (4.64, 2.47);
+\draw[black!85, thin] (4.30, 2.40) -- (4.55, 2.40);
+
+% ==========================================
+% (b) STABLE (inclinado -11°, M encima de G)
+% ==========================================
+\begin{scope}[shift={(6.60, 1.85)}]
+    \dibujarbarco{-11}
+
+    % Punto G sobre el eje inclinado (-11°)
+    \coordinate (Gb) at ({0.78*sin(11)}, {0.78*cos(11)});
+    \node[punto] at (Gb) {};
+    \node[etiqueta, left] at ($(Gb) + (-0.04, 0.04)$) {$G$};
+    \draw[fuerza] (Gb) -- ++(0, -0.78);
+
+    % Nuevo centro de flotación B' desplazado a la derecha (x = 0.41)
+    \coordinate (Bp) at (0.41, 0.06);
+    \node[punto] at (Bp) {};
+    \node[etiqueta, right] at (0.47, 0.06) {$B'$};
+    \draw[fuerza] (0.41, -0.60) -- (0.41, -0.04);
+
+    % Línea vertical discontinua cortando el eje inclinado en M
+    \draw[black!80, dashed, semithick] (0.41, 0.12) -- (0.41, 2.65);
+    \coordinate (Mb) at (0.41, 2.11);
+    \node[punto] at (Mb) {};
+    \node[etiqueta, right] at (0.47, 2.11) {$M$};
+
+    % Etiqueta "Metacenter" con flecha curva
+    \node[etiqueta, left] at (0.10, 2.88) {Metacenter};
+    \draw[->, >={Stealth[length=1.2mm]}, black!80, thin] (0.18, 2.88) to[bend left=45] (0.82, 2.02);
+
+    % Flecha curva verde de momento restaurador (antihorario)
+    \draw[momento] (-0.10, -0.82) arc (-108:-32:1.15);
+    \node[etiqueta, align=left, below right] at (-0.02, -0.88) {Restoring\\moment};
+\end{scope}
+\node[etiqueta] at (6.60, -0.42) {$(b)$ Stable};
+
+% ==========================================
+% (c) UNSTABLE (más inclinado -19°, G alto -> M debajo de G)
+% ==========================================
+\begin{scope}[shift={(10.95, 1.85)}]
+    \dibujarbarco{-19}
+
+    % Punto G alto sobre el eje inclinado (-19°)
+    \coordinate (Gc) at ({1.05*sin(19)}, {1.05*cos(19)});
+    \node[punto] at (Gc) {};
+    \node[etiqueta, right] at ($(Gc) + (0.05, -0.04)$) {$G$};
+    \draw[fuerza] (Gc) -- ++(0, -0.78);
+
+    % Nuevo centro de flotación B'' (x = 0.14)
+    \coordinate (Bpp) at (0.14, 0.04);
+    \node[punto] at (Bpp) {};
+    \node[etiqueta, right] at (0.20, 0.04) {$B''$};
+    \draw[fuerza] (0.14, -0.62) -- (0.14, -0.06);
+
+    % Línea vertical discontinua cortando el eje inclinado en M (debajo de G)
+    \draw[black!80, dashed, semithick] (0.14, 0.10) -- (0.14, 1.65);
+    \coordinate (Mc) at (0.14, 0.41);
+    \node[punto] at (Mc) {};
+    \node[etiqueta, left] at (0.08, 0.41) {$M$};
+
+    % Flecha curva verde de momento volcador (horario)
+    \draw[momento] (1.35, 0.15) arc (-22:-82:1.45);
+    \node[etiqueta, align=left, below right] at (0.28, -0.72) {Overturning\\moment};
+\end{scope}
+\node[etiqueta] at (10.95, -0.42) {$(c)$ Unstable};
+
+% Línea blanca de superficie libre sobre los cascos
+\draw[white, line width=1.0pt] (0.0, 2.55) -- (13.2, 2.55);
+
+\end{tikzpicture}
 \end{textblock*}
 \end{block}
 \end{frame}
@@ -369,8 +1209,78 @@ donde $\delta m = \rho\ dV = \rho\ dx\ dy\ dz$ es la masa del elemento de fluido
 Si hacemos un balance de fuerzas sobre el elemento, las fuerzas actuantes sobre este son las fuerzas hidroest\'aticas sobre las caras del elemento  y el peso del elemento en direcci\'on $z$ negativo.
 \column{0.4\textwidth}
 % Fig 3.53 Cengel
-\begin{textblock*}{5cm}(7.6cm,1cm) % {block width} (coords)
-\includegraphics[width=\textwidth]{body}
+\begin{textblock*}{5.2cm}(7.05cm,1.35cm) % {block width} (coords)
+\begin{tikzpicture}[
+    scale=0.62,
+    carafrontal/.style={fill=blue!22!cyan!18, draw=black!85, semithick},
+    carasup/.style={fill=blue!14!cyan!10, draw=black!85, semithick},
+    carader/.style={fill=blue!38!cyan!30, draw=black!85, semithick},
+    oculta/.style={black!75, dashed, semithick},
+    fuerza/.style={->, >={Stealth[length=1.7mm]}, green!62!black, line width=1.4pt},
+    fuerzadisc/.style={->, >={Stealth[length=1.7mm]}, green!62!black, line width=1.4pt, dash pattern=on 2.3pt off 1.8pt},
+    eje/.style={->, >={Stealth[length=1.4mm]}, black!85, semithick},
+    etiqueta/.style={font=\scriptsize, text=black!85}
+]
+
+% 1. Coordenadas del paralelepípedo diferencial (dx, dy, dz)
+\coordinate (A) at (1.65, 1.35);
+\coordinate (B) at (4.45, 1.35);
+\coordinate (C) at (4.45, 3.85);
+\coordinate (D) at (1.65, 3.85);
+
+\coordinate (Ap) at (3.05, 2.40);
+\coordinate (Bp) at (5.85, 2.40);
+\coordinate (Cp) at (5.85, 4.90);
+\coordinate (Dp) at (3.05, 4.90);
+
+% Relleno de caras visibles
+\fill[carafrontal] (A) -- (B) -- (C) -- (D) -- cycle;
+\fill[carasup] (D) -- (C) -- (Cp) -- (Dp) -- cycle;
+\fill[carader] (B) -- (Bp) -- (Cp) -- (C) -- cycle;
+
+% Aristas ocultas (discontinuas)
+\draw[oculta] (A) -- (Ap);
+\draw[oculta] (Ap) -- (Bp);
+\draw[oculta] (Ap) -- (Dp);
+
+% Aristas visibles
+\draw[black!85, semithick] (A) -- (B) -- (C) -- (D) -- cycle;
+\draw[black!85, semithick] (D) -- (Dp) -- (Cp) -- (C);
+\draw[black!85, semithick] (B) -- (Bp) -- (Cp);
+
+% Etiquetas de dimensiones dx, dy, dz
+\node[etiqueta, below] at (3.05, 1.28) {$dy$};
+\node[etiqueta, below right] at (5.18, 1.88) {$dx$};
+\node[etiqueta, right] at (5.92, 3.65) {$dz$};
+
+% 2. Centro del elemento P(x,y,z) y fuerza de peso (rho g dx dy dz)
+\coordinate (Centro) at (3.75, 3.125);
+\draw[fuerzadisc] (Centro) -- (3.75, 1.98);
+\fill[red!85!black] (Centro) circle (1.8pt);
+
+\node[etiqueta, right] at (4.05, 2.82) {$P(x, y, z)$};
+\node[etiqueta, left] at (3.60, 2.55) {$\rho g\,dx\,dy\,dz$};
+
+% 3. Fuerza de presión sobre la cara superior
+\draw[fuerza] (3.75, 5.75) -- (3.75, 4.35);
+\node[etiqueta, right] at (3.92, 5.42) {$\left(P + \dfrac{\partial P}{\partial z}\dfrac{dz}{2}\right) dx\,dy$};
+
+% 4. Fuerza de presión sobre la cara inferior
+\draw[fuerza] (3.75, 0.25) -- (3.75, 1.28);
+\draw[fuerzadisc] (3.75, 1.28) -- (3.75, 1.85);
+\node[etiqueta, right] at (3.88, 0.55) {$\left(P - \dfrac{\partial P}{\partial z}\dfrac{dz}{2}\right) dx\,dy$};
+
+% 5. Vector gravedad g arriba a la izquierda
+\draw[->, >={Stealth[length=1.5mm]}, violet!80!black, thick] (1.15, 5.15) -- (1.15, 4.35);
+\node[etiqueta, right] at (1.20, 4.78) {$\vec{g}$};
+
+% 6. Sistema de ejes coordenados (x, y, z) abajo a la izquierda
+\coordinate (O) at (0.85, 0.65);
+\draw[eje] (O) -- (0.85, 1.55) node[left, etiqueta] {$z$};
+\draw[eje] (O) -- (1.85, 0.65) node[below, etiqueta] {$y$};
+\draw[eje] (O) -- (0.35, 0.15) node[above left, etiqueta] {$x$};
+
+\end{tikzpicture}
 \end{textblock*}
 \end{columns}
 \vspace{0.5cm}
@@ -447,8 +1357,97 @@ donde $a_x$, $a_y$ y $a_z$ son las componentes del vector $\vec{a}$ en las direc
 Consideremos un contenedor parcialmente lleno moviendose en linea recta con una aceleraci\'on constante (e.g. carrotanque con combustible en movimiento). De acuerdo con la figura y con la ecuaci\'on general, las ecuaciones de  movimiento se reducen a:
 \column{0.5\textwidth}
 % Fig 3.57 Cengel
-\begin{textblock*}{4cm}(7.6cm,1cm) % {block width} (coords)
-\includegraphics[width=\textwidth]{rigi}
+\begin{textblock*}{5.0cm}(7.45cm,1.15cm) % {block width} (coords)
+\begin{tikzpicture}[
+    scale=0.56,
+    agua/.style={fill=cyan!18!white},
+    isobara/.style={green!62!black, semithick},
+    superficie/.style={green!62!black, line width=1.2pt},
+    pared/.style={black!88, line width=1.1pt},
+    acel/.style={->, >={Stealth[length=1.6mm]}, violet!80!black, line width=1.35pt},
+    aceldisc/.style={->, >={Stealth[length=1.6mm]}, violet!80!black, line width=1.35pt, dash pattern=on 2.3pt off 1.6pt},
+    eje/.style={->, >={Stealth[length=1.3mm]}, black!85, semithick},
+    punto/.style={fill=red!85!black, circle, inner sep=1.2pt},
+    etiqueta/.style={font=\tiny, text=black!85}
+]
+
+% 1. Coordenadas de los puntos 2 y 1 sobre la superficie libre (pendiente = -0.18)
+\coordinate (P2) at (1.55, 3.85);
+\coordinate (P1) at (4.85, 3.256);
+\coordinate (Codo) at (1.55, 3.256);
+
+% 2. Contorno irregular del recipiente (abierto arriba) y relleno del fluido
+\def\contornorecipiente{
+    (0.45, 5.05)
+    .. controls (0.55, 4.10) and (0.75, 3.35) .. (0.85, 2.75)
+    .. controls (0.95, 2.15) and (1.45, 1.85) .. (1.65, 1.35)
+    .. controls (1.90, 0.75) and (2.75, 0.35) .. (3.75, 0.08)
+    .. controls (4.35, -0.05) and (4.85, 0.15) .. (5.35, 0.25)
+    .. controls (6.05, 0.55) and (6.25, 1.85) .. (6.05, 2.75)
+    .. controls (5.85, 3.45) and (5.35, 4.05) .. (5.45, 5.05)
+}
+
+% Recorte interior del recipiente por debajo de la superficie libre inclinada
+\begin{scope}
+    \clip \contornorecipiente -- (0.45, 5.05) -- cycle;
+    \fill[agua] (0.3, -0.2) -- (6.3, -0.2) -- (6.3, 2.995) -- (0.3, 4.075) -- cycle;
+
+    % Líneas de presión constante paralelas a la superficie libre
+    \foreach \dy in {0.62, 1.24, 1.86, 2.48, 3.10, 3.72} {
+        \draw[isobara] (0.3, {4.075 - \dy}) -- (6.3, {2.995 - \dy});
+    }
+
+    % Superficie libre (línea verde más gruesa)
+    \draw[superficie] (0.3, 4.075) -- (6.3, 2.995);
+\end{scope}
+
+% Dibujo de la pared irregular del recipiente
+\draw[pared] \contornorecipiente;
+
+% 3. Triángulo rectángulo de referencia entre puntos 1 y 2
+\draw[black!85, semithick] (P2) -- (Codo) -- (P1);
+\node[punto] at (P2) {};
+\node[punto] at (P1) {};
+
+% Etiquetas 1, 2 y cotas despejadas de las líneas
+\node[etiqueta, above] at (1.55, 3.92) {$2$};
+\node[etiqueta, above right] at (4.88, 3.30) {$1$};
+\node[etiqueta, above] at (2.15, 4.68) {$\Delta z_s = z_{s2} - z_{s1}$};
+\node[etiqueta, below, fill=cyan!18!white, inner sep=1.2pt] at (3.20, 3.18) {$x_1 - x_2$};
+
+% Arco del ángulo theta y etiqueta separada
+\draw[black!80, thin] (P1) ++(180:1.45) arc (180:169.8:1.45);
+\node[etiqueta] at (3.10, 3.43) {$\theta$};
+
+% 4. Etiquetas "Free surface" y "Constant pressure lines" fuera de las líneas
+\node[etiqueta, align=left] at (4.42, 4.48) {Free\\surface};
+\draw[->, >={Stealth[length=1.3mm]}, black!80, semithick] (3.85, 4.25) -- (3.05, 3.62);
+
+\node[etiqueta, align=left, left] at (1.25, 0.72) {Constant\\pressure\\lines};
+\draw[->, >={Stealth[length=1.3mm]}, black!80, semithick] (1.28, 0.85) -- (2.45, 1.58);
+
+% 5. Ejes coordenados (x, z) arriba a la izquierda
+\coordinate (O) at (1.85, 5.68);
+\draw[eje] (O) -- (1.85, 6.58) node[left, etiqueta] {$z$};
+\draw[eje] (O) -- (2.95, 5.68) node[below, etiqueta] {$x$};
+
+% 6. Vector aceleración a y sus componentes ax, az arriba a la derecha
+\coordinate (A0) at (4.65, 5.52);
+\coordinate (Ax) at (6.65, 5.52);
+\coordinate (Az) at (4.65, 6.48);
+\coordinate (A)  at (6.65, 6.48);
+
+\draw[black!75, densely dotted, thin] (Az) -- (A) -- (Ax);
+\draw[aceldisc] (A0) -- (Ax) node[below left, etiqueta] {$a_x$};
+\draw[aceldisc] (A0) -- (Az) node[left, etiqueta] {$a_z$};
+\draw[acel] (A0) -- (A);
+\node[etiqueta] at (5.52, 6.20) {$\vec{a}$};
+
+% 7. Vector gravedad g a la derecha
+\draw[->, >={Stealth[length=1.5mm]}, violet!80!black, thick] (6.35, 4.25) -- (6.35, 3.45);
+\node[etiqueta, left] at (6.30, 3.88) {$\vec{g}$};
+
+\end{tikzpicture}
 \end{textblock*}
 \end{columns}
 \vspace{0.5cm}
@@ -465,18 +1464,106 @@ $$
 \vspace{-0.4cm}
 Para determinar la diferencia de presi\'on entre los puntos 1 y 2 (ver figura), integramos la ecuaci\'on para $x$ y $z$:
 \begin{center}
-\includegraphics[width=0.3\textwidth]{rigi}
+\begin{tikzpicture}[
+    scale=0.54,
+    agua/.style={fill=cyan!18!white},
+    isobara/.style={green!62!black, semithick},
+    superficie/.style={green!62!black, line width=1.2pt},
+    pared/.style={black!88, line width=1.1pt},
+    acel/.style={->, >={Stealth[length=1.6mm]}, violet!80!black, line width=1.35pt},
+    aceldisc/.style={->, >={Stealth[length=1.6mm]}, violet!80!black, line width=1.35pt, dash pattern=on 2.3pt off 1.6pt},
+    eje/.style={->, >={Stealth[length=1.3mm]}, black!85, semithick},
+    punto/.style={fill=red!85!black, circle, inner sep=1.2pt},
+    etiqueta/.style={font=\tiny, text=black!85}
+]
+
+% 1. Coordenadas de los puntos 2 y 1 sobre la superficie libre (pendiente = -0.18)
+\coordinate (P2) at (1.55, 3.85);
+\coordinate (P1) at (4.85, 3.256);
+\coordinate (Codo) at (1.55, 3.256);
+
+% 2. Contorno irregular del recipiente (abierto arriba) y relleno del fluido
+\def\contornorecipiente{
+    (0.45, 5.05)
+    .. controls (0.55, 4.10) and (0.75, 3.35) .. (0.85, 2.75)
+    .. controls (0.95, 2.15) and (1.45, 1.85) .. (1.65, 1.35)
+    .. controls (1.90, 0.75) and (2.75, 0.35) .. (3.75, 0.08)
+    .. controls (4.35, -0.05) and (4.85, 0.15) .. (5.35, 0.25)
+    .. controls (6.05, 0.55) and (6.25, 1.85) .. (6.05, 2.75)
+    .. controls (5.85, 3.45) and (5.35, 4.05) .. (5.45, 5.05)
+}
+
+% Recorte interior del recipiente por debajo de la superficie libre inclinada
+\begin{scope}
+    \clip \contornorecipiente -- (0.45, 5.05) -- cycle;
+    \fill[agua] (0.3, -0.2) -- (6.3, -0.2) -- (6.3, 2.995) -- (0.3, 4.075) -- cycle;
+
+    % Líneas de presión constante paralelas a la superficie libre
+    \foreach \dy in {0.62, 1.24, 1.86, 2.48, 3.10, 3.72} {
+        \draw[isobara] (0.3, {4.075 - \dy}) -- (6.3, {2.995 - \dy});
+    }
+
+    % Superficie libre (línea verde más gruesa)
+    \draw[superficie] (0.3, 4.075) -- (6.3, 2.995);
+\end{scope}
+
+% Dibujo de la pared irregular del recipiente
+\draw[pared] \contornorecipiente;
+
+% 3. Triángulo rectángulo de referencia entre puntos 1 y 2
+\draw[black!85, semithick] (P2) -- (Codo) -- (P1);
+\node[punto] at (P2) {};
+\node[punto] at (P1) {};
+
+% Etiquetas 1, 2 y cotas despejadas de las líneas
+\node[etiqueta, above] at (1.55, 3.92) {$2$};
+\node[etiqueta, above right] at (4.88, 3.30) {$1$};
+\node[etiqueta, above] at (2.15, 4.68) {$\Delta z_s = z_{s2} - z_{s1}$};
+\node[etiqueta, below, fill=cyan!18!white, inner sep=1.2pt] at (3.20, 3.18) {$x_1 - x_2$};
+
+% Arco del ángulo theta y etiqueta separada
+\draw[black!80, thin] (P1) ++(180:1.45) arc (180:169.8:1.45);
+\node[etiqueta] at (3.10, 3.43) {$\theta$};
+
+% 4. Etiquetas "Free surface" y "Constant pressure lines" fuera de las líneas
+\node[etiqueta, align=left] at (4.42, 4.48) {Free\\surface};
+\draw[->, >={Stealth[length=1.3mm]}, black!80, semithick] (3.85, 4.25) -- (3.05, 3.62);
+
+\node[etiqueta, align=left, left] at (1.25, 0.72) {Constant\\pressure\\lines};
+\draw[->, >={Stealth[length=1.3mm]}, black!80, semithick] (1.28, 0.85) -- (2.45, 1.58);
+
+% 5. Ejes coordenados (x, z) arriba a la izquierda
+\coordinate (O) at (1.85, 5.68);
+\draw[eje] (O) -- (1.85, 6.58) node[left, etiqueta] {$z$};
+\draw[eje] (O) -- (2.95, 5.68) node[below, etiqueta] {$x$};
+
+% 6. Vector aceleración a y sus componentes ax, az arriba a la derecha
+\coordinate (A0) at (4.65, 5.52);
+\coordinate (Ax) at (6.65, 5.52);
+\coordinate (Az) at (4.65, 6.48);
+\coordinate (A)  at (6.65, 6.48);
+
+\draw[black!75, densely dotted, thin] (Az) -- (A) -- (Ax);
+\draw[aceldisc] (A0) -- (Ax) node[below left, etiqueta] {$a_x$};
+\draw[aceldisc] (A0) -- (Az) node[left, etiqueta] {$a_z$};
+\draw[acel] (A0) -- (A);
+\node[etiqueta] at (5.52, 6.20) {$\vec{a}$};
+
+% 7. Vector gravedad g a la derecha
+\draw[->, >={Stealth[length=1.5mm]}, violet!80!black, thick] (6.35, 4.25) -- (6.35, 3.45);
+\node[etiqueta, left] at (6.30, 3.88) {$\vec{g}$};
+
+\end{tikzpicture}
 \end{center}
+\vspace{-0.25cm}
 $$
-P_2 - P_1 = -\rho a_x (x_2 - x_1 ) - \rho(g+ a_z )(z_2 - z_1 )
+P_2 - P_1 = -\rho a_x (x_2 - x_1 ) - \rho(g+ a_z )(z_2 - z_1 ) 
 $$
-%\begin{textblock*}{4cm}(7.6cm,1cm) % {block width} (coords)
-%\includegraphics[width=\textwidth]{rigi}
-%\end{textblock*}
 Si tomamos como origen el punto 1 ($x=0$ y $z=0$) en donde la presi\'on $P=P_0$, la \emph{variaci\'on de presi\'on en cualquier punto del fluido} es:
 \begin{equation*}
 \tcbox[nobeforeafter]{\(  P = P_0 - \rho a_x x - \rho(g + a_z) z \)}
 \end{equation*}
+\end{frame}
 %$$
 %P = P_0 - \rho a_x x - \rho(g + a_z) z
 %$$
@@ -486,8 +1573,97 @@ Si tomamos como origen el punto 1 ($x=0$ y $z=0$) en donde la presi\'on $P=P_0$,
 \vspace{-0.4cm}
 Si deseamos calcular el c\'ambio de elevaci\'on de la superficie libre del fluido, el c\'ambio de nivel del punto 2 con respecto a 1, y de acuerdo a la ecuaci\'on anterior $P_1 = P_2$, es:
 \vspace{0.5cm}
-\begin{textblock*}{2.8cm}(9.6cm,2.5cm) % {block width} (coords)
-\includegraphics[width=\textwidth]{rigi}
+\begin{textblock*}{3.0cm}(9.45cm,2.45cm) % {block width} (coords)
+\begin{tikzpicture}[
+    scale=0.42,
+    agua/.style={fill=cyan!18!white},
+    isobara/.style={green!62!black, semithick},
+    superficie/.style={green!62!black, line width=1.1pt},
+    pared/.style={black!88, line width=1.0pt},
+    acel/.style={->, >={Stealth[length=1.3mm]}, violet!80!black, line width=1.2pt},
+    aceldisc/.style={->, >={Stealth[length=1.3mm]}, violet!80!black, line width=1.2pt, dash pattern=on 2.0pt off 1.4pt},
+    eje/.style={->, >={Stealth[length=1.1mm]}, black!85, semithick},
+    punto/.style={fill=red!85!black, circle, inner sep=1.0pt},
+    etiqueta/.style={font=\tiny, text=black!85, scale=0.82}
+]
+
+% 1. Coordenadas de los puntos 2 y 1 sobre la superficie libre (pendiente = -0.18)
+\coordinate (P2) at (1.55, 3.85);
+\coordinate (P1) at (4.85, 3.256);
+\coordinate (Codo) at (1.55, 3.256);
+
+% 2. Contorno irregular del recipiente (abierto arriba) y relleno del fluido
+\def\contornorecipiente{
+    (0.45, 5.05)
+    .. controls (0.55, 4.10) and (0.75, 3.35) .. (0.85, 2.75)
+    .. controls (0.95, 2.15) and (1.45, 1.85) .. (1.65, 1.35)
+    .. controls (1.90, 0.75) and (2.75, 0.35) .. (3.75, 0.08)
+    .. controls (4.35, -0.05) and (4.85, 0.15) .. (5.35, 0.25)
+    .. controls (6.05, 0.55) and (6.25, 1.85) .. (6.05, 2.75)
+    .. controls (5.85, 3.45) and (5.35, 4.05) .. (5.45, 5.05)
+}
+
+% Recorte interior del recipiente por debajo de la superficie libre inclinada
+\begin{scope}
+    \clip \contornorecipiente -- (0.45, 5.05) -- cycle;
+    \fill[agua] (0.3, -0.2) -- (6.3, -0.2) -- (6.3, 2.995) -- (0.3, 4.075) -- cycle;
+
+    % Líneas de presión constante paralelas a la superficie libre
+    \foreach \dy in {0.62, 1.24, 1.86, 2.48, 3.10, 3.72} {
+        \draw[isobara] (0.3, {4.075 - \dy}) -- (6.3, {2.995 - \dy});
+    }
+
+    % Superficie libre (línea verde más gruesa)
+    \draw[superficie] (0.3, 4.075) -- (6.3, 2.995);
+\end{scope}
+
+% Dibujo de la pared irregular del recipiente
+\draw[pared] \contornorecipiente;
+
+% 3. Triángulo rectángulo de referencia entre puntos 1 y 2
+\draw[black!85, semithick] (P2) -- (Codo) -- (P1);
+\node[punto] at (P2) {};
+\node[punto] at (P1) {};
+
+% Etiquetas 1, 2 y cotas despejadas de las líneas
+\node[etiqueta, above] at (1.55, 3.92) {$2$};
+\node[etiqueta, above right] at (4.88, 3.30) {$1$};
+\node[etiqueta, above] at (2.15, 4.68) {$\Delta z_s = z_{s2} - z_{s1}$};
+\node[etiqueta, below, fill=cyan!18!white, inner sep=1pt] at (3.20, 3.18) {$x_1 - x_2$};
+
+% Arco del ángulo theta y etiqueta separada
+\draw[black!80, thin] (P1) ++(180:1.45) arc (180:169.8:1.45);
+\node[etiqueta] at (3.10, 3.43) {$\theta$};
+
+% 4. Etiquetas "Free surface" y "Constant pressure lines" fuera de las líneas
+\node[etiqueta, align=left] at (4.42, 4.48) {Free\\surface};
+\draw[->, >={Stealth[length=1.1mm]}, black!80, semithick] (3.85, 4.25) -- (3.05, 3.62);
+
+\node[etiqueta, align=left, left] at (1.25, 0.72) {Constant\\pressure\\lines};
+\draw[->, >={Stealth[length=1.1mm]}, black!80, semithick] (1.28, 0.85) -- (2.45, 1.58);
+
+% 5. Ejes coordenados (x, z) arriba a la izquierda
+\coordinate (O) at (1.85, 5.68);
+\draw[eje] (O) -- (1.85, 6.58) node[left, etiqueta] {$z$};
+\draw[eje] (O) -- (2.95, 5.68) node[below, etiqueta] {$x$};
+
+% 6. Vector aceleración a y sus componentes ax, az arriba a la derecha
+\coordinate (A0) at (4.65, 5.52);
+\coordinate (Ax) at (6.65, 5.52);
+\coordinate (Az) at (4.65, 6.48);
+\coordinate (A)  at (6.65, 6.48);
+
+\draw[black!75, densely dotted, thin] (Az) -- (A) -- (Ax);
+\draw[aceldisc] (A0) -- (Ax) node[below left, etiqueta] {$a_x$};
+\draw[aceldisc] (A0) -- (Az) node[left, etiqueta] {$a_z$};
+\draw[acel] (A0) -- (A);
+\node[etiqueta] at (5.52, 6.20) {$\vec{a}$};
+
+% 7. Vector gravedad g a la derecha
+\draw[->, >={Stealth[length=1.3mm]}, violet!80!black, thick] (6.35, 4.25) -- (6.35, 3.45);
+\node[etiqueta, left] at (6.30, 3.88) {$\vec{g}$};
+
+\end{tikzpicture}
 \end{textblock*}
 \begin{flalign*}
 &\Delta z_s = z_{s2} - z_{s1} = -\frac{a_x}{g+a_z} (x_2 - x_1)&
@@ -515,9 +1691,70 @@ Si hacemos rotar un vaso lleno de agua alrededor de su eje vertical, el agua tie
 \column{0.4\textwidth}
 \vspace{-0.4cm}
 % Fig 3.59 Cengel
-\begin{center}
-\includegraphics[width=4cm]{cili}
-\end{center}
+\begin{textblock*}{4.6cm}(7.85cm,1.25cm) % {block width} (coords)
+\begin{tikzpicture}[
+    scale=0.86,
+    agua/.style={fill=cyan!28!white},
+    pared/.style={black!88, line width=1.45pt},
+    eje/.style={black!75, dash pattern=on 6pt off 2pt on 1.5pt off 2pt, thin},
+    cota/.style={<->, >={Stealth[length=1.6mm]}, black!85, semithick},
+    vector/.style={->, >={Stealth[length=1.7mm]}, black!85, semithick},
+    rotacion/.style={->, >={Stealth[length=1.8mm]}, blue!65!cyan!85!black, thick},
+    etiqueta/.style={font=\footnotesize, text=black!85}
+]
+
+% 1. Relleno completo del agua dentro del cilindro bajo la superficie parabólica
+\fill[agua] (-1.65, 1.0) -- (-1.65, 4.2034)
+    -- plot[domain=-1.65:1.65, samples=60] (\x, {3.55 + 0.24*\x*\x})
+    -- (1.65, 1.0) -- cycle;
+
+% Superficie libre parabólica
+\draw[black!85, semithick] plot[domain=-1.65:1.65, samples=60] (\x, {3.55 + 0.24*\x*\x});
+
+% Nivel inicial en reposo (línea discontinua horizontal h_o)
+\draw[black!85, dashed, semithick] (-1.65, 3.877) -- (1.65, 3.877);
+
+% Paredes del cilindro (abierto arriba)
+\draw[pared] (-1.65, 5.25) -- (-1.65, 1.0) -- (1.65, 1.0) -- (1.65, 5.25);
+
+% 2. Eje central de rotación y flecha curva omega
+\draw[eje] (0.0, 0.05) -- (0.0, 5.95);
+\node[etiqueta, align=center, above] at (0.0, 5.98) {Axis of\\rotation};
+
+% Flecha elíptica de rotación omega alrededor del eje
+\draw[rotacion] (-0.42, 5.80) arc (125:415:0.75 and 0.24);
+\node[etiqueta, right] at (0.85, 5.75) {$\omega$};
+
+% 3. Cotas verticales: h_o (izquierda), z_s (interior izq.), h_c (interior der.)
+\draw[black!80, thin] (-2.28, 1.0) -- (-1.72, 1.0);
+\draw[black!80, thin] (-2.28, 3.877) -- (-1.72, 3.877);
+\draw[cota] (-2.05, 1.0) -- (-2.05, 3.877) node[midway, left, etiqueta] {$h_o$};
+
+% Cota z_s
+\draw[cota] (-0.62, 1.0) -- (-0.62, 3.642) node[midway, left, etiqueta, fill=cyan!28!white, inner sep=1pt] {$z_s$};
+
+% Cota h_c
+\draw[black!80, thin] (0.0, 3.55) -- (0.88, 3.55);
+\draw[cota] (0.58, 1.0) -- (0.58, 3.55) node[midway, right, etiqueta, fill=cyan!28!white, inner sep=1pt] {$h_c$};
+
+% 4. Etiqueta "Free surface" con flecha apuntando a la parábola
+\node[etiqueta, align=left] at (-0.82, 4.72) {Free\\surface};
+\draw[->, >={Stealth[length=1.5mm]}, black!80, semithick] (-0.25, 4.52) -- (0.55, 3.74);
+
+% 5. Ejes coordenados (r, z) en el fondo del cilindro y cota del radio R
+\draw[vector] (0.0, 1.0) -- (0.0, 2.05) node[left, etiqueta, fill=cyan!28!white, inner sep=1pt] {$z$};
+\draw[vector] (0.0, 1.0) -- (0.95, 1.0) node[below, etiqueta] {$r$};
+
+% Cota del radio R debajo del fondo
+\draw[black!80, thin] (1.65, 0.92) -- (1.65, 0.22);
+\draw[vector] (0.0, 0.52) -- (1.65, 0.52) node[midway, below, etiqueta] {$R$};
+
+% 6. Vector gravedad g abajo a la izquierda
+\draw[->, >={Stealth[length=1.7mm]}, violet!80!black, thick] (-0.75, 0.82) -- (-0.75, 0.15);
+\node[etiqueta, below right] at (-0.75, 0.42) {$\vec{g}$};
+
+\end{tikzpicture}
+\end{textblock*}
 \end{columns}
 \end{frame}
 
