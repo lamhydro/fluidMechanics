@@ -94,9 +94,95 @@ $$
 En la ecuacion~\ref{ace}, el termino $\partial \vec{V}/\partial t$ es conocida como la \emph{aceleracion local} y es diferente de zero para flujo no permanente. El segundo termino, $(\vec{V} \cdot \vec{\nabla})\vec{V}$ es conocido como la \emph{aceleracion advectiva} o la \emph{aceleracion convectiva}. Esta \'ultimo explica el movimiento de las particulas (adveci\'on o convecci\'on) de una localizacion hacia otra en el fluido donde el campo de velocidades del fluido es diferente. Por ejemplo consideremos la salida de agua de una manguera cuyo orificio de salida se reduce gradualmente (ver figura~\ref{acel}). En el sistema Euleriano, el flujo es considerado permanente ya que las propiedades del flujo en cualquier punto del flujo no cambian con el tiempo. Sin embardo, las particulas cambian de velocidad y se aceleran a la salida de la manguera en la reduccion gradual. Por lo tanto, la aceleracion no es zero debido al termino de aceleracion advectiva en la ecuacion~\ref{ace}. Se puede concluir que el flujo puede ser considerado \emph{permanente} desde un marco de referencia \emph{Euleriano} y \emph{no permanente} desde un marco de referencia \emph{Lagrangiano} que se mueve con el fluido. 
 
 % Fig 4-8 Cengel 
+% Fig 4-8 Cengel (Vectorizado 100% en TikZ)
 \begin{figure}[h]
 \centering
-\includegraphics[width=8cm]{visco0}
+\begin{tikzpicture}[
+    scale=1.0,
+    vel/.style={-latex, blue!75!cyan!85!black, line width=0.85pt},
+    drag/.style={-latex, green!65!black, line width=2.4pt},
+    etiquetaV/.style={font=\normalsize\itshape, text=blue!75!cyan!85!black},
+    etiquetaMedio/.style={font=\normalsize},
+    etiquetaDrag/.style={font=\small, align=center}
+]
+
+% ==========================================
+% 1. PANEL SUPERIOR: AIR (Cielo azul degradado)
+% ==========================================
+\shade[top color=cyan!35!blue!35, bottom color=cyan!18!blue!22] (0, 3.1) rectangle (7.2, 6.2);
+
+% Perfil de velocidad V (5 flechas azules a la izquierda)
+\node[etiquetaV] at (0.85, 5.65) {$V$};
+\foreach \y in {3.75, 4.15, 4.55, 4.95, 5.35} {
+    \draw[vel] (0.45, \y) -- (1.28, \y);
+}
+\node[etiquetaMedio, text=black!85] at (1.95, 5.65) {Air};
+
+% Silueta aerodinámica estilizada (Águila en planeo)
+\begin{scope}[shift={(3.55, 4.68)}]
+    % Ala trasera y cuerpo
+    \fill[brown!35!black]
+        (-2.85, -0.05) .. controls (-1.8, 0.28) and (-0.8, 0.25) .. (-0.25, 0.12)
+        .. controls (0.5, 0.48) and (1.8, 0.65) .. (3.35, 0.55)
+        .. controls (2.5, 0.18) and (1.4, -0.02) .. (0.65, -0.08)
+        .. controls (0.1, -0.22) and (-0.5, -0.18) .. (-0.95, -0.08)
+        .. controls (-1.7, -0.02) and (-2.3, -0.10) .. (-2.85, -0.05) -- cycle;
+    % Cabeza blanca y pico amarillo
+    \fill[white!95!gray]
+        (-0.95, -0.05) .. controls (-0.75, 0.18) and (-0.35, 0.18) .. (-0.22, -0.02)
+        .. controls (-0.35, -0.18) and (-0.75, -0.16) .. (-0.95, -0.05) -- cycle;
+    \fill[orange!80!yellow]
+        (-1.12, -0.08) .. controls (-1.02, -0.01) and (-0.92, -0.02) .. (-0.90, -0.09)
+        .. controls (-0.98, -0.12) and (-1.06, -0.12) .. (-1.12, -0.08) -- cycle;
+    % Cola blanca
+    \fill[white!90!gray]
+        (0.75, -0.05) -- (1.95, 0.08) -- (1.85, -0.22) -- (0.72, -0.12) -- cycle;
+\end{scope}
+
+% Flecha verde con contorno blanco (Drag force)
+\draw[white, line width=3.6pt, -latex] (3.18, 4.65) -- (4.18, 4.65);
+\draw[drag] (3.20, 4.65) -- (4.14, 4.65);
+\node[etiquetaDrag, text=black!90] at (3.68, 3.85) {Drag\\[-2pt]force};
+
+% ==========================================
+% 2. PANEL INFERIOR: WATER (Océano azul profundo)
+% ==========================================
+\shade[top color=cyan!85!blue!85, bottom color=blue!65!cyan!85] (0, 0) rectangle (7.2, 3.1);
+
+% Perfil de velocidad V (5 flechas azules a la izquierda)
+\node[etiquetaV] at (0.85, 2.55) {$V$};
+\foreach \y in {0.65, 1.05, 1.45, 1.85, 2.25} {
+    \draw[vel] (0.45, \y) -- (1.28, \y);
+}
+\node[etiquetaMedio, text=white!95] at (2.05, 2.55) {Water};
+
+% Silueta hidrodinámica estilizada (Tiburón)
+\begin{scope}[shift={(3.55, 1.55)}]
+    % Cuerpo fusiforme, aleta dorsal y aleta caudal
+    \shade[top color=slate!65!cyan!80, bottom color=white!88!cyan]
+        (-2.35, 0.02) .. controls (-1.75, 0.35) and (-0.85, 0.42) .. (-0.15, 0.36)
+        -- (0.05, 0.85) -- (0.32, 0.34)
+        .. controls (1.15, 0.25) and (1.75, 0.14) .. (2.15, 0.08)
+        -- (2.78, 0.72) -- (2.42, 0.02) -- (2.68, -0.52) -- (2.12, -0.08)
+        .. controls (1.45, -0.18) and (0.65, -0.25) .. (-0.15, -0.28)
+        .. controls (-1.05, -0.32) and (-1.85, -0.20) .. (-2.35, 0.02) -- cycle;
+    % Aleta pectoral
+    \fill[cyan!35!blue!70]
+        (-0.55, -0.16) -- (0.15, -0.58) -- (-0.05, -0.14) -- cycle;
+\end{scope}
+
+% Flecha verde con contorno blanco (Drag force)
+\draw[white, line width=3.6pt, -latex] (3.18, 1.52) -- (4.18, 1.52);
+\draw[drag] (3.20, 1.52) -- (4.14, 1.52);
+\node[etiquetaDrag, text=white!95] at (3.68, 0.75) {Drag\\[-2pt]force};
+
+% ==========================================
+% 3. MARCO EXTERIOR Y LÍNEA DIVISORIA CENTRAL
+% ==========================================
+\draw[black!85, line width=0.9pt] (0, 3.1) -- (7.2, 3.1);
+\draw[black!85, line width=1.1pt] (0, 0) rectangle (7.2, 6.2);
+
+\end{tikzpicture}
 \caption{Flujo a la salida de un manguera cuyo orificio se reduce y acelera el flujo a la salida.}
 \label{acel}
 \end{figure}
@@ -119,9 +205,60 @@ la cual representa la tasa de cambio de la presion  de una particula que se muev
 \subsection{Lineas de flujo}
 Una \textbf{linea de flujo} es una curva que es tangente al vector de velocidad local en un instante de tiempo. Las lineas de flujo indican la direccion instantanea del movimiento del flujo. Esto quiere decir que en \emph{flujo no permanente} las lineas de flujo cambian con el tiempo. Si consideramos una longitud de arco infinitesimal $d\vec{r}=dx\vec{i}+dy\vec{j}+dz\vec{k}$ a lo largo de una linea de flujo donde $d\vec{r}$ es paralela al vector de velocidad local $\vec{V}=u\vec{i}+v\vec{j}+w\vec{k}$, por similaridad de triangulos $d\vec{r}$ debe ser proporcional a $\vec{V}$ (ver figura~\ref{strl}):
 % Fig 4-16 Cengel 
+% Fig 4-16 Cengel (Vectorizado en TikZ)
 \begin{figure}[h]
 \centering
-\includegraphics[width=8cm]{strl}
+\begin{tikzpicture}[
+    scale=1.15,
+    eje/.style={-latex, black!85, semithick},
+    stream/.style={blue!65!cyan!85!black, line width=1.05pt},
+    vel/.style={-latex, blue!65!cyan!85!black, line width=1.45pt},
+    compvel/.style={-latex, blue!65!cyan!85!black, line width=1.05pt},
+    drvec/.style={-latex, black!90, line width=1.2pt},
+    dif/.style={black!85, line width=0.95pt},
+    guia/.style={black!80, thin},
+    etiqueta/.style={font=\small, text=black!90}
+]
+
+% 1. Sistema de referencia xy (esquina inferior izquierda)
+\draw[eje] (1.1, 0.35) -- (2.05, 0.35) node[below=1pt, font=\small] {$x$};
+\draw[eje] (1.1, 0.35) -- (1.1, 1.30) node[right=1pt, font=\small] {$y$};
+
+% 2. Línea de corriente (Streamline)
+\draw[stream] (-0.2, 1.25) .. controls (1.6, 2.35) and (4.5, 3.15) .. (7.2, 3.25);
+
+% 3. Coordenadas del punto (x, y) y vector velocidad V
+\coordinate (P)  at (2.25, 2.32);
+\coordinate (Vtip) at (6.35, 3.68);
+\coordinate (Vx)   at (6.35, 2.32);
+
+% 4. Triángulo grande de componentes de velocidad (u, v, V)
+\draw[vel]     (P)  -- (Vtip) node[above left=1pt, font=\small] {$\vec{V}$};
+\draw[compvel] (P)  -- (Vx)   node[midway, below=12pt, xshift=10pt, font=\small] {$u$};
+\draw[compvel] (Vx) -- (Vtip) node[midway, right=2pt, font=\small] {$v$};
+
+% 5. Triángulo pequeño de desplazamientos diferenciales (dx, dy, dr)
+\coordinate (P2) at (4.05, 2.917);
+\coordinate (Px) at (4.05, 2.32);
+
+\draw[dif]   (P)  -- (Px) node[midway, below=1pt, font=\small] {$dx$};
+\draw[dif]   (Px) -- (P2) node[midway, right=1pt, font=\small] {$dy$};
+\draw[drvec] (P)  -- (P2) node[midway, above left=2pt, font=\small] {$d\vec{r}$};
+
+% 6. Punto rojo en (x, y)
+\fill[red!85!black] (P) circle (2.6pt);
+
+% 7. Líneas guía y anotaciones exactas
+\draw[guia] (1.15, 2.72) -- (1.52, 2.08);
+\node[etiqueta, above] at (1.10, 2.72) {Streamline};
+
+\draw[guia] (2.25, 2.25) -- (2.92, 1.38);
+\node[etiqueta, below right=-2pt] at (2.82, 1.40) {Point $(x, y)$};
+
+\draw[guia] (3.85, 3.72) -- (4.05, 2.95);
+\node[etiqueta, above] at (3.70, 3.72) {Point $(x + dx, y + dy)$};
+
+\end{tikzpicture}
 \caption{Linea de flujo y velocidad instantanea local en dos dimensiones.}
 \label{strl}
 \end{figure}
@@ -138,9 +275,50 @@ Conociendo el campo de velocidades, la ecuacion~\ref{lnf} puede ser resuelta ana
 \subsection{Trayectorias de corriente}
 Una \textbf{trayectoria de corriente} es la trayectoria de viaje de una particula de fluido durante un periodo de tiempo siguiendo el metodo \emph{Lagrangiano}. La trayectoria de corriente esta determinada por el vector posicion de una particula ($x(t),\ y(t),\ z(t)$) para un periodo de tiempo (ver figura~\ref{pathl}). La trayectoria de corriente para un campo de velocidades conocido  puede ser calculada como:
 % Fig 4-20 Cengel 
+% Fig 4-20 Cengel (Vectorizado en TikZ)
 \begin{figure}[h]
 \centering
-\includegraphics[width=8cm]{pathl}
+\begin{tikzpicture}[
+    scale=1.12,
+    trayectoria/.style={blue!65!cyan!85!black, line width=2.4pt, dash pattern=on 3.2pt off 2.4pt},
+    particula/.style={ball color=red!85!orange, draw=red!55!black, line width=0.55pt},
+    guia/.style={black!85, thin},
+    etiqueta/.style={font=\small, text=black!90}
+]
+
+% 1. Coordenadas de las posiciones de la partícula
+\coordinate (Pstart) at (0.4, 1.05);
+\coordinate (Pmid)   at (3.15, 1.50);
+\coordinate (Pend)   at (6.25, 2.38);
+
+% 2. Trayectoria discontinua azul (Pathline)
+\draw[trayectoria]
+    (Pstart) .. controls (1.35, 0.92) and (1.75, 1.88) .. (2.45, 1.85)
+             .. controls (2.82, 1.83) and (3.00, 1.62) .. (Pmid)
+             .. controls (3.55, 1.25) and (4.25, 1.55) .. (4.95, 2.25)
+             .. controls (5.45, 2.75) and (5.85, 2.72) .. (Pend);
+
+% 3. Partículas fluidas (esferas rojas sombreadas)
+\shade[particula] (Pstart) circle (3.6pt);
+\shade[particula] (Pmid)   circle (3.6pt);
+\shade[particula] (Pend)   circle (3.6pt);
+
+% 4. Etiqueta superior izquierda: Fluid particle at t = t_start
+\draw[guia] (0.46, 1.15) -- (1.42, 3.02);
+\node[etiqueta, above] at (2.05, 3.02) {Fluid particle at $t = t_{\text{start}}$};
+
+% 5. Etiqueta sobre la curva: Pathline
+\node[etiqueta, above] at (2.25, 2.02) {Pathline};
+
+% 6. Etiqueta inferior central: Fluid particle at some intermediate time
+\draw[guia] (3.15, 1.38) -- (3.22, 0.12);
+\node[etiqueta, below, align=left] at (3.35, 0.10) {Fluid particle at some\\[-1pt]intermediate time};
+
+% 7. Etiqueta inferior derecha: Fluid particle at t = t_end
+\draw[guia] (6.22, 2.26) -- (5.82, 0.88);
+\node[etiqueta, below] at (5.92, 0.85) {Fluid particle at $t = t_{\text{end}}$};
+
+\end{tikzpicture}
 \caption{Trayectoria de corriente de una particula.}
 \label{pathl}
 \end{figure}
@@ -156,9 +334,89 @@ donde $x_{start}$ es la posicion inicial de la particula trazadora en el tiempo 
 \subsection{Lineas de trazos}
 Si insertamos un pequeno tubo dentro de un fluido e introducimos un  trazador continuo dentro del fluido, la curva que forma las diferentes particulas trazadoras liberadas en intervalo de tiempo constante son la \textbf{linea de trazos} (ver figura~\ref{litra}). Note que en la figura~\ref{litra}, el numero sobre la particula indica el orden en que fueron liberadas dentro del fluido. 
 % Fig 4-23 Cengel 
+% Fig 4-23 Cengel (Vectorizado en TikZ)
 \begin{figure}[h]
 \centering
-\includegraphics[width=8cm]{litra}
+\begin{tikzpicture}[
+    scale=1.08,
+    tubo/.style={fill=cyan!45!white, draw=black!85, line width=0.7pt},
+    streak/.style={-latex, green!62!black, line width=2.2pt},
+    particula/.style={ball color=red!85!orange, draw=red!55!black, line width=0.5pt},
+    objeto/.style={fill=brown!45!orange!35, draw=black!85, line width=0.75pt},
+    vel/.style={-latex, blue!65!cyan!85!black, line width=1.1pt},
+    guia/.style={black!85, thin},
+    etiqueta/.style={font=\small, text=black!90}
+]
+
+% 1. Tubo de inyección en L (izquierda)
+\filldraw[tubo]
+    (0.32, 4.35) -- (0.32, 2.25)
+    .. controls (0.32, 2.02) and (0.45, 1.92) .. (0.72, 1.92)
+    -- (1.28, 1.92) -- (1.28, 2.06)
+    -- (0.72, 2.06)
+    .. controls (0.55, 2.06) and (0.48, 2.12) .. (0.48, 2.25)
+    -- (0.48, 4.35) -- cycle;
+
+% Flecha verde de entrada (Dye or smoke)
+\draw[-latex, green!62!black, line width=1.45pt] (0.40, 5.25) -- (0.40, 4.42);
+\node[etiqueta, right] at (0.52, 4.88) {Dye or smoke};
+
+% 2. Objeto romo (Object) en la parte inferior derecha
+\filldraw[objeto]
+    (7.35, 2.95) .. controls (5.20, 2.95) and (3.65, 2.15) .. (3.65, 1.32)
+                 .. controls (3.65, 0.45) and (5.20, 0.02) .. (7.35, 0.02) -- cycle;
+\node[etiqueta] at (4.72, 1.48) {Object};
+
+% 3. Línea de trazos (Streakline) verde con punta de flecha
+\draw[streak]
+    (1.32, 1.99) .. controls (2.55, 2.02) and (3.35, 2.22) .. (4.45, 2.75)
+                 .. controls (5.35, 3.18) and (6.15, 3.35) .. (7.12, 3.42);
+
+% 4. Partículas numeradas 8 a 1 sobre la línea de trazos
+% Partícula 8
+\shade[particula] (1.35, 1.99) circle (3.4pt);
+\node[etiqueta, below=3pt] at (1.35, 1.99) {8};
+
+% Partícula 7
+\shade[particula] (1.88, 2.01) circle (3.4pt);
+\node[etiqueta, below=3pt] at (1.88, 2.01) {7};
+
+% Partícula 6 (señalada por "Injected fluid particle")
+\coordinate (P6) at (2.42, 2.06);
+\shade[particula] (P6) circle (3.4pt);
+\node[etiqueta, below=3pt] at (P6) {6};
+
+% Partícula 5
+\shade[particula] (2.96, 2.16) circle (3.4pt);
+\node[etiqueta, below=3pt] at (2.96, 2.16) {5};
+
+% Partícula 4
+\shade[particula] (3.62, 2.38) circle (3.4pt);
+\node[etiqueta, below=3pt] at (3.62, 2.38) {4};
+
+% Partícula 3
+\shade[particula] (4.52, 2.78) circle (3.4pt);
+\node[etiqueta, above=3pt] at (4.52, 2.78) {3};
+
+% Partícula 2
+\shade[particula] (5.78, 3.25) circle (3.4pt);
+\node[etiqueta, above=3pt] at (5.78, 3.25) {2};
+
+% Partícula 1 (delante de la punta de flecha)
+\shade[particula] (7.22, 3.43) circle (3.4pt);
+\node[etiqueta, above=3pt] at (7.22, 3.43) {1};
+
+% 5. Líneas guía y anotaciones superiores
+\draw[guia] (2.42, 2.18) -- (2.78, 4.05);
+\node[etiqueta, above] at (3.25, 4.05) {Injected fluid particle};
+
+\draw[guia] (3.25, 2.26) -- (3.85, 3.38);
+\node[etiqueta, above] at (4.18, 3.38) {Streakline};
+
+% 6. Vector de velocidad uniforme V (esquina inferior izquierda)
+\draw[vel] (0.25, 1.25) -- (1.45, 1.25) node[midway, below=2pt, font=\small] {$V$};
+
+\end{tikzpicture}
 \caption{Line de trazos formada por la inyeccion continua de un trazador en un fluido.}
 \label{litra}
 \end{figure}
@@ -176,9 +434,67 @@ En un campo de flujo conocido, la linea de trazos puede conocerse a partir de la
 \subsection{Lineas de tiempo}
 Las \textbf{lineas de tiempo} son representadas por particulas adjacentes para $t_0$  cuya linea se va deformando a lo largo del flujo gracias al campo de velocidades y la friccion con las paredes (ver figura~\ref{linet}). Estas son importantes para examinar la uniformidad del flujo. 
 % Fig 4-28 Cengel 
+% Fig 4-28 Cengel (Vectorizado en TikZ)
 \begin{figure}[h]
 \centering
-\includegraphics[width=8cm]{linet}
+\begin{tikzpicture}[
+    scale=1.08,
+    pared/.style={black!85, line width=2.2pt},
+    timeline/.style={green!62!black, line width=2.4pt, line cap=round},
+    flujo/.style={-latex, blue!65!cyan!85!black, line width=1.4pt},
+    guia/.style={black!85, thin},
+    etiqueta/.style={font=\small, text=black!90, align=left}
+]
+
+% 1. Líneas de tiempo (Timelines) en t = 0, t1, t2, t3
+% t = 0 (línea vertical inicial)
+\draw[timeline] (0.45, 0.35) -- (0.45, 4.15);
+
+% t = t1
+\draw[timeline]
+    (0.45, 4.15) .. controls (1.95, 4.02) and (2.60, 3.72) .. (2.68, 3.25)
+                 .. controls (2.72, 2.95) and (2.65, 2.65) .. (2.72, 2.35)
+                 .. controls (2.78, 2.05) and (2.68, 1.75) .. (2.74, 1.45)
+                 .. controls (2.80, 0.85) and (2.05, 0.48) .. (0.45, 0.35);
+
+% t = t2
+\draw[timeline]
+    (0.45, 4.15) .. controls (3.20, 4.06) and (4.75, 3.85) .. (4.85, 3.25)
+                 .. controls (4.90, 2.95) and (4.82, 2.65) .. (4.92, 2.35)
+                 .. controls (5.00, 2.05) and (4.86, 1.75) .. (4.94, 1.45)
+                 .. controls (5.02, 0.80) and (3.30, 0.44) .. (0.45, 0.35);
+
+% t = t3
+\draw[timeline]
+    (0.45, 4.15) .. controls (4.60, 4.10) and (6.85, 3.92) .. (6.95, 3.25)
+                 .. controls (7.02, 2.95) and (6.92, 2.65) .. (7.05, 2.35)
+                 .. controls (7.16, 2.05) and (7.00, 1.75) .. (7.10, 1.45)
+                 .. controls (7.18, 0.72) and (4.75, 0.40) .. (0.45, 0.35);
+
+% 2. Paredes superior e inferior (encima de los extremos de las timelines)
+\draw[pared] (0.15, 4.18) -- (7.25, 4.18);
+\draw[pared] (0.15, 0.32) -- (7.25, 0.32);
+
+% 3. Flecha de dirección del flujo (Flow)
+\node[etiqueta, above] at (0.88, 2.48) {Flow};
+\draw[flujo] (0.58, 2.42) -- (1.78, 2.42);
+
+% 4. Anotaciones y líneas guía
+% Timeline at t = 0
+\draw[guia] (0.48, 3.10) -- (1.15, 4.45);
+\node[etiqueta, above] at (1.35, 4.45) {Timeline at $t = 0$};
+
+% Timeline at t = t1
+\node[etiqueta] at (3.55, 2.25) {Timeline\\[-1pt]at $t = t_1$};
+
+% Timeline at t = t2
+\node[etiqueta] at (5.72, 2.25) {Timeline\\[-1pt]at $t = t_2$};
+
+% Timeline at t = t3
+\draw[guia] (7.12, 2.15) -- (6.05, 0.08);
+\node[etiqueta, below] at (5.98, 0.08) {Timeline at $t = t_3$};
+
+\end{tikzpicture}
 \caption{Linea de tiempo formada por particulas que se deforma en el tiempo debido al campo de flujo.}
 \label{linet}
 \end{figure}
@@ -187,9 +503,76 @@ Las \textbf{lineas de tiempo} son representadas por particulas adjacentes para $
 Un elemento de fluido puede estar sometido a cuatro tipos de movimiento o deformaci\'on:\textbf{traslaci\'on}, \textbf{rotaci\'on}, \textbf{deformaci\'on lineal} y \textbf{deformaci\'on cortante} (ver figura~\ref{tmove}). El estudio de la dinamica de fluidos es complicado ya que estos tipos de movimiento ocurren muchas veces simultaneamente. Estos tipos de movimiento son descritos en terminos de tasas (en matematicas, velocidad y sus derivadas): \emph{velocidad} (tasa de traslaci\'on), \emph{velocidad angular} (tasa de rotaci\'on), \emph{tasa de deformaci\'on lineal}, \emph{tasa de deformaci\'on cortante}.
 
 % Fig 4-35 Cengel 
+% Fig 4-35 Cengel (Vectorizado en TikZ)
 \begin{figure}[h]
 \centering
-\includegraphics[width=8cm]{tmove}
+\begin{tikzpicture}[
+    scale=1.05,
+    inicial/.style={black!65, dashed, line width=0.85pt},
+    final/.style={fill=cyan!22!white, draw=blue!65!cyan!85!black, line width=1.05pt},
+    flecha/.style={-latex, red!80!black, line width=0.9pt},
+    etiqueta/.style={font=\small, text=black!90, align=center}
+]
+
+% ==========================================
+% (a) TRASLACIÓN (Superior izquierda)
+% ==========================================
+\begin{scope}[shift={(0, 3.4)}]
+    % Posición inicial (cuadrado punteado)
+    \draw[inicial] (0.2, 0.3) rectangle (1.3, 1.4);
+    % Posición final trasladada
+    \filldraw[final] (1.6, 0.85) rectangle (2.7, 1.95);
+    % Flechas de desplazamiento
+    \draw[flecha] (0.2, 1.4) -- (1.6, 1.95);
+    \draw[flecha] (1.3, 0.3) -- (2.7, 0.85);
+    \node[etiqueta] at (1.45, -0.25) {(a) Traslaci\'on};
+\end{scope}
+
+% ==========================================
+% (b) ROTACIÓN (Superior derecha)
+% ==========================================
+\begin{scope}[shift={(4.8, 3.4)}]
+    % Posición inicial (cuadrado punteado centrado en (1.45, 1.15))
+    \draw[inicial] (0.85, 0.55) rectangle (2.05, 1.75);
+    % Posición final rotada 28 grados alrededor de su centro
+    \begin{scope}[shift={(1.45, 1.15)}, rotate=28]
+        \filldraw[final] (-0.6, -0.6) rectangle (0.6, 0.6);
+    \end{scope}
+    % Flechas curvas de rotación antihoraria
+    \draw[flecha] (2.08, 1.78) arc (45:72:0.88);
+    \draw[flecha] (0.82, 0.52) arc (225:252:0.88);
+    \node[etiqueta] at (1.45, -0.25) {(b) Rotaci\'on};
+\end{scope}
+
+% ==========================================
+% (c) DEFORMACIÓN LINEAL (Inferior izquierda)
+% ==========================================
+\begin{scope}[shift={(0, 0)}]
+    % Posición inicial (cuadrado punteado)
+    \draw[inicial] (0.4, 0.4) rectangle (1.5, 1.5);
+    % Posición final estirada en x y comprimida en y
+    \filldraw[final] (0.4, 0.4) rectangle (2.15, 1.12);
+    % Flechas de elongación/compresión
+    \draw[flecha] (1.52, 0.76) -- (2.12, 0.76);
+    \draw[flecha] (0.95, 1.48) -- (0.95, 1.14);
+    \node[etiqueta] at (1.45, -0.25) {(c) Deformaci\'on lineal};
+\end{scope}
+
+% ==========================================
+% (d) DEFORMACIÓN CORTANTE (Inferior derecha)
+% ==========================================
+\begin{scope}[shift={(4.8, 0)}]
+    % Posición inicial (cuadrado punteado)
+    \draw[inicial] (0.6, 0.4) rectangle (1.8, 1.6);
+    % Posición final distorsionada angularmente (rombo)
+    \filldraw[final] (0.6, 0.4) -- (2.15, 0.75) -- (2.50, 1.95) -- (0.95, 1.60) -- cycle;
+    % Flechas de distorsión angular
+    \draw[flecha] (0.62, 1.60) -- (0.93, 1.60);
+    \draw[flecha] (1.80, 0.42) -- (2.13, 0.73);
+    \node[etiqueta] at (1.45, -0.25) {(d) Deformaci\'on cortante};
+\end{scope}
+
+\end{tikzpicture}
 \caption{Tipos de movimiento o deformacion de un fluido: a) traslaci\'on, b) rotaci\'on, c) deformaci\'on lineal y d) deformaci\'on cortante.}
 \label{tmove}
 \end{figure}
@@ -204,11 +587,78 @@ $\vec{V}$ describr el desplazamiento de un elemento de una posicion ($x,y,z$) a 
 
 \item[Tasa de rotacion (velocidad angular)] en un punto es definida como la tasa de rotacion promedio de dos lineas perpendiculares que se intersectan en dicho punto. Consideremos la figura~\ref{rotat} en donde un elemento en 2D rota, se traslada y se deforma. En el tiempo $t_1$,  las lineas $a$ y $b$ se intersectan perpendicularmente en el punto $P$ en el plano $xy$. Cuando el elemento se mueve y rota en un intervalo $dt=t_2 - t_1$, en el timepo $t_2$ la linea $a$ rota un angulo $\alpha_a$ y la linea $b$ rota $\alpha_b$, ambos angulos son positivos porque ellos rotan en contra de las manecillas del reloj. El angulo promedio de rotacion en $dt$ es por lo tanto $(\alpha_a +\alpha_b)/2$. La tasa de rotacion  o velocidad angular $\omega$ es entonces la derivada con respecto a $t$ de el angulo promedio como:
 % Fig 4-36 Cengel 
+% Fig 4-35 Cengel (Vectorizado en TikZ)
 \begin{figure}[h]
 \centering
-\includegraphics[width=8cm]{rotat}
-\caption{Rotacio, traslacion y deformacion de un elemento de fluido en 2D. Definicion de la rotaci\'on en el punto $P$.}
-\label{rotat}
+\begin{tikzpicture}[
+    scale=1.05,
+    inicial/.style={black!65, dashed, line width=0.85pt},
+    final/.style={fill=cyan!22!white, draw=blue!65!cyan!85!black, line width=1.05pt},
+    flecha/.style={-latex, red!80!black, line width=0.9pt},
+    etiqueta/.style={font=\small, text=black!90, align=center}
+]
+
+% ==========================================
+% (a) TRASLACIÓN (Superior izquierda)
+% ==========================================
+\begin{scope}[shift={(0, 3.4)}]
+    % Posición inicial (cuadrado punteado)
+    \draw[inicial] (0.2, 0.3) rectangle (1.3, 1.4);
+    % Posición final trasladada
+    \filldraw[final] (1.6, 0.85) rectangle (2.7, 1.95);
+    % Flechas de desplazamiento
+    \draw[flecha] (0.2, 1.4) -- (1.6, 1.95);
+    \draw[flecha] (1.3, 0.3) -- (2.7, 0.85);
+    \node[etiqueta] at (1.45, -0.25) {(a) Traslaci\'on};
+\end{scope}
+
+% ==========================================
+% (b) ROTACIÓN (Superior derecha)
+% ==========================================
+\begin{scope}[shift={(4.8, 3.4)}]
+    % Posición inicial (cuadrado punteado centrado en (1.45, 1.15))
+    \draw[inicial] (0.85, 0.55) rectangle (2.05, 1.75);
+    % Posición final rotada 28 grados alrededor de su centro
+    \begin{scope}[shift={(1.45, 1.15)}, rotate=28]
+        \filldraw[final] (-0.6, -0.6) rectangle (0.6, 0.6);
+    \end{scope}
+    % Flechas curvas de rotación antihoraria
+    \draw[flecha] (2.08, 1.78) arc (45:72:0.88);
+    \draw[flecha] (0.82, 0.52) arc (225:252:0.88);
+    \node[etiqueta] at (1.45, -0.25) {(b) Rotaci\'on};
+\end{scope}
+
+% ==========================================
+% (c) DEFORMACIÓN LINEAL (Inferior izquierda)
+% ==========================================
+\begin{scope}[shift={(0, 0)}]
+    % Posición inicial (cuadrado punteado)
+    \draw[inicial] (0.4, 0.4) rectangle (1.5, 1.5);
+    % Posición final estirada en x y comprimida en y
+    \filldraw[final] (0.4, 0.4) rectangle (2.15, 1.12);
+    % Flechas de elongación/compresión
+    \draw[flecha] (1.52, 0.76) -- (2.12, 0.76);
+    \draw[flecha] (0.95, 1.48) -- (0.95, 1.14);
+    \node[etiqueta] at (1.45, -0.25) {(c) Deformaci\'on lineal};
+\end{scope}
+
+% ==========================================
+% (d) DEFORMACIÓN CORTANTE (Inferior derecha)
+% ==========================================
+\begin{scope}[shift={(4.8, 0)}]
+    % Posición inicial (cuadrado punteado)
+    \draw[inicial] (0.6, 0.4) rectangle (1.8, 1.6);
+    % Posición final distorsionada angularmente (rombo)
+    \filldraw[final] (0.6, 0.4) -- (2.15, 0.75) -- (2.50, 1.95) -- (0.95, 1.60) -- cycle;
+    % Flechas de distorsión angular
+    \draw[flecha] (0.62, 1.60) -- (0.93, 1.60);
+    \draw[flecha] (1.80, 0.42) -- (2.13, 0.73);
+    \node[etiqueta] at (1.45, -0.25) {(d) Deformaci\'on cortante};
+\end{scope}
+
+\end{tikzpicture}
+\caption{Tipos de movimiento o deformacion de un fluido: a) traslaci\'on, b) rotaci\'on, c) deformaci\'on lineal y d) deformaci\'on cortante.}
+\label{tmove}
 \end{figure}
 
 $$

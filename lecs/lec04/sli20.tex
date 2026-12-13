@@ -115,8 +115,61 @@ $$
 \vec{U}(x,y,z)=u_x \vec{i} + u_y \vec{j} + u_z \vec{k}
 $$ 
 \column{0.6\textwidth}
-\begin{textblock*}{5.5cm}(6.5cm,1.8cm) % {block width} (coords)
-\includegraphics[width=\textwidth]{vecf}
+\begin{textblock*}{5.8cm}(6.25cm,1.82cm) % {block width} (coords)
+\begin{tikzpicture}[
+    scale=0.66,
+    x={(3.9cm, -0.55cm)},
+    y={(1.95cm, 1.45cm)},
+    z={(0cm, 1.55cm)},
+    caja/.style={black!75, thin},
+    tick/.style={black!65, very thin},
+    vec/.style={-latex, cyan!85!blue, line width=0.55pt},
+    etiqueta/.style={font=\tiny, text=black!85}
+]
+
+% 1. Aristas visibles de la caja 3D [0,1] x [0,1] x [0,2.25]
+\draw[caja] (0,0,0) -- (1,0,0) -- (1,1,0) -- (0,1,0) -- cycle;
+\draw[caja] (0,0,0) -- (0,0,2.25);
+\draw[caja] (0,1,0) -- (0,1,2.25);
+\draw[caja] (1,1,0) -- (1,1,2.25);
+\draw[caja] (0,0,2.25) -- (0,1,2.25) -- (1,1,2.25);
+
+% 2. Marcas (ticks) y valores numéricos en los tres ejes
+\foreach \x/\lbl in {0/0, 0.2/0.2, 0.4/0.4, 0.6/0.6, 0.8/0.8, 1/1} {
+    \draw[tick] (\x,0,0) -- (\x,0.04,0);
+    \draw[tick] (\x,1,0) -- (\x,0.96,0);
+    \node[etiqueta, below=1pt] at (\x,0,0) {$\lbl$};
+}
+
+\foreach \y/\lbl in {0/0, 0.5/0.5, 1/1} {
+    \draw[tick] (1,\y,0) -- (0.96,\y,0);
+    \draw[tick] (0,\y,0) -- (0.04,\y,0);
+    \draw[tick] (0,\y,2.25) -- (0.04,\y,2.25);
+    \draw[tick] (1,\y,2.25) -- (0.96,\y,2.25);
+    \node[etiqueta, below right=0.5pt] at (1,\y,0) {$\lbl$};
+}
+
+\foreach \z/\lbl in {0/0, 1/1, 2/2} {
+    \draw[tick] (0,0,\z) -- (0.04,0,\z);
+    \draw[tick] (0,1,\z) -- (0.04,1,\z);
+    \draw[tick] (1,1,\z) -- (0.96,1,\z);
+    \node[etiqueta, left=1.5pt] at (0,0,\z) {$\lbl$};
+}
+
+% 3. Campo vectorial 3D con puntas triangulares nítidas dentro de la caja
+\foreach \ix in {0,1,2,3,4,5,6,7} {
+    \foreach \iy in {0,1,2,3,4,5,6,7} {
+        \pgfmathsetmacro{\x}{0.03 + 0.125*\ix}
+        \pgfmathsetmacro{\y}{0.03 + 0.125*\iy}
+        \pgfmathsetmacro{\z}{0.15 + 0.42*\x + 1.40*\y}
+        \pgfmathsetmacro{\vx}{0.03 + 0.065*\y + 0.025*\x}
+        \pgfmathsetmacro{\vy}{0.015 + 0.065*\x}
+        \pgfmathsetmacro{\vz}{0.035 + 0.13*\x + 0.05*\y}
+        \draw[vec] (\x, \y, \z) -- ({\x + \vx}, {\y + \vy}, {\z + \vz});
+    }
+}
+
+\end{tikzpicture}
 \end{textblock*}
 \end{columns}
 \vspace{0.5cm}
@@ -134,16 +187,74 @@ Entre dos vectores $\vec{A}$ y $\vec{B}$ es posible efectuar dos tipos de produc
 $$
 \vec{A}\cdot \vec{B} = AB \cos \theta
 $$
-\begin{textblock*}{3cm}(9cm,2.3cm) % {block width} (coords)
-\includegraphics[width=\textwidth]{pes}
+\begin{textblock*}{3.2cm}(9.0cm,2.15cm) % {block width} (coords)
+\begin{tikzpicture}[
+    scale=0.72,
+    vec/.style={-latex, violet!75!purple, line width=1.45pt},
+    arco/.style={violet!75!purple, line width=1.1pt},
+    etiqueta/.style={font=\small, text=black!90}
+]
+
+% 1. Vectores A y B partiendo del origen (0,0)
+\coordinate (O) at (0,0);
+\coordinate (B) at (3.2, 0);
+\coordinate (A) at (42:3.1);
+
+\draw[vec] (O) -- (B);
+\draw[vec] (O) -- (A);
+
+% 2. Arco del ángulo theta
+\draw[arco] (0.52, 0) arc (0:42:0.52);
+
+% 3. Etiquetas A, B y theta
+\node[etiqueta] at (0.78, 1.35) {$\vec{A}$};
+\node[etiqueta] at (2.85, 0.35) {$\vec{B}$};
+\node[etiqueta] at (0.74, 0.24) {$\theta$};
+
+\end{tikzpicture}
 \end{textblock*}
 donde $\theta$ es el angulo formado por los dos vectores. De acuerdo con esto $\vec{i} \cdot \vec{i} = \vec{j} \cdot \vec{j}= \vec{k} \cdot \vec{k} = 1$, mientras, por ejemplo, $\vec{i} \cdot \vec{j} = \vec{j} \cdot \vec{k} =\vec{i} \cdot \vec{k} = 0$.
 \item \emph{Producto vectorial o cruz}
 $$
 \vec{A} \times \vec{B} = \vec{n}AB \sin \theta
 $$
-\begin{textblock*}{3cm}(9cm,5.2cm) % {block width} (coords)
-\includegraphics[width=\textwidth]{crop}
+\begin{textblock*}{3.2cm}(8.95cm,5.15cm) % {block width} (coords)
+\begin{tikzpicture}[
+    scale=0.68,
+    vecA/.style={-latex, blue!85!black, line width=1.6pt},
+    vecB/.style={-latex, red!85!black, line width=1.6pt},
+    vecAxB/.style={-latex, violet!75!purple, line width=1.7pt},
+    borde/.style={black!90, line width=1.15pt},
+    arco/.style={black!90, line width=1.1pt},
+    etiqueta/.style={font=\small}
+]
+
+% 1. Coordenadas explícitas del paralelogramo (sin depender de calc)
+\coordinate (O)  at (0, 0);
+\coordinate (A)  at (2.6, 0);
+\coordinate (B)  at (1.46, 1.14);
+\coordinate (AB) at (4.06, 1.14);
+
+% 2. Relleno rosa suave visible sobre el bloque de Beamer y bordes
+\fill[pink!45!white] (O) -- (A) -- (AB) -- (B) -- cycle;
+\draw[borde] (B) -- (AB) -- (A);
+
+% 3. Arco del ángulo theta
+\draw[arco] (0.72, 0) arc (0:38:0.72);
+\node[etiqueta] at (1.02, 0.32) {$\theta$};
+
+% 4. Vectores principales: a (azul), b (rojo) y a x b (morado)
+\draw[vecA]   (O) -- (A);
+\draw[vecB]   (O) -- (B);
+\draw[vecAxB] (O) -- (0, 2.55);
+
+% 5. Etiquetas de colores y área interior
+\node[etiqueta, blue!85!black] at (1.25, -0.32) {$\mathbf{a}$};
+\node[etiqueta, red!85!black]  at (0.42, 0.92)  {$\mathbf{b}$};
+\node[etiqueta, right]         at (0.14, 1.85)  {$\textcolor{blue!85!black}{\mathbf{a}} \times \textcolor{red!85!black}{\mathbf{b}}$};
+\node[etiqueta]                at (2.15, 0.56)  {$|\textcolor{blue!85!black}{\mathbf{a}} \times \textcolor{red!85!black}{\mathbf{b}}|$};
+
+\end{tikzpicture}
 \end{textblock*}
 donde $\vec{n}$ es el vector unitario perpendicular la plano definido por $\vec{A}$ y $\vec{B}$. De este producto se deriva que $i \times j=k$,$j \times k=i$,$k \times i = j$, $i \times k=-j$ 
 \end{enumerate}
@@ -286,9 +397,83 @@ La integral de la divergencia de un campo escalar o vectorial $A$ tomada sobre u
 \end{equation}
 El teorema permite transforma integrales de volumen en integrales de superficie o viceversa. Su importancia f\'isica radica en que sirve para calcular el flujo neto a trav\'es de una superficie cerrada de una cantidad escalar o vectorial.
 \end{block}
-\begin{textblock*}{4cm}(5cm,6.4cm) % {block width} (coords)
-\includegraphics[width=\textwidth]{gau}
+\begin{textblock*}{4.5cm}(4.55cm,6.55cm) % {block width} (coords)
+\begin{tikzpicture}[
+    scale=0.56,
+    volumen/.style={fill=gray!38!white},
+    cara/.style={fill=gray!48!white},
+    borde/.style={black!82, line width=1.1pt},
+    oculta/.style={black!65, dashed, thin},
+    normal/.style={-latex, black!90, thick},
+    normaloculta/.style={black!65, dashed, thick},
+    etiqueta/.style={font=\small, text=black!90}
+]
+
+% 1. Vértices del volumen curvo V
+\coordinate (FL) at (-2.4,  0.55);
+\coordinate (FR) at ( 2.2,  0.45);
+\coordinate (BL) at (-1.8,  1.25);
+\coordinate (BR) at ( 2.75, 1.15);
+
+\coordinate (FBL) at (-2.35, -0.85);
+\coordinate (FBR) at ( 2.15, -0.95);
+\coordinate (BBL) at (-1.75, -0.25);
+\coordinate (BBR) at ( 2.70, -0.35);
+
+% 2. Relleno base del cuerpo principal V y tapa lateral derecha
+\fill[volumen]
+    (FL) .. controls (-0.8, 0.95) and (0.7, 0.90) .. (FR)
+    .. controls (2.55, -0.15) and (2.45, -0.55) .. (FBR)
+    .. controls (0.6, -1.18) and (-0.9, -1.12) .. (FBL)
+    .. controls (-2.65, -0.35) and (-2.60, 0.15) .. (FL) -- cycle;
+
+\fill[volumen]
+    (FL) .. controls (-0.8, 0.95) and (0.7, 0.90) .. (FR)
+    -- (BR) .. controls (1.1, 1.55) and (-0.4, 1.60) .. (BL) -- cycle;
+
+\fill[cara]
+    (FR) -- (BR) .. controls (3.05, 0.45) and (3.00, -0.05) .. (BBR)
+    -- (FBR) .. controls (2.45, -0.55) and (2.55, -0.15) .. (FR) -- cycle;
+
+% 3. Aristas ocultas posteriores
+\draw[oculta] (BL) .. controls (-2.15, 0.55) and (-2.10, 0.10) .. (BBL);
+\draw[oculta] (BBL) -- (FBL);
+\draw[oculta] (BBL) .. controls (-0.3, -0.52) and (1.2, -0.56) .. (BBR);
+
+% 4. Aristas visibles del volumen V y superficie S
+\draw[borde] (FL) .. controls (-0.8, 0.95) and (0.7, 0.90) .. (FR);
+\draw[borde] (BL) .. controls (-0.4, 1.60) and (1.1, 1.55) .. (BR);
+\draw[borde] (FL) -- (BL);
+\draw[borde] (FR) -- (BR);
+
+\draw[borde] (FL) .. controls (-2.60, 0.15) and (-2.65, -0.35) .. (FBL);
+\draw[borde] (FR) .. controls (2.55, -0.15) and (2.45, -0.55) .. (FBR);
+\draw[borde] (BR) .. controls (3.00, -0.05) and (3.05, 0.45) .. (BBR);
+\draw[borde] (FBR) -- (BBR);
+\draw[borde] (FBL) .. controls (-0.9, -1.12) and (0.6, -1.18) .. (FBR);
+
+% 5. Vectores normales exteriores n
+\draw[normal] (0.05, 1.05) -- (0.05, 2.05);
+\node[etiqueta, right] at (0.08, 1.82) {$n$};
+
+\draw[normal] (2.62, 0.25) -- (3.55, 0.25);
+\node[etiqueta, below] at (3.22, 0.22) {$n$};
+
+\draw[normaloculta] (-2.12, 0.25) -- (-2.48, 0.25);
+\draw[normal] (-2.48, 0.25) -- (-3.35, 0.25);
+\node[etiqueta, above] at (-3.00, 0.28) {$n$};
+
+\draw[normaloculta] (0.05, -0.72) -- (0.05, -1.08);
+\draw[normal] (0.05, -1.08) -- (0.05, -1.92);
+\node[etiqueta, right] at (0.08, -1.65) {$n$};
+
+% 6. Etiquetas principales V y S
+\node[font=\large, text=black!90] at (0.05, -0.08) {$V$};
+\node[font=\large, text=black!90] at (2.82, 1.38) {$S$};
+
+\end{tikzpicture}
 \end{textblock*}
+\end{frame}
 \end{frame}
 
 \section{Teorema de Stokes}
@@ -301,8 +486,78 @@ La integral de linea de la componente tangencial de un vector $A$ a lo largo de 
 \end{equation}
 donde $dl$ es un pequeno desplazamiento a lo largo de la curva $C$ y $dS$ es es un pequeno vector de area.
 \end{block}
-\begin{textblock*}{5cm}(4cm,6.8cm) % {block width} (coords)
-\includegraphics[width=\textwidth]{sto}
+\begin{textblock*}{7.8cm}(3.05cm,6.82cm) % {block width} (coords)
+\begin{tikzpicture}[
+    scale=0.58,
+    contorno/.style={black!90, line width=1.15pt},
+    remolino/.style={-latex, black!85, semithick},
+    tangente/.style={-latex, black!90, thick}
+]
+
+% ==========================================
+% 1. LADO IZQUIERDO: Superficie con rotacionales internos
+% ==========================================
+\begin{scope}[shift={(-3.1, 0)}]
+    % Contorno cerrado irregular (tipo frijol/ameba)
+    \draw[contorno]
+        (-1.85,  0.15) .. controls (-1.95,  0.85) and (-0.85,  1.25) .. (0.05,  1.15)
+        .. controls (0.35,  1.12) and (0.45,  0.98) .. (0.72,  1.02)
+        .. controls (1.35,  1.10) and (1.95,  0.55) .. (1.88, -0.15)
+        .. controls (1.80, -0.85) and (0.95, -1.35) .. (0.15, -1.25)
+        .. controls (-0.45, -1.18) and (-0.75, -0.62) .. (-1.25, -0.55)
+        .. controls (-1.65, -0.48) and (-1.80, -0.22) .. (-1.85,  0.15) -- cycle;
+
+    % Remolinos antihorarios distribuidos en el interior
+    \foreach \rx/\ry in {
+        -1.15/0.52, -0.52/0.62,  0.12/0.65,  0.75/0.62,
+        -1.35/0.02, -0.72/0.08, -0.08/0.12,  0.55/0.12, 1.18/0.22,
+        -0.38/-0.42, 0.25/-0.40, 0.88/-0.35, 1.45/-0.22,
+         0.15/-0.88, 0.78/-0.82
+    } {
+        \draw[remolino] (\rx,\ry) ++(35:0.21) arc (35:325:0.21);
+    }
+\end{scope}
+
+% Signo igual central
+\node[font=\Large\bfseries, text=black!90] at (0.0, 0.0) {$=$};
+
+% ==========================================
+% 2. LADO DERECHO: Circulación neta en el contorno C
+% ==========================================
+\begin{scope}[shift={(3.1, 0)}]
+    % Mismo contorno cerrado
+    \draw[contorno]
+        (-1.85,  0.15) .. controls (-1.95,  0.85) and (-0.85,  1.25) .. (0.05,  1.15)
+        .. controls (0.35,  1.12) and (0.45,  0.98) .. (0.72,  1.02)
+        .. controls (1.35,  1.10) and (1.95,  0.55) .. (1.88, -0.15)
+        .. controls (1.80, -0.85) and (0.95, -1.35) .. (0.15, -1.25)
+        .. controls (-0.45, -1.18) and (-0.75, -0.62) .. (-1.25, -0.55)
+        .. controls (-1.65, -0.48) and (-1.80, -0.22) .. (-1.85,  0.15) -- cycle;
+
+    % Flechas tangenciales exteriores en sentido antihorario
+    % Borde superior (derecha a izquierda)
+    \draw[tangente] ( 1.85,  0.55) -- ( 1.38,  0.92);
+    \draw[tangente] ( 1.18,  1.10) -- ( 0.62,  1.18);
+    \draw[tangente] ( 0.42,  1.22) -- (-0.18,  1.30);
+    \draw[tangente] (-0.38,  1.32) -- (-0.98,  1.22);
+    \draw[tangente] (-1.18,  1.14) -- (-1.68,  0.82);
+
+    % Borde izquierdo (arriba hacia abajo)
+    \draw[tangente] (-1.88,  0.62) -- (-2.05,  0.08);
+    \draw[tangente] (-2.02, -0.15) -- (-1.78, -0.62);
+
+    % Borde inferior (izquierda a derecha)
+    \draw[tangente] (-1.45, -0.72) -- (-0.88, -0.82);
+    \draw[tangente] (-0.65, -0.95) -- (-0.15, -1.32);
+    \draw[tangente] ( 0.08, -1.42) -- ( 0.68, -1.45);
+    \draw[tangente] ( 0.90, -1.38) -- ( 1.45, -1.08);
+
+    % Borde derecho (abajo hacia arriba)
+    \draw[tangente] ( 1.65, -0.88) -- ( 1.95, -0.35);
+    \draw[tangente] ( 2.04, -0.12) -- ( 1.96,  0.42);
+\end{scope}
+
+\end{tikzpicture}
 \end{textblock*}
 \end{frame}
 

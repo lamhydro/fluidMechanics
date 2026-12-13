@@ -1,4 +1,6 @@
 \documentclass[10pt, oneside]{article}
+\usepackage{tikz}
+\usetikzlibrary{calc, arrows.meta, patterns}
 \usepackage{amsmath, amsthm, amssymb, calrsfs, wasysym, verbatim, bbm, color, graphics, graphicx, geometry}
 \usepackage[most]{tcolorbox}
 \usepackage{xcolor}
@@ -84,9 +86,52 @@ $$
 En la ecuación~\ref{ace}, el término $\partial \vec{V}/\partial t$ es conocida como la \emph{aceleración local} y es diferente de cero para flujo no permanente. El segundo término, $(\vec{V} \cdot \vec{\nabla})\vec{V}$ es conocido como la \emph{aceleración advectiva} o la \emph{aceleración convectiva}. Esto último explica el movimiento de las partículas (advección o convección) de una localización hacia otra en el fluido, donde el campo de velocidades del fluido es diferente. Por ejemplo, consideremos la salida de agua de una manguera cuyo orificio de salida se reduce gradualmente (ver figura~\ref{acel}). En el sistema Euleriano, el flujo es considerado permanente, ya que las propiedades del flujo en cualquier punto del flujo no cambian con el tiempo. Sin embargo, las partículas cambian de velocidad y se aceleran a la salida de la manguera en la reducción gradual. Por lo tanto, la aceleración no es cero debido al término de aceleración advectiva en la ecuación~\ref{ace}. Se puede concluir que el flujo puede ser considerado \emph{permanente} desde un marco de referencia \emph{Euleriano} y \emph{no permanente} desde un marco de referencia \emph{Lagrangiano} que se mueve con el fluido.
 
 % Fig 4-8 Cengel 
+% Fig 4-8 Cengel / Boquilla convergente (Vectorizado en TikZ)
 \begin{figure}[h]
 \centering
-\includegraphics[width=8cm]{Fig.2.jpg}
+\begin{tikzpicture}[
+    scale=1.05,
+    pared/.style={black!65, line width=1.6pt, line cap=round},
+    vel/.style={-latex, blue!90!black, line width=0.95pt},
+    velboq/.style={-latex, blue!90!black, line width=1.35pt},
+    chorro/.style={fill=blue!95!black}
+]
+
+% 1. Chorro de agua azul saliendo por el orificio estrecho
+\fill[chorro]
+    (5.22, 1.38) -- (5.58, 1.44)
+    .. controls (6.35, 1.52) and (7.45, 2.25) .. (8.25, 2.78)
+    -- (8.45, 2.52)
+    .. controls (7.80, 2.05) and (7.10, 1.65) .. (6.75, 1.48)
+    .. controls (7.45, 1.48) and (8.15, 1.52) .. (8.62, 1.62)
+    -- (9.15, 2.05) -- (9.35, 1.85) -- (8.82, 1.38)
+    .. controls (8.10, 1.26) and (7.30, 1.24) .. (6.85, 1.24)
+    .. controls (7.45, 1.15) and (8.15, 0.92) .. (8.55, 0.45)
+    -- (8.85, 0.08) -- (9.05, -0.35) -- (8.72, -0.35)
+    -- (8.45, 0.15)
+    .. controls (8.10, 0.55) and (7.65, 0.85) .. (7.25, 0.98)
+    .. controls (7.65, 0.72) and (8.05, 0.35) .. (8.38, -0.05)
+    -- (8.12, -0.25)
+    .. controls (7.45, 0.45) and (6.55, 0.98) .. (5.58, 1.14)
+    -- (5.22, 1.16)
+    .. controls (5.14, 1.22) and (5.14, 1.32) .. (5.22, 1.38) -- cycle;
+
+% 2. Paredes de la manguera y reducción gradual (boquilla)
+\draw[pared] (0.2, 1.72) -- (4.15, 1.88) -- (5.38, 1.42);
+\draw[pared] (0.2, 0.72) -- (4.15, 0.88) -- (5.38, 1.12);
+
+% 3. Flechas de velocidad en la sección recta (izquierda)
+\draw[vel] (0.40, 1.48) -- (1.65, 1.53);
+\draw[vel] (0.58, 1.30) -- (1.82, 1.35);
+\draw[vel] (0.75, 1.12) -- (2.00, 1.17);
+\draw[vel] (0.92, 0.94) -- (2.18, 0.99);
+
+% 4. Flechas convergentes acelerándose en la reducción
+\draw[velboq] (3.92, 1.74) -- (5.16, 1.36);
+\draw[velboq] (3.58, 1.34) -- (4.68, 1.37);
+\draw[velboq] (3.92, 1.00) -- (5.16, 1.22);
+
+\end{tikzpicture}
 \caption{Flujo a la salida de una manguera cuyo orificio se reduce y acelera el flujo a la salida.}
 \label{acel}
 \end{figure}
@@ -125,9 +170,57 @@ donde $dr$ es la magnitud de $d\vec{r}$ y $V$ es la magnitud de $\vec{V}$. En el
 Conociendo el campo de velocidades, la ecuación~\ref{lnf} puede ser resuelta, analítica o numéricamente, pero en cualquier caso una constante de integración es necesaria, lo que daría lugar a una familia de curvas (líneas de flujo).
 
 % Fig 4-16 Cengel 
+% Tubo de corriente y líneas de flujo en 3D (Vectorizado en TikZ)
 \begin{figure}[h]
 \centering
-\includegraphics[width=8cm]{Fig.3.jpg}
+\begin{tikzpicture}[
+    scale=1.08,
+    cilindro/.style={fill=cyan!45!blue!35, draw=black!65, line width=0.8pt},
+    tapa/.style={draw=black!65, line width=0.75pt},
+    stream/.style={-latex, blue!90!black, line width=0.85pt},
+    eje/.style={-latex, black!95, line width=1.1pt},
+    etiqueta/.style={font=\large\itshape, text=black!95}
+]
+
+% 1. Cuerpo del tubo de corriente cilíndrico en perspectiva 3D
+\path[cilindro]
+    (1.30, 3.08) .. controls (3.00, 3.38) and (4.75, 3.68) .. (6.15, 3.92)
+    arc[start angle=102, end angle=-78, x radius=1.25cm, y radius=1.88cm]
+    .. controls (4.50, 0.08) and (2.75, -0.08) .. (1.42, -0.05)
+    arc[start angle=-95, end angle=-262, x radius=1.18cm, y radius=1.58cm]
+    -- cycle;
+
+% Contorno de la cara frontal (elipse derecha)
+\draw[tapa] (6.15, 3.92) arc[start angle=102, end angle=282, x radius=1.25cm, y radius=1.88cm];
+
+% 2. Cuatro líneas de corriente onduladas en el interior
+\draw[stream]
+    (0.32, 1.65) .. controls (1.35, 1.85) and (2.15, 2.02) .. (2.95, 2.02)
+                 .. controls (3.75, 2.02) and (4.35, 2.35) .. (5.15, 2.68)
+                 .. controls (5.85, 2.95) and (6.45, 3.12) .. (7.02, 3.25);
+
+\draw[stream]
+    (0.38, 1.05) .. controls (1.45, 1.32) and (2.25, 1.52) .. (3.05, 1.52)
+                 .. controls (3.85, 1.52) and (4.45, 1.85) .. (5.25, 2.15)
+                 .. controls (5.92, 2.42) and (6.52, 2.58) .. (7.12, 2.72);
+
+\draw[stream]
+    (0.58, 0.52) .. controls (1.60, 0.82) and (2.38, 1.05) .. (3.18, 1.05)
+                 .. controls (3.98, 1.05) and (4.58, 1.38) .. (5.38, 1.68)
+                 .. controls (6.05, 1.92) and (6.65, 2.08) .. (7.30, 2.22);
+
+\draw[stream]
+    (0.92, 0.10) .. controls (1.88, 0.35) and (2.62, 0.58) .. (3.42, 0.58)
+                 .. controls (4.22, 0.58) and (4.82, 0.92) .. (5.62, 1.25)
+                 .. controls (6.28, 1.52) and (6.92, 1.68) .. (7.65, 1.82);
+
+% 3. Sistema de coordenadas cartesiano (x, y, z) en el centro
+\coordinate (O) at (3.22, 2.02);
+\draw[eje] (O) -- ++(0.78, 0)    node[right=2pt, etiqueta] {$x$};
+\draw[eje] (O) -- ++(0, 0.78)    node[above=1pt, etiqueta] {$z$};
+\draw[eje] (O) -- ++(-0.68, -0.34) node[below left=-1pt, etiqueta] {$y$};
+
+\end{tikzpicture}
 \caption{Línea de flujo y velocidad instantánea local en tres dimensiones.}
 \label{strl}
 \end{figure}
@@ -148,9 +241,40 @@ donde $x_{\text{start}}$ es la posición inicial de la partícula trazadora en e
 \emph{Particle image velocimetry (PIV)} es una técnica para medir la velocidad de un campo de flujo. PIV usa pequeñas partículas suspendidas en el flujo como trazadores, las cuales son iluminadas con luz láser para determinar la posición y dirección de cada una de ellas en un instante de tiempo.
 
 % Fig 4-20 Cengel 
+% Trayectoria de corriente de una partícula en español (Vectorizado en TikZ)
 \begin{figure}[h]
 \centering
-\includegraphics[width=8cm]{Fig.4.jpg}
+\begin{tikzpicture}[
+    scale=1.08,
+    trayectoria/.style={black!65, line width=2.4pt, dash pattern=on 2.2pt off 5.2pt},
+    particula/.style={fill=blue!65!cyan!85!black, draw=black!75, line width=0.85pt},
+    etiqueta/.style={font=\small\sffamily, text=black!90, align=left}
+]
+
+% 1. Coordenadas de las cuatro posiciones de la partícula
+\coordinate (P1) at (0.35, 0.35);
+\coordinate (P2) at (2.15, 3.35);
+\coordinate (P3) at (4.35, 0.90);
+\coordinate (P4) at (6.15, 3.35);
+
+% 2. Trayectoria punteada
+\draw[trayectoria]
+    (P1) .. controls (0.65, 2.25) and (1.35, 3.35) .. (P2)
+         .. controls (2.95, 3.35) and (3.55, 0.90) .. (P3)
+         .. controls (5.15, 0.90) and (5.85, 2.15) .. (P4);
+
+% 3. Partículas azules en cada instante
+\filldraw[particula] (P1) circle (5.2pt);
+\filldraw[particula] (P2) circle (5.2pt);
+\filldraw[particula] (P3) circle (5.2pt);
+\filldraw[particula] (P4) circle (5.2pt);
+
+% 4. Etiquetas en español
+\node[etiqueta, right=8pt] at (0.45, 0.25) {Part\'icula en\\[-1pt]$t = t_{\textit{inicial}}$};
+\node[etiqueta, above right=2pt] at (3.08, 2.55) {L\'inea de\\[-1pt]corriente};
+\node[etiqueta, right=8pt] at (6.25, 3.22) {Part\'icula en\\[-1pt]$t = t_{\textit{final}}$};
+
+\end{tikzpicture}
 \caption{Trayectoria de corriente de una partícula.}
 \label{pathl}
 \end{figure}
@@ -160,11 +284,68 @@ donde $x_{\text{start}}$ es la posición inicial de la partícula trazadora en e
 Si insertamos un pequeño tubo dentro de un fluido e introducimos un trazador continuo dentro del fluido, la curva que forma las diferentes partículas trazadoras liberadas en intervalo de tiempo constante son la \textbf{línea de trazos} (ver figura~\ref{litra}). Note que en la figura~\ref{litra}, el número sobre la partícula indica el orden en que fueron liberadas dentro del fluido.
 
 % Fig 4-23 Cengel 
+% Flujo laminar alrededor de un cilindro (Vectorizado en TikZ)
 \begin{figure}[h]
 \centering
-\includegraphics[width=8cm]{Fig.5.jpg}
-\caption{Línea de trazos formada por la inyección continua de un trazador en un fluido.}
-\label{litra}
+\begin{tikzpicture}[
+    scale=1.08,
+    fondo/.style={inner color=cyan!80!white, outer color=cyan!55!black},
+    cilindro/.style={fill=gray!14!white, draw=black!85, line width=1.1pt},
+    stream/.style={black!90, line width=1.15pt, dash pattern=on 4.5pt off 3.2pt, line cap=round},
+    flujo/.style={-Latex, white, line width=2.2pt}
+]
+
+% 1. Fondo rectangular con degradado radial cian/turquesa
+\shade[fondo] (0, 0) rectangle (8.4, 3.8);
+\draw[black!60, line width=0.5pt] (0, 0) rectangle (8.4, 3.8);
+
+% 2. Seis líneas de corriente laminares discontinuas rodeando el cilindro
+% Línea superior 1
+\draw[stream]
+    (0.35, 2.85) .. controls (1.20, 2.95) and (1.65, 3.42) .. (2.35, 3.42)
+                 .. controls (3.15, 3.42) and (3.85, 2.98) .. (4.95, 2.82)
+                 .. controls (6.15, 2.68) and (7.25, 2.65) .. (8.35, 2.65);
+
+% Línea superior 2
+\draw[stream]
+    (0.35, 2.52) .. controls (1.15, 2.62) and (1.55, 3.05) .. (2.25, 3.05)
+                 .. controls (2.95, 3.05) and (3.65, 2.65) .. (4.85, 2.52)
+                 .. controls (6.05, 2.40) and (7.25, 2.38) .. (8.35, 2.38);
+
+% Línea superior 3 (pasa rasante por arriba del cilindro)
+\draw[stream]
+    (0.35, 2.18) .. controls (1.05, 2.25) and (1.45, 2.74) .. (2.15, 2.74)
+                 .. controls (2.82, 2.74) and (3.25, 2.15) .. (4.35, 2.02)
+                 .. controls (5.65, 1.88) and (7.10, 1.98) .. (8.35, 2.05);
+
+% Línea inferior 4 (pasa rasante por abajo del cilindro)
+\draw[stream]
+    (0.35, 1.82) .. controls (1.05, 1.78) and (1.35, 1.05) .. (2.15, 1.05)
+                 .. controls (2.82, 1.05) and (3.25, 1.48) .. (4.35, 1.55)
+                 .. controls (5.65, 1.62) and (7.10, 1.62) .. (8.35, 1.72);
+
+% Línea inferior 5
+\draw[stream]
+    (0.35, 1.42) .. controls (1.15, 1.28) and (1.55, 0.72) .. (2.25, 0.72)
+                 .. controls (2.95, 0.72) and (3.65, 1.15) .. (4.85, 1.25)
+                 .. controls (6.05, 1.32) and (7.25, 1.35) .. (8.35, 1.40);
+
+% Línea inferior 6
+\draw[stream]
+    (0.35, 0.98) .. controls (1.15, 0.78) and (1.60, 0.35) .. (2.35, 0.35)
+                 .. controls (3.15, 0.35) and (3.85, 0.82) .. (4.95, 0.92)
+                 .. controls (6.15, 0.98) and (7.25, 0.95) .. (8.35, 0.95);
+
+% 3. Cilindro circular (cuerpo romo)
+\filldraw[cilindro] (2.12, 1.90) circle (0.76cm);
+
+% 4. Flechas blancas de dirección del flujo
+\draw[flujo] (5.25, 3.22) -- (7.68, 3.22);
+\draw[flujo] (5.25, 0.56) -- (7.68, 0.56);
+
+\end{tikzpicture}
+\caption{Flujo laminar.}
+\label{flam}
 \end{figure}
 
 Mientras que en \emph{flujo permanente}, las \emph{líneas de flujo}, las \emph{trayectorias de corriente} y las \emph{líneas de trazos} son iguales, en \emph{flujo no permanente} estas no coinciden. La principal diferencia es que las líneas de flujo son patrones instantáneos de flujo, mientras que las líneas de trazos es una foto del patrón promedio del flujo en un intervalo de tiempo y las trayectorias de corriente son el recorrido de una partícula en un intervalo de tiempo.
@@ -184,9 +365,33 @@ En un campo de flujo conocido, la línea de trazos puede conocerse a partir de l
 Las \textbf{líneas de tiempo} son representadas por partículas adyacentes para $t_0$ cuya línea se va deformando a lo largo del flujo gracias al campo de velocidades y la fricción con las paredes. Estas son importantes para examinar la uniformidad del flujo. 
 
 % Fig 4-28 Cengel 
+% Líneas de tiempo consecutivas sobre fondo cian/turquesa (Vectorizado en TikZ)
 \begin{figure}[h]
 \centering
-\includegraphics[width=8cm]{Fig.6.jpg}
+\begin{tikzpicture}[
+    scale=1.08,
+    fondo/.style={inner color=cyan!80!white, outer color=cyan!55!black},
+    timeline/.style={white, line width=1.35pt, dash pattern=on 4.5pt off 3.5pt, line cap=round}
+]
+
+% 1. Fondo rectangular con degradado radial cian/turquesa
+\shade[fondo] (0, 0) rectangle (8.4, 4.1);
+\draw[black!60, line width=0.5pt] (0, 0) rectangle (8.4, 4.1);
+
+% 2. Líneas de tiempo discontinuas blancas: rectas en la zona libre y curvas solo en la capa límite inferior
+\foreach \x in {0.82, 1.55, 2.32, 3.38, 4.48, 5.25, 6.02, 6.80, 7.55} {
+    \draw[timeline]
+        (\x, 4.08) -- (\x, 1.15)
+        .. controls (\x, 0.55) and (\x - 0.18, 0.25) .. (0.05, 0.14 + 0.015*\x);
+}
+
+% Estela acumulada en la capa límite inferior
+\draw[timeline]
+    (0.05, 0.08) .. controls (1.20, 0.30) and (2.20, 0.06) .. (3.30, 0.08)
+                 .. controls (4.40, 0.28) and (5.50, 0.12) .. (6.60, 0.15)
+                 .. controls (7.15, 0.16) and (7.45, 0.10) .. (7.75, 0.14);
+
+\end{tikzpicture}
 \caption{Línea de tiempo formada por partículas que se deforma en el tiempo debido al campo de flujo.}
 \label{linet}
 \end{figure}
@@ -196,11 +401,68 @@ Las \textbf{líneas de tiempo} son representadas por partículas adyacentes para
 Un elemento de fluido puede estar sometido a cuatro tipos de movimiento o deformación: \textbf{traslación}, \textbf{rotación}, \textbf{deformación lineal} y \textbf{deformación cortante} (ver figura~\ref{tmove}). El estudio de la dinámica de fluidos es complicado, ya que estos tipos de movimiento ocurren muchas veces simultáneamente. Estos tipos de movimiento son descritos en términos de tasas (en matemáticas, velocidad y sus derivadas): \emph{velocidad} (tasa de traslación), \emph{velocidad angular} (tasa de rotación), \emph{tasa de deformación lineal}, \emph{tasa de deformación cortante}.
 
 % Fig 4-35 Cengel 
+% Rotación, traslación y deformación de un elemento de fluido en 2D (Vectorizado en TikZ)
 \begin{figure}[h]
 \centering
-\includegraphics[width=8cm]{Fig.10.jpg}
-\caption{Tipos de movimiento: fluido sometido a rotación, deformación cortante o traslación}
-\label{tmove}
+\begin{tikzpicture}[
+    scale=1.02,
+    eje/.style={-Latex, black!95, line width=1.1pt},
+    ejedash/.style={-Latex, black!90, line width=1.15pt, dash pattern=on 4.5pt off 3.5pt},
+    elemento/.style={fill=blue!65!cyan!65, draw=black!85, line width=0.9pt, dash pattern=on 3.2pt off 2.2pt},
+    titulo/.style={font=\small, text=black!95},
+    etiq/.style={font=\normalsize\itshape, text=black!95},
+    recta/.style={font=\scriptsize\itshape, text=black!90}
+]
+
+% ==========================================
+% PANEL IZQUIERDO: Para t = t_1
+% ==========================================
+\begin{scope}[shift={(0, 0)}]
+    \node[titulo] at (1.55, 3.25) {Para $t = t_1$};
+
+    % Ejes ortogonales v (vertical) y u (horizontal) con origen P
+    \draw[eje] (0.2, 0.2) -- (0.2, 3.15);
+    \draw[eje] (0.2, 0.2) -- (4.05, 0.2);
+
+    % Etiquetas de ejes y rectas
+    \node[etiq, left=3pt] at (0.2, 2.85) {$v$};
+    \node[recta, left=3pt] at (0.2, 1.95) {Recta a};
+    \node[etiq, left=3pt] at (0.2, 0.28) {$P$};
+    \node[recta, below=3pt] at (2.15, 0.2) {Recta b};
+    \node[etiq, below=4pt] at (3.95, 0.2) {$u$};
+
+    % Elemento fluido cuadrado en t = t_1
+    \filldraw[elemento] (0.35, 0.35) rectangle (2.15, 2.15);
+\end{scope}
+
+% ==========================================
+% PANEL DERECHO: Para t = t_2
+% ==========================================
+\begin{scope}[shift={(5.4, 0)}]
+    \node[titulo] at (1.65, 3.35) {Para $t = t_2$};
+
+    % 1. Elemento fluido trasladado, rotado y deformado en t = t_2 (dibujado primero)
+    \begin{scope}[shift={(0.36, 0.96)}, rotate=48]
+        \filldraw[elemento] (0, 0) rectangle (1.18, 0.56);
+    \end{scope}
+
+    % 2. Ejes y líneas punteadas (dibujados encima del rectángulo)
+    \draw[eje] (0.2, 0.2) -- (0.2, 3.15);
+    \draw[ejedash] (0.2, 0.2) -- (3.85, 0.2);
+    \draw[ejedash] (0.2, 0.2) -- (1.35, 3.12);
+    \draw[eje] (0.2, 0.2) -- (3.65, 2.65);
+
+    % 3. Etiquetas
+    \node[etiq, left=3pt] at (0.2, 2.85) {$v$};
+    \node[recta, left=3pt] at (0.2, 1.95) {Recta a};
+    \node[etiq, left=3pt] at (0.2, 0.28) {$P$};
+    \node[etiq, below right=1pt] at (3.25, 2.38) {$u$};
+    \node[recta, right=4pt] at (2.15, 1.52) {Recta b};
+\end{scope}
+
+\end{tikzpicture}
+\caption{Rotación, traslación y deformación de un elemento de fluido en 2D. Rotación en el punto $P$.}
+\label{rotat}
 \end{figure}
 
 \begin{enumerate}
@@ -271,11 +533,48 @@ La tasa de deformación cortante $\dot{\gamma}$ se define como el cambio angular
 
 % Fig 4-36 Cengel 
 
+% Traslación y deformación cortante de un elemento fluido ABCD (Vectorizado en TikZ)
 \begin{figure}[h]
 \centering
-\includegraphics[width=8cm]{Fig.11.jpg}
-\caption{Rotación, traslación y deformación de un elemento de fluido en 2D.  Rotación en el punto $P$.}
-\label{rotat}
+\begin{tikzpicture}[
+    scale=1.08,
+    elemento/.style={fill=blue!65!cyan!65, draw=black!85, line width=1.05pt, dash pattern=on 3.2pt off 2.2pt},
+    flecha/.style={-Latex, black!95, line width=1.45pt},
+    vertice/.style={font=\normalsize, text=black!95}
+]
+
+% 1. Elemento fluido inicial (cuadrado ABCD abajo a la izquierda)
+\coordinate (A1) at (0.6, 0.4);
+\coordinate (B1) at (0.6, 2.2);
+\coordinate (C1) at (2.4, 2.2);
+\coordinate (D1) at (2.4, 0.4);
+
+\filldraw[elemento] (A1) -- (B1) -- (C1) -- (D1) -- cycle;
+
+\node[vertice, below left=2pt] at (A1) {A};
+\node[vertice, left=4pt]       at (B1) {B};
+\node[vertice, right=5pt]      at (C1) {C};
+\node[vertice, below right=2pt] at (D1) {D};
+
+% 2. Flecha central de transición
+\draw[flecha] (3.15, 1.15) -- (4.75, 1.48);
+
+% 3. Elemento fluido final trasladado y deformado por cortante (paralelogramo ABCD arriba a la derecha)
+\coordinate (A2) at (5.45, 1.45);
+\coordinate (B2) at (6.55, 3.25);
+\coordinate (C2) at (8.05, 3.25);
+\coordinate (D2) at (6.95, 1.45);
+
+\filldraw[elemento] (A2) -- (B2) -- (C2) -- (D2) -- cycle;
+
+\node[vertice, left=4pt]        at (A2) {A};
+\node[vertice, left=4pt]        at (B2) {B};
+\node[vertice, right=4pt]       at (C2) {C};
+\node[vertice, below right=2pt] at (D2) {D};
+
+\end{tikzpicture}
+\caption{Tipos de movimiento: fluido sometido a rotación, deformación cortante o traslación}
+\label{tmove}
 \end{figure}
 
 \section{Clasificación de los flujos}
@@ -286,11 +585,28 @@ Como consecuencia de las propiedades de un fluido, el estudio del flujo se deriv
 
 El \textbf{flujo laminar} El flujo laminar en mecánica de fluidos se hace referencia al movimiento ordenado y suave de un fluido, caracterizado por capas no alteradas que se desplazan de manera uniforme. Este fenómeno se observa típicamente en fluidos con viscosidad significativa y a bajas velocidades. El flujo laminar puede modelarse utilizando la ecuación de Navier-Stokes, que describe la conservación de la cantidad de movimiento en un fluido. En el caso del flujo laminar, las soluciones a estas ecuaciones muestran perfiles de velocidad definidos. Para esta caracterizar este estado se tiene que el número de Reynolds ($Re$) es bajo ($Re < 2000$).
 
+% Flujo laminar en canal/tubería (Vectorizado en TikZ)
 \begin{figure}[h]
 \centering
-\includegraphics[width=8cm]{Fig.7.jpg}
+\begin{tikzpicture}[
+    scale=1.08,
+    fondo/.style={inner color=cyan!80!white, outer color=cyan!55!black},
+    marco/.style={draw=black!80, line width=4.2pt, rounded corners=1.5pt},
+    lamina/.style={-Latex, white, line width=2.1pt}
+]
+
+% 1. Fondo con degradado radial cian/turquesa y paredes oscuras del conducto
+\shade[fondo] (0, 0) rectangle (8.4, 3.8);
+\draw[marco] (0, 0) rectangle (8.4, 3.8);
+
+% 2. Seis láminas paralelas de flujo laminar
+\foreach \y in {3.05, 2.52, 2.02, 1.72, 1.22, 0.72} {
+    \draw[lamina] (0.78, \y) -- (7.45, \y);
+}
+
+\end{tikzpicture}
 \caption{Flujo laminar.}
-\label{tmove}
+\label{flam}
 \end{figure}
 
 \subsection{Flujo Turbulento}
@@ -310,11 +626,58 @@ Donde:
 
 Este tipo de flujo se asocia comúnmente con valores altos de Reynolds ($Re > 4000$ para una tubería circular).
 
+% Flujo turbulento en canal/tubería (Vectorizado en TikZ)
 \begin{figure}[h]
 \centering
-\includegraphics[width=8cm]{Fig.8.jpg}
+\begin{tikzpicture}[
+    scale=1.08,
+    fondo/.style={inner color=cyan!80!white, outer color=cyan!55!black},
+    marco/.style={draw=black!80, line width=4.2pt, rounded corners=1.5pt},
+    remolino/.style={-Latex, white, line width=2.0pt, line cap=round}
+]
+
+% 1. Fondo con degradado radial cian/turquesa y paredes oscuras del conducto
+\shade[fondo] (0, 0) rectangle (8.4, 3.8);
+\draw[marco] (0, 0) rectangle (8.4, 3.8);
+
+% 2. Seis trayectorias curvas desordenadas (remolinos turbulentos)
+% Flecha superior izquierda en S invertida hacia abajo
+\draw[remolino]
+    (1.25, 2.92) .. controls (2.25, 3.25) and (2.65, 2.55) .. (2.05, 2.15)
+                 .. controls (1.55, 1.82) and (1.65, 1.48) .. (2.25, 1.40);
+
+% Flecha inferior izquierda arqueada hacia abajo
+\draw[remolino]
+    (1.18, 1.82) .. controls (0.85, 1.25) and (1.05, 0.72) .. (1.62, 0.62);
+
+% Flecha central en S hacia arriba
+\draw[remolino]
+    (2.38, 0.92) .. controls (3.35, 0.55) and (3.65, 1.25) .. (3.15, 1.65)
+                 .. controls (2.75, 1.98) and (2.85, 2.28) .. (3.35, 2.32);
+
+% Flecha superior central ondulada hacia arriba-derecha
+\draw[remolino]
+    (2.95, 2.92) .. controls (3.85, 3.32) and (4.05, 2.65) .. (4.45, 2.75)
+                 .. controls (4.68, 2.82) and (4.78, 3.05) .. (4.88, 3.22);
+
+% Flecha superior derecha con bucle cerrado hacia abajo
+\draw[remolino]
+    (5.88, 3.38) .. controls (6.55, 2.85) and (6.25, 2.15) .. (5.55, 2.38)
+                 .. controls (4.95, 2.58) and (4.65, 2.88) .. (4.62, 2.52)
+                 .. controls (4.58, 2.22) and (4.85, 1.92) .. (5.05, 1.65);
+
+% Flecha inferior central corta hacia abajo
+\draw[remolino]
+    (4.25, 1.15) .. controls (4.45, 0.78) and (4.75, 0.52) .. (5.18, 0.48);
+
+% Flecha inferior derecha larga ondulada hacia la derecha
+\draw[remolino]
+    (4.92, 1.05) .. controls (5.45, 0.55) and (6.35, 0.75) .. (6.65, 1.28)
+                 .. controls (6.88, 1.68) and (7.25, 1.78) .. (7.68, 1.72);
+
+\end{tikzpicture}
 \caption{Flujo turbulento.}
-\label{tmove}
+\label{fturb}
 \end{figure}
 
 
@@ -361,12 +724,35 @@ Para el caso donde se considera esto último, la tasa de cambio temporal para un
     \frac{d}{dt}B = \underbrace{\frac{dB}{dt}\Bigr|_{\text{VC}}}_{\substack{\text{Tasa de cambio de } B \\\text{respecto al tiempo del volumen de control}}} + \underbrace{\dot{m}_B}_{\substack{\text{Flujo neto de } B \\\text{a través de la superficie de control}}} + \underbrace{B_{\text{in}}}_{\substack{\text{Entrada de } B \\\text{al sistema}}} - \underbrace{B_{\text{out}}}_{\substack{\text{Salida de } B \\\text{del sistema}}}
 \end{equation}
 
+% Relación RTT entre Sistema y Volumen de Control (Vectorizado en TikZ)
 \begin{figure}[h]
 \centering
-\includegraphics[width=7cm]{Fig.9.jpg}
+\begin{tikzpicture}[
+    scale=1.08,
+    texto/.style={font=\normalsize, text=black!95, align=center}
+]
+
+% 1. Eslabón izquierdo: Sistema (anillo amarillo con doble contorno oscuro)
+\draw[black!75, line width=6.2pt] (1.35, 1.45) ellipse (1.02cm and 1.45cm);
+\draw[yellow!95!orange, line width=4.6pt] (1.35, 1.45) ellipse (1.02cm and 1.45cm);
+
+% 2. Eslabón derecho: Volumen de control (anillo azul con doble contorno oscuro)
+\draw[black!75, line width=6.2pt] (4.65, 1.45) ellipse (1.02cm and 1.45cm);
+\draw[blue!90!black, line width=4.6pt] (4.65, 1.45) ellipse (1.02cm and 1.45cm);
+
+% 3. Eslabón superior central: RTT (anillo verde enlazado encima de ambos)
+\draw[black!75, line width=6.2pt] (3.00, 2.95) ellipse (1.02cm and 1.45cm);
+\draw[green!48!black, line width=4.6pt] (3.00, 2.95) ellipse (1.02cm and 1.45cm);
+
+% 4. Etiquetas internas
+\node[texto] at (1.35, 1.45) {Sistema};
+\node[texto] at (3.00, 2.95) {RTT};
+\node[texto] at (4.65, 1.45) {Volumen\\de control};
+
+\end{tikzpicture}
 \caption{Relación RTT.}
-\label{tmove}
-\end{figure}\textbf{}
+\label{rtt}
+\end{figure}
 
 \subsection{Sistemas cerrados y abiertos}
 
@@ -404,11 +790,41 @@ Siempre y cuando la velocidad sea absoluta, esta ecuación funciona para volúme
 \frac{\partial}{\partial t} \int_{VC}\rho dV= \sum_{\text{ent}} \dot{\bm{m}} - \sum_{\text{sal}}\dot{\bm{m}}
 \end{equation}
 
+% Tubería bifurcada en Y para conservación de la masa / continuidad (Vectorizado en TikZ)
 \begin{figure}[h]
 \centering
-\includegraphics[width=8cm]{Fig.12.jpg}
+\begin{tikzpicture}[
+    scale=1.05,
+    pared/.style={black!78, line width=2.4pt, line cap=round},
+    flujo/.style={-Latex, blue!90!black, line width=1.65pt},
+    etiq/.style={font=\normalsize, text=black!95}
+]
+
+% 1. Paredes de la tubería principal (Entrada)
+\draw[pared] (0.2, 2.35) -- (4.85, 2.35);
+\draw[pared] (0.2, 1.35) -- (4.85, 1.35);
+
+% 2. Paredes de la bifurcación superior (Salida superior)
+\draw[pared] (4.85, 2.35) -- (7.05, 3.65);
+\draw[pared] (5.20, 1.85) -- (7.40, 3.15);
+
+% 3. Paredes de la bifurcación inferior (Salida inferior)
+\draw[pared] (5.20, 1.85) -- (7.30, 0.35);
+\draw[pared] (4.85, 1.35) -- (6.95, -0.15);
+
+% 4. Flechas azules de dirección del flujo
+\draw[flujo] (0.25, 1.78) -- (2.95, 1.78);
+\draw[flujo] (5.05, 2.12) -- (6.95, 3.22);
+\draw[flujo] (5.00, 1.55) -- (6.85, 0.25);
+
+% 5. Etiquetas en español
+\node[etiq, above=2pt] at (1.35, 1.82) {Entrada};
+\node[etiq, right=4pt] at (7.05, 3.38) {Salida};
+\node[etiq, right=4pt] at (6.95, -0.05) {Salida};
+
+\end{tikzpicture}
 \caption{Continuidad: caso de una tubería.}
-\label{tmove}
+\label{cont}
 \end{figure}
 
 La simplificación de esta ecuación indica que la razón de cambio de masa dentro del volumen de control es igual a la razón a la que fluye la masa hacia el "interior" del volumen de control, menos la razón a la que fluye la masa "afuera" del volumen de control. Nótese que esta expresión aplica para cualquier volumen de control sin importar su tamaño.
