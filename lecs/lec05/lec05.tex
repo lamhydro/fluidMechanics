@@ -1,4 +1,6 @@
 \documentclass[10pt, oneside]{article}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
 \usepackage{amsmath, amsthm, amssymb, calrsfs, wasysym, verbatim, bbm, color, graphics, graphicx, geometry}
 \usepackage[most]{tcolorbox}
 \usepackage{xcolor}
@@ -37,14 +39,49 @@
 El principio de conservación de la energía establece que la energía neta transferida a un sistema o extraída de él durante un proceso debe ser igual al cambio en el contenido de energía de ese sistema. En los volúmenes de control, la transferencia de energía también puede ocurrir a través del flujo de masa.
 En articulación con los temas trabajados, ya hemos encontrado expresiones que trabajan sobre la conservación de la masa sobre un fluido, ahora es importante pensar en que la energía puede ser transferida a un sistema cerrado o extraída de él mediante calor o trabajo.  El principio de conservación de la energía, también conocido como balance de energía, se expresa como:
 
-\begin{equation}
-E_{\text{entrada}} - E_{\text{salida}} = \frac{dE_{\text{VC}}}{dt}
-\label{patl}
-\end{equation}
-
 \begin{figure}[h]
 \centering
-\includegraphics[width=8cm]{Fig.1.jpg}
+\begin{tikzpicture}[
+    scale=0.95,
+    linea/.style={black!75, thin},
+    flecha/.style={-{Triangle[length=2.2mm, width=1.6mm]}, black!75, semithick},
+    etiqueta/.style={font=\footnotesize, text=black!80}
+]
+
+% 1. Rectángulo delimitador del campo de flujo
+\draw[black!70, thin] (0,0) rectangle (8.2, 3.8);
+
+% 2. Capa límite y estela (zona sombreada gris)
+\filldraw[fill=gray!55, draw=black!75, thin] 
+    (1.7, 1.85) .. controls (1.7, 2.02) and (3.5, 2.12) .. (8.1, 2.12) -- 
+    (8.1, 1.82) .. controls (6.8, 1.65) and (4.5, 1.55) .. (2.5, 1.65) .. controls (1.9, 1.68) and (1.7, 1.75) .. cycle;
+
+% 3. Perfil aerodinámico (el cuerpo interno)
+\draw[black!80, thin] 
+    (1.7, 1.85) .. controls (1.7, 2.25) and (2.6, 2.45) .. (3.8, 2.35) .. controls (4.6, 2.25) and (5.1, 2.05) .. (5.35, 1.98)
+    .. controls (4.8, 1.75) and (3.6, 1.48) .. (2.6, 1.45) .. controls (2.0, 1.44) and (1.7, 1.62) .. cycle;
+
+% 4. Líneas de corriente superiores
+\draw[linea] (0.4, 2.55) .. controls (1.5, 2.75) and (2.2, 2.8) .. (2.8, 3.15) .. controls (3.4, 3.5) and (4.1, 3.55) .. (5.0, 3.2) .. controls (6.0, 2.8) and (7.0, 2.65) .. (7.8, 2.68);
+\draw[linea] (0.4, 2.2) .. controls (1.5, 2.45) and (2.1, 2.6) .. (2.7, 2.95) .. controls (3.3, 3.25) and (4.0, 3.28) .. (4.9, 2.95) .. controls (5.9, 2.58) and (6.9, 2.42) .. (7.8, 2.45);
+\draw[linea] (0.4, 2.02) .. controls (1.3, 2.3) and (2.1, 2.48) .. (2.8, 2.72) .. controls (3.5, 2.92) and (4.2, 2.85) .. (5.0, 2.55) .. controls (5.9, 2.2) and (6.8, 2.05) .. (7.7, 2.05);
+\draw[linea] (0.45, 1.82) .. controls (1.0, 1.98) and (1.4, 2.0) .. (1.7, 1.98);
+% Línea que cruza la estela
+\draw[linea] (3.3, 1.55) .. controls (4.2, 1.75) and (5.2, 1.95) .. (6.2, 1.9) .. controls (6.8, 1.87) and (7.1, 1.82) .. (7.4, 1.83);
+
+% 5. Líneas de corriente inferiores
+\draw[linea] (0.75, 1.38) .. controls (1.4, 1.58) and (2.0, 1.48) .. (2.7, 1.38) .. controls (3.5, 1.28) and (4.3, 1.35) .. (5.3, 1.45) .. controls (6.3, 1.52) and (7.1, 1.48) .. (7.8, 1.45);
+\draw[linea] (0.75, 1.05) .. controls (1.6, 1.05) and (2.3, 1.05) .. (3.1, 0.92) .. controls (3.7, 0.82) and (4.3, 0.92) .. (5.2, 1.05) .. controls (6.1, 1.15) and (7.0, 1.12) .. (7.8, 1.1);
+\draw[linea] (0.75, 0.72) .. controls (1.6, 0.7) and (2.4, 0.65) .. (3.2, 0.4) .. controls (3.8, 0.2) and (4.4, 0.35) .. (5.3, 0.55) .. controls (6.2, 0.72) and (7.0, 0.72) .. (7.8, 0.7);
+
+% 6. Etiquetas y flechas indicadoras
+\draw[flecha] (4.35, 3.1) -- (5.1, 4.4);
+\node[etiqueta, above] at (5.3, 4.45) {Región válida};
+
+\draw[flecha] (4.9, 1.62) -- (6.3, -0.6);
+\node[etiqueta, below right] at (6.0, -0.65) {Región no aplicable};
+
+\end{tikzpicture}
 \caption{Representación de la línea de energía}
 \label{eulan}
 \end{figure}
@@ -100,9 +137,40 @@ Por ejemplo, si se coloca un piezómetro (que mide la presión estática) en una
 % Fig 4-8 Cengel 
 \begin{figure}[h]
 \centering
-\includegraphics[width=8cm]{Fig.2.jpg}
-\caption{Representación de nivel de energía y nivel ´piezométrico (LGH)}
-\label{acel}
+\begin{tikzpicture}[
+    scale=0.95,
+    tuberia/.style={fill=cyan!45!blue!35, draw=black!70, very thick, line join=round},
+    etiqueta/.style={font=\footnotesize, text=black!80}
+]
+
+% 1. Columna piezométrica izquierda (más alta, llega hasta la línea azul)
+\filldraw[tuberia] (2.4, 1.3) rectangle (3.1, 3.8);
+
+% 2. Columna piezométrica derecha (llega hasta la línea azul)
+\filldraw[tuberia] (6.1, 0.9) rectangle (6.8, 3.32);
+
+% 3. Tubería principal inclinada (dibujada encima para tapar la base de los piezómetros)
+\begin{scope}[shift={(0.8, 0.85)}, rotate=-7.2]
+    \filldraw[tuberia] (0, 0) rectangle (8.0, 0.85);
+    % Flecha de dirección del flujo centrada en la tubería
+    \draw[-{Triangle[length=3.2mm, width=2.5mm]}, black, line width=1.4pt] (2.0, 0.425) -- (4.7, 0.425);
+\end{scope}
+
+% 4. Línea de referencia (roja, horizontal en la base)
+\draw[red!90!black, line width=1.4pt] (0.5, 0) -- (9.0, 0);
+\node[etiqueta, left] at (0.4, 0.1) {Nivel de referencia};
+
+% 5. Línea de energía piezométrica (naranja)
+\draw[orange!90!yellow, line width=1.4pt] (0.3, 3.75) -- (8.8, 2.65);
+\node[etiqueta, align=left, left] at (0.2, 3.0) {Nivel de energía\\piezométrica};
+
+% 6. Línea de energía total (azul)
+\draw[blue!75!cyan, line width=1.4pt] (0.3, 4.12) -- (8.8, 3.02);
+\node[etiqueta, above right] at (0.5, 4.15) {Nivel de energía total};
+
+\end{tikzpicture}
+\caption{Representación de nivel de energía y nivel piezométrico (LGH)}
+\label{ace1}
 \end{figure}
 
 \subsection{Aceleración en una partícula}
@@ -121,9 +189,69 @@ La ecuación de Bernoulli surge de un balance de fuerzas a lo largo de una líne
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=8cm]{Fig.3.jpg}
+\begin{tikzpicture}[
+    scale=0.95,
+    ducto/.style={fill=gray!14, draw=black!65, semithick},
+    flecha/.style={-{Triangle[length=2.8mm, width=2.2mm]}, black!70, line width=1.6pt},
+    etiqueta/.style={font=\footnotesize, text=black!80}
+]
+
+% 1. Ductos (se dibujan primero para que el volumen de control los cubra en la unión)
+% Ducto superior izquierdo (Entrada 1)
+\begin{scope}[shift={(1.65, 3.65)}, rotate=25]
+    \filldraw[ducto] (-0.32, -0.4) rectangle (0.32, 0.9);
+\end{scope}
+
+% Ducto superior derecho (Entrada 2)
+\begin{scope}[shift={(6.45, 2.75)}, rotate=-15]
+    \filldraw[ducto] (-0.32, -0.4) rectangle (0.32, 0.9);
+\end{scope}
+
+% Ducto inferior izquierdo (Salida 1)
+\begin{scope}[shift={(1.45, 1.35)}, rotate=135]
+    \filldraw[ducto] (-0.32, -0.4) rectangle (0.32, 1.0);
+\end{scope}
+
+% Ducto inferior derecho (Salida 2)
+\begin{scope}[shift={(5.85, 0.85)}, rotate=-155]
+    \filldraw[ducto] (-0.32, -0.4) rectangle (0.32, 1.0);
+\end{scope}
+
+% 2. Volumen fijo de control (contorno orgánico relleno)
+\filldraw[fill=gray!18, draw=black!70, semithick]
+    (1.2, 3.6) .. controls (1.1, 4.1) and (2.6, 4.2) .. (3.5, 4.0)
+    .. controls (4.2, 3.85) and (3.8, 2.9) .. (4.4, 2.6)
+    .. controls (5.1, 2.3) and (6.2, 3.1) .. (6.7, 3.0)
+    .. controls (7.1, 2.9) and (7.0, 1.7) .. (6.5, 1.2)
+    .. controls (6.0, 0.7) and (5.1, 0.9) .. (4.2, 0.7)
+    .. controls (3.3, 0.5) and (2.5, 0.7) .. (1.8, 1.1)
+    .. controls (1.1, 1.5) and (0.9, 1.7) .. (1.4, 1.9)
+    .. controls (2.0, 2.1) and (2.5, 1.9) .. (2.6, 2.2)
+    .. controls (2.7, 2.5) and (1.3, 3.1) .. cycle;
+
+% 3. Flechas de flujo (dibujadas encima de las fronteras)
+% Entrada superior izquierda
+\draw[flecha] (1.35, 4.35) -- (1.95, 3.15);
+\node[etiqueta, left] at (1.35, 4.55) {Entrada};
+
+% Entrada superior derecha
+\draw[flecha] (6.65, 3.55) -- (6.3, 2.25);
+\node[etiqueta, above right] at (6.45, 3.65) {Entrada};
+
+% Salida inferior izquierda
+\draw[flecha] (1.65, 1.55) -- (0.7, 0.75);
+\node[etiqueta, below left] at (0.65, 0.55) {Salida};
+
+% Salida inferior derecha
+\draw[flecha] (5.65, 1.25) -- (6.2, -0.05);
+\node[etiqueta, right] at (6.4, 0.1) {Salida};
+
+% 4. Texto central
+\node[etiqueta] at (4.1, 1.7) {Volumen fijo de control};
+
+\end{tikzpicture}
 \caption{Sistema con múltiples entradas y salidas}
-\label{eulan}
+\label{eulan3}
 \end{figure}
 \subsection{Potencia hidráulica}
 
@@ -216,9 +344,51 @@ Se subraya nuevamente que todas las relaciones mencionadas anteriormente son ecu
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=8cm]{Fig.4.jpg}
+\begin{tikzpicture}[
+    scale=0.95,
+    ducto/.style={fill=cyan!32!blue!28, draw=black!65, semithick},
+    flecha/.style={-{Triangle[length=2.8mm, width=2.2mm]}, black!70, line width=1.6pt},
+    etiqueta/.style={font=\footnotesize, text=black!80}
+]
+
+% 1. Ductos (se dibujan primero para que el volumen de control los cubra en la unión)
+% Ducto superior izquierdo (Entrada)
+\begin{scope}[shift={(1.65, 3.65)}, rotate=25]
+    \filldraw[ducto] (-0.32, -0.4) rectangle (0.32, 0.95);
+\end{scope}
+
+% Ducto inferior derecho (Salida)
+\begin{scope}[shift={(5.85, 0.85)}, rotate=-155]
+    \filldraw[ducto] (-0.32, -0.4) rectangle (0.32, 1.05);
+\end{scope}
+
+% 2. Volumen fijo de control (contorno orgánico relleno de color azul claro)
+\filldraw[fill=cyan!32!blue!25, draw=black!70, semithick]
+    (1.2, 3.6) .. controls (1.1, 4.1) and (2.6, 4.2) .. (3.5, 4.0)
+    .. controls (4.2, 3.85) and (3.8, 2.9) .. (4.4, 2.6)
+    .. controls (5.1, 2.3) and (6.2, 3.1) .. (6.7, 3.0)
+    .. controls (7.1, 2.9) and (7.0, 1.7) .. (6.5, 1.2)
+    .. controls (6.0, 0.7) and (5.1, 0.9) .. (4.2, 0.7)
+    .. controls (3.3, 0.5) and (2.5, 0.7) .. (1.8, 1.1)
+    .. controls (1.1, 1.5) and (0.9, 1.7) .. (1.4, 1.9)
+    .. controls (2.0, 2.1) and (2.5, 1.9) .. (2.6, 2.2)
+    .. controls (2.7, 2.5) and (1.3, 3.1) .. cycle;
+
+% 3. Flechas de flujo (dibujadas encima de las fronteras)
+% Entrada superior izquierda
+\draw[flecha] (1.35, 4.35) -- (1.95, 3.15);
+\node[etiqueta, left] at (1.35, 4.55) {Entrada};
+
+% Salida inferior derecha
+\draw[flecha] (5.65, 1.25) -- (6.2, -0.05);
+\node[etiqueta, right] at (6.4, 0.1) {Salida};
+
+% 4. Texto central
+\node[etiqueta] at (4.1, 1.7) {Volumen fijo de control};
+
+\end{tikzpicture}
 \caption{Sistema con una entrada y una salida}
-\label{eulan}
+\label{eulan4}
 \end{figure}
 
 \subsubsection{Flujo sin fuerzas externas}
