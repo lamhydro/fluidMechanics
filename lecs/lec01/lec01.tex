@@ -1,10 +1,11 @@
 \documentclass[10pt, oneside]{article} 
-\usepackage{amsmath, amsthm, amssymb, calrsfs, wasysym, verbatim, bbm, color, graphics, graphicx, geometry}
+\usepackage{amsmath, amsthm, amssymb, calrsfs, wasysym, verbatim, bbm, color, graphics, graphicx, geometry, float}
 \usepackage[most]{tcolorbox}
 \usepackage{xcolor}
 \usepackage{framed}
+
 \colorlet{shadecolor}{blue!15}
-\graphicspath{ {./} }
+\graphicspath{ {./} {../lec00/} }
 
 \geometry{tmargin=.75in, bmargin=.75in, lmargin=.75in, rmargin = .75in}  
 
@@ -52,11 +53,46 @@ Es importante tener nociones basicas de la mecanica de fluidos ya que se utiliza
 \subsection{Que es un fluido?}
 De la fisica, los fluidos existen en tres diferentes estados: solido, liquido, gaseoso y plasma (a altas temperaturas). La diferencia entre un fluido y un solido es en la habilidad de resistir esfuerzos que tieden a cambiar su forma. Por tante, mientras un solido es capaz de resistir esfuerzos cuando se deforma, \textbf{un fluido se deforma continuamente y sin parar cuando se aplica un esfuerzo} sin importar su magnitud. Sin consideramos la goma solida de la Figura~\ref{f1} la cual esta fija a una base y a la cual se le aplica una fuerza $F$ paralela a la base, la goma se deforma y su angulo de deformacion ($\alpha$), denominado \texttt{resistencia al esfuerzo} o \texttt{desplazamiento angular}, es proporcional a $F$. La fuerza actuante contraria a $F$ debido a la friccion entre la plaza superior y la goma, es igual $F=\tau A$ donde $\tau$ es el esfuerzo cortante y $A$ es el area de contacto entre ambas superficies. Si en lugar de la goma tuvieramos un liquido, las capas mas cercanas a la placa superior se moverian continuamente, sin importar la magnitud de la fuerza, y la velocidad decreceria con la profundidad.
 
-\begin{figure}[h]
+\begin{figure}[H]
 \centering
-\includegraphics[width=8cm]{fig1}
-\caption{Deformacion de una goma debido a una fuerza horizontal aplicada sobre la lamina superior \cite{this}.}
+\begin{tikzpicture}[scale=1.1]
+  % Placa inferior
+  \shade[left color=blue!15, right color=blue!55!gray] (0,0) rectangle (6.2,0.28);
+  \draw[thick] (0,0) rectangle (6.2,0.28);
+
+  % Goma deformada (paralelogramo)
+  \fill[orange!35] (1.0,0.28) -- (3.6,0.28) -- (4.4,1.65) -- (1.8,1.65) -- cycle;
+  \node[align=center, font=\small] at (2.7,0.95) {Goma\\deformada};
+
+  % Placa superior
+  \shade[left color=blue!15, right color=blue!55!gray] (0,1.65) rectangle (6.2,1.93);
+  \draw[thick] (0,1.65) rectangle (6.2,1.93);
+
+  % Línea vertical de referencia y ángulo alpha
+  \draw[thick] (1.0,0.28) -- (1.0,1.55);
+  \draw[<->, thick] (1.0,1.15) arc (90:59.7:0.87);
+  \node[font=\small] at (1.28,1.32) {$\alpha$};
+
+  % Etiqueta inferior: Desplazamiento angular / Deformación cortante
+  \node[align=left, font=\small] (strain) at (0.8,-0.65) {Deformaci\'on\\cortante, $\alpha$};
+  \draw[thick] (strain.north) -- (1.25,0.95);
+
+  % Etiqueta superior izquierda: Área de contacto, A
+  \node[align=center, font=\small] (area) at (0.8,2.55) {\'Area de contacto,\\$A$};
+  \draw[thick] (area.south east) -- (2.4,1.65);
+
+  % Flecha verde de esfuerzo cortante tau y su etiqueta
+  \draw[->, very thick, green!60!black] (3.0,1.65) -- (3.95,1.65);
+  \node[align=left, font=\small] (stress) at (4.5,2.55) {Esfuerzo cortante\\$\tau = F/A$};
+  \draw[thick] (stress.south west) -- (3.5,1.68);
+
+  % Flecha verde de Fuerza F
+  \draw[->, very thick, green!60!black] (6.2,1.79) -- (7.2,1.79);
+  \node[above, font=\small] at (6.7,1.85) {Fuerza, $F$};
+\end{tikzpicture}
+\caption{Deformación de una goma debido a una fuerza horizontal aplicada sobre la lámina superior.}
 \label{f1}
+\end{figure}
 \end{figure}
 
 
@@ -67,11 +103,47 @@ Estres se define como la fuerza por unidad de area y se calcula como fuerza $F$ 
 
 Liquidos y gases (o vapores) se diferencian en que al tener un liquido en un contenedor, el volumen del liquido permanece constante formando una superficie libre porque la fuerza de cohesion entre las moleculas es alta y las moleculas estan cerca. En contraste, en un gas las moleculas se mueven aleatoriamente y estan mas alejadas y tienden a ocupar todo el volumen del contenedor debido a la debil fuerza cohesiva de sus moleculas (ver Figure~\ref{f2}). Fluidos como el asfalto o lodos se comportan como solidos y liquidos dependiente de la magnitud de los esfuerzos aplicados. 
 
-\begin{figure}[h]
+\begin{figure}[H]
 \centering
-\includegraphics[width=8cm]{liqGas}
-\caption{Liquidos y gases \cite{this}.}
+\begin{tikzpicture}[scale=1.05]
+  % --- Recipiente 1: Líquido ---
+  % Relleno con degradado aguamarina-crema
+  \shade[left color=cyan!35, middle color=yellow!12, right color=cyan!30, rounded corners=8pt]
+    (0,0) -- (2.6,0) -- (2.6,2.1) -- (0,2.1) -- cycle;
+  % Línea de superficie libre y triángulo de nivel
+  \draw[very thick, blue!70!black] (0,2.05) -- (2.6,2.05);
+  \draw[thick] (1.75,2.05) -- (1.65,2.22) -- (1.85,2.22) -- cycle;
+  \draw[very thick] (1.62,1.95) -- (1.88,1.95);
+  % Paredes del vaso (abierto arriba, esquinas redondeadas abajo)
+  \draw[line width=2.2pt, rounded corners=9pt] (0,2.55) -- (0,0) -- (2.6,0) -- (2.6,2.55);
+  % Etiquetas y flecha curva
+  \node[font=\small] (fs) at (1.7,2.85) {Superficie libre};
+  \draw[->, thick] (fs.south west) to[bend right=25] (0.55,2.08);
+  \node[font=\small] at (1.3,1.05) {L\'iquido};
+
+  % --- Recipiente 2: Gas ---
+  \begin{scope}[xshift=3.9cm]
+    % Puntos rojizos densos dentro del vaso
+    \foreach \i in {1,...,380} {
+      \pgfmathsetmacro{\rx}{0.1 + 2.4*rnd}
+      \pgfmathsetmacro{\ry}{0.1 + 2.4*rnd}
+      \fill[red!65!brown] (\rx,\ry) circle (0.55pt);
+    }
+    % Puntos dispersándose fuera del vaso arriba
+    \foreach \i in {1,...,95} {
+      \pgfmathsetmacro{\rx}{-0.6 + 3.8*rnd}
+      \pgfmathsetmacro{\ry}{2.5 + 0.9*rnd}
+      \fill[red!65!brown] (\rx,\ry) circle (0.55pt);
+    }
+    % Paredes del vaso
+    \draw[line width=2.2pt, rounded corners=9pt] (0,2.55) -- (0,0) -- (2.6,0) -- (2.6,2.55);
+    % Etiqueta Gas con fondo suave para legibilidad
+    \node[fill=white, fill opacity=0.75, text opacity=1, inner sep=2pt, font=\small] at (1.3,1.05) {Gas};
+  \end{scope}
+\end{tikzpicture}
+\caption{Líquidos y gases en un contenedor.}
 \label{f2}
+\end{figure}
 \end{figure}
 
 
@@ -285,7 +357,55 @@ $$
 \begin{exa}
 La figure muestra el flujo sobre una presa. El caudal Q es conocido y depende del ancho de la cresta de la presa B, la aceleracion de la gravedad g, y de la profundidad aguas arriba por encima de la cresta. Es conocido que Q es proporcional a B. ¿Como es la equaci\'on para estimar Q?       
 \begin{center}
-\includegraphics[width=4cm]{pdam}
+\begin{tikzpicture}[scale=0.82]
+  % --- Cuerpo de la presa (alargado hacia arriba-izquierda, como en el original) ---
+  \fill[white] (0,0) -- (2.2,-1.25) -- (4.4,0.02) -- (2.2,1.27) -- cycle;
+  \fill[white] (0,0) -- (0,-0.95) -- (2.2,-2.2) -- (2.2,-1.25) -- cycle;
+  \fill[white] (2.2,-1.25) -- (2.2,-2.2) -- (4.4,-0.93) -- (4.4,0.02) -- cycle;
+
+  % Aristas punteadas traseras y visibles del bloque
+  \draw[dashed, thick] (-1.4,-0.8) -- (0,0);
+  \draw[dashed, thick] (0,0) -- (2.2,1.27) -- (4.4,0.02);
+  \draw[dashed, thick] (2.2,1.27) -- (2.2,-0.35);
+  \draw[thick] (-1.5,-1.55) -- (0,-0.68);
+  \draw[thick] (0,0) -- (2.2,-1.25) -- (4.4,0.02);
+  \draw[thick] (0,0) -- (0,-0.95) -- (2.2,-2.2) -- (4.4,-0.93) -- (4.4,0.02);
+  \draw[thick] (2.2,-1.25) -- (2.2,-2.2);
+
+  % --- Lámina de agua celeste (más esbelta y cayendo sobre la cara frontal) ---
+  \fill[cyan!25, opacity=0.88] (-1.05,1.15) -- (1.15,2.42) -- (4.65,0.4) -- (2.45,-0.87) -- cycle;
+  \fill[cyan!35, opacity=0.88] (2.45,-0.87) -- (4.65,0.4) -- (4.65,-0.55) -- (2.45,-1.82) -- cycle;
+
+  % Bordes azules gruesos del agua y flecha Q a la derecha con buen espacio
+  \draw[very thick, cyan!80!blue] (-1.05,1.15) -- (1.15,2.42);
+  \draw[very thick, cyan!80!blue] (-1.05,1.15) .. controls (-0.75,0.95) and (-0.65,0.65) .. (-0.65,0.25);
+  \draw[->, very thick, cyan!80!blue] (4.65,0.4) .. controls (4.92,0.22) and (5.02,-0.25) .. (5.02,-0.82)
+    node[right=3pt, black, font=\small] {$Q$};
+
+  % --- Flechas negras paralelas cayendo sobre el frente ---
+  \foreach \i in {0,...,9} {
+    \pgfmathsetmacro{\xs}{2.42 + \i*0.23}
+    \pgfmathsetmacro{\ys}{-0.82 + \i*0.132}
+    \draw[->, thick, black] (\xs,\ys) -- (\xs+0.12,\ys-0.88);
+  }
+
+  % --- Cotas y etiquetas con buen espaciado ---
+  % Línea punteada de la cresta y cota H bien separada a la izquierda
+  \draw[dashed, thick] (0.0,-0.02) -- (0.75,0.41);
+  \draw[<->, semithick] (0.42,-0.12) -- (0.42,0.72) node[midway, left=2pt, font=\small] {$H$};
+
+  % Etiqueta Nivel de agua con línea indicadora limpia
+  \node[font=\small, anchor=west] (nl) at (1.55,1.25) {Nivel de agua};
+  \draw[thick] (1.55,1.22) -- (1.05,0.92);
+
+  % Etiqueta Presa con espacio a la izquierda
+  \node[font=\small, anchor=east] at (-0.18,-0.55) {Presa};
+
+  % Cota B abajo con líneas de extensión separadas
+  \draw[thick] (2.2,-2.25) -- (2.2,-2.72);
+  \draw[thick] (4.4,-0.98) -- (4.4,-1.45);
+  \draw[<->, thick] (2.2,-2.58) -- (4.4,-1.31) node[midway, below right=2pt, font=\small] {$B$};
+\end{tikzpicture}
 \end{center}
 \vspace{0.2cm}
 \hrule
@@ -347,7 +467,7 @@ Un flujo es natural o forzado dependiendo de como el movimiento del fluido es in
 \subsubsection{Flujo permanente vs flujo no permanente}
 Un \textbf{flujo permanente} es aquel en donde propiedades como la velocidad, la temperature, etc en un punto no cambian en un intervalo de tiempo. Lo opuesto ocurre en \textbf{flujos no permanentes} o \textbf{flujos transitorios}. Bombas, compresores e intercanbiadores de calor funcionan, en terminos generales y por largos periodos de tiempo, bajo condiciones de flujo permanente a pesar que el flujo local se comporta como flujo no permanente. Esto quiere decir que la masa, el volumen y la energia tambien permanecen constantes. El estudio de flujos permanentes implica promediar caracteristicas de flujo como campos de flujo y de presi\'on (ver Figura~\ref{steNos}b). Sin embargo, si se requiere estudiar las vibraciones inducidades por un flujo, fluctuaciones de presion y ondas, es necesario consider el flujo como no permanente (ver Figura~\ref{steNos}a). 
 
-\begin{figure}[h]
+\begin{figure}[H]
 \centering
 \includegraphics[width=8cm]{steNos}
 \caption{a) foto instantanea de flujo (no permanente) y b) exposicion del flujo en un intervalo de tiempo \cite{this}.}
@@ -358,12 +478,87 @@ Un \textbf{flujo permanente} es aquel en donde propiedades como la velocidad, la
 Dependiendo de la distribuci\'on de la velocidad, un flujo puede ser clasificado como unidimensional, bidimensional o tredimensional. Un \textbf{flujo tredimensional (3D)} es aquel en el cual la velocidad cambia en las tres dimensiones espaciales; $\vec{V}(x,y,z)$ en coordenadas cartesianas o $\vec{V}(r,\theta,z)$ en coordenadas cilindricas. Cuando la variaci\'on de la velocidad es menor en cierta direcci\'on con respecto a otra direcci\'on, el flujo puede considerarse como \textbf{bidimensional (2D)} o \textbf{unidimensional (1D)}.
 Consideremos un flujo permanente a travez de una tuberia circular conectada a un tanque (ver Figura~\ref{flowd}). De acuerdo a la condici\'on de no deslizamiento, la velocidad en las parededes de la tuberia es zero. El flujo es 2D en la regi\'on de entrada a la tuberia por que la velocidad cambia con respecto a la direcci\'on en $r$ y $z$. El perfil de velocidades en la tuberia al desarrollarse completamente despues de cierda distancia de la entrada se considera un flujo 1D por que solo varia en la direcci\'on radial $r$. Note que el flujo es 1D es coordenadas cilindricas y 2D en cordenadas cartersianas; de ah\'i la importancia de escoger correctamente el sistema de coordenadas. El flujo en rios peque\~nos puede considerarse como flujo 1D mientras que el flujo en lagos es usualmente considerado 3D.
 
-\begin{figure}[h]
+\begin{figure}[H]
 \centering
-\includegraphics[width=8cm]{flowd}
-\caption{Perfil de velocidad 2D, $\vec{V}(r,z)$, a la entrada de la tuberia. Este se convierte en 1D, $\vec{V}(r)$, a  cierta distancia de la entrada \cite{this}.}
+\begin{tikzpicture}[scale=0.95]
+  % --- Fondo de la tubería y entrada acampanada ---
+  \fill[orange!18] (-0.5,1.45) .. controls (-0.1,1.35) and (-0.1,1.0) .. (0,1.0)
+    -- (8.2,1.0) -- (8.2,-1.0) -- (0,-1.0)
+    .. controls (-0.1,-1.0) and (-0.1,-1.35) .. (-0.5,-1.45) -- cycle;
+
+  % Paredes superior e inferior y entrada curva
+  \draw[very thick] (-0.5,1.45) .. controls (-0.1,1.35) and (-0.1,1.0) .. (0,1.0) -- (8.2,1.0);
+  \draw[very thick] (-0.5,-1.45) .. controls (-0.1,-1.35) and (-0.1,-1.0) .. (0,-1.0) -- (8.2,-1.0);
+
+  % Línea central (eje z)
+  \draw[dash dot, semithick, black!80] (-0.4,0) -- (8.3,0);
+
+  % Eje radial r y eje axial z
+  \draw[->, thick] (0.35,0) -- (0.35,0.75) node[midway, left] {\scriptsize $r$};
+  \draw[thick] (0,-1.05) -- (0,-1.55);
+  \draw[->, thick] (0,-1.35) -- (1.35,-1.35) node[midway, below] {\scriptsize $z$};
+
+  % --- Estaciones de perfiles de velocidad ---
+  % 1. Entrada uniforme (x = 0)
+  \draw[thick] (0,-1.0) -- (0,1.0);
+  \foreach \y in {-0.85,-0.65,-0.45,-0.25,-0.05,0.15,0.35,0.55,0.75,0.90}
+    \draw[->, thick, blue!70!black] (0,\y) -- (0.75,\y);
+
+  % 2. Estación en desarrollo (x = 1.4)
+  \draw[thick] (1.4,-1.0) -- (1.4,1.0);
+  \draw[thick] (1.4,-1.0) .. controls (1.95,-0.98) and (2.12,-0.8) .. (2.12,0)
+    .. controls (2.12,0.8) and (1.95,0.98) .. (1.4,1.0);
+  \foreach \y/\len in {-0.85/0.25, -0.65/0.55, -0.45/0.68, -0.25/0.71, -0.05/0.72,
+                      0.15/0.72, 0.35/0.71, 0.55/0.68, 0.75/0.55, 0.90/0.25}
+    \draw[->, thick, blue!70!black] (1.4,\y) -- ({1.4+\len},\y);
+
+  % 3. Estación en desarrollo (x = 2.8)
+  \draw[thick] (2.8,-1.0) -- (2.8,1.0);
+  \draw[thick] (2.8,-1.0) .. controls (3.45,-0.95) and (3.65,-0.6) .. (3.65,0)
+    .. controls (3.65,0.6) and (3.45,0.95) .. (2.8,1.0);
+  \foreach \y/\len in {-0.85/0.30, -0.65/0.62, -0.45/0.76, -0.25/0.82, -0.05/0.85,
+                      0.15/0.85, 0.35/0.82, 0.55/0.76, 0.75/0.62, 0.90/0.30}
+    \draw[->, thick, blue!70!black] (2.8,\y) -- ({2.8+\len},\y);
+
+  % 4. Punto donde se unen las capas límite (x = 4.2)
+  \draw[thick] (4.2,-1.0) -- (4.2,1.0);
+  \draw[thick] (4.2,-1.0) .. controls (4.95,-0.92) and (5.15,-0.45) .. (5.15,0)
+    .. controls (5.15,0.45) and (4.95,0.92) .. (4.2,1.0);
+  \foreach \y/\len in {-0.85/0.32, -0.65/0.64, -0.45/0.80, -0.25/0.90, -0.05/0.95,
+                      0.15/0.95, 0.35/0.90, 0.55/0.80, 0.75/0.64, 0.90/0.32}
+    \draw[->, thick, blue!70!black] (4.2,\y) -- ({4.2+\len},\y);
+
+  % 5. Perfil completamente desarrollado 1 (x = 5.6)
+  \draw[thick] (5.6,-1.0) -- (5.6,1.0);
+  \draw[thick] (5.6,-1.0) .. controls (6.45,-0.85) and (6.65,-0.35) .. (6.65,0)
+    .. controls (6.65,0.35) and (6.45,0.85) .. (5.6,1.0);
+  \foreach \y/\len in {-0.85/0.35, -0.65/0.68, -0.45/0.86, -0.25/0.98, -0.05/1.05,
+                      0.15/1.05, 0.35/0.98, 0.55/0.86, 0.75/0.68, 0.90/0.35}
+    \draw[->, thick, blue!70!black] (5.6,\y) -- ({5.6+\len},\y);
+
+  % 6. Perfil completamente desarrollado 2 (x = 7.0)
+  \draw[thick] (7.0,-1.0) -- (7.0,1.0);
+  \draw[thick] (7.0,-1.0) .. controls (7.85,-0.85) and (8.05,-0.35) .. (8.05,0)
+    .. controls (8.05,0.35) and (7.85,0.85) .. (7.0,1.0);
+  \foreach \y/\len in {-0.85/0.35, -0.65/0.68, -0.45/0.86, -0.25/0.98, -0.05/1.05,
+                      0.15/1.05, 0.35/0.98, 0.55/0.86, 0.75/0.68, 0.90/0.35}
+    \draw[->, thick, blue!70!black] (7.0,\y) -- ({7.0+\len},\y);
+
+  % --- Curvas rojas del borde de la capa límite ---
+  \draw[very thick, red!85!black] (0,1.0) .. controls (1.2,0.42) and (2.8,0.12) .. (5.15,0);
+  \draw[very thick, red!85!black] (0,-1.0) .. controls (1.2,-0.42) and (2.8,-0.12) .. (5.15,0);
+
+  % --- Etiquetas bien separadas y líneas indicadoras ---
+  \node[align=center, font=\scriptsize] (dev) at (2.8,1.55) {Perfil en desarrollo,\\$V(r,z)$};
+  \draw[thick] (dev.south) -- (3.15,0.72);
+
+  \node[align=center, font=\scriptsize] (fd) at (6.8,1.55) {Perfil completamente\\desarrollado, $V(r)$};
+  \draw[thick] (fd.south) -- (7.55,0.72);
+\end{tikzpicture}
+\caption{Perfil de velocidad 2D, $\vec{V}(r,z)$, a la entrada de la tubería. Este se convierte en 1D, $\vec{V}(r)$, a cierta distancia de la entrada.}
 \label{flowd}
 \end{figure}
+
 
 
 

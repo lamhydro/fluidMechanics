@@ -84,20 +84,107 @@
 \section{Sistemas de unidades}
 
 \begin{frame}{Unidades primarias}
-\centering
-\includegraphics[width=12cm]{primu}
+\vfill
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{llll}
+\hline
+\textbf{Primary dimension} & \textbf{SI unit} & \textbf{BG unit} & \textbf{Conversion factor} \\ \hline
+Mass $\{M\}$ & Kilogram (kg) & Slug & $1\text{ slug} = 14.5939\text{ kg}$ \\
+Length $\{L\}$ & Meter (m) & Foot (ft) & $1\text{ ft} = 0.3048\text{ m}$ \\
+Time $\{T\}$ & Second (s) & Second (s) & $1\text{ s} = 1\text{ s}$ \\
+Temperature $\{\Theta\}$ & Kelvin (K) & Rankine ($^\circ\text{R}$) & $1\text{ K} = 1.8^\circ\text{R}$ \\ \hline
+\end{tabular}
+\end{center}
+\vfill
 \end{frame}
 
 \begin{frame}{Unidades secundarias}
-\centering
-\includegraphics[width=12cm]{secdim}
+\vfill
+\vfill
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{0.98\textwidth}{!}{%
+\begin{tabular}{llll}
+\hline
+\textbf{Secondary dimension} & \textbf{SI unit} & \textbf{BG unit} & \textbf{Conversion factor} \\ \hline
+Area $\{L^2\}$ & $\text{m}^2$ & $\text{ft}^2$ & $1\text{ m}^2 = 10.764\text{ ft}^2$ \\
+Volume $\{L^3\}$ & $\text{m}^3$ & $\text{ft}^3$ & $1\text{ m}^3 = 35.315\text{ ft}^3$ \\
+Velocity $\{LT^{-1}\}$ & $\text{m/s}$ & $\text{ft/s}$ & $1\text{ ft/s} = 0.3048\text{ m/s}$ \\
+Acceleration $\{LT^{-2}\}$ & $\text{m/s}^2$ & $\text{ft/s}^2$ & $1\text{ ft/s}^2 = 0.3048\text{ m/s}^2$ \\
+Pressure or stress $\{ML^{-1}T^{-2}\}$ & $\text{Pa} = \text{N/m}^2$ & $\text{lbf/ft}^2$ & $1\text{ lbf/ft}^2 = 47.88\text{ Pa}$ \\
+Angular velocity $\{T^{-1}\}$ & $\text{s}^{-1}$ & $\text{s}^{-1}$ & $1\text{ s}^{-1} = 1\text{ s}^{-1}$ \\
+Energy, heat, work $\{ML^2T^{-2}\}$ & $\text{J} = \text{N}\cdot\text{m}$ & $\text{ft}\cdot\text{lbf}$ & $1\text{ ft}\cdot\text{lbf} = 1.3558\text{ J}$ \\
+Power $\{ML^2T^{-3}\}$ & $\text{W} = \text{J/s}$ & $\text{ft}\cdot\text{lbf/s}$ & $1\text{ ft}\cdot\text{lbf/s} = 1.3558\text{ W}$ \\
+Density $\{ML^{-3}\}$ & $\text{kg/m}^3$ & $\text{slugs/ft}^3$ & $1\text{ slug/ft}^3 = 515.4\text{ kg/m}^3$ \\
+Viscosity $\{ML^{-1}T^{-1}\}$ & $\text{kg/(m}\cdot\text{s)}$ & $\text{slugs/(ft}\cdot\text{s)}$ & $1\text{ slug/(ft}\cdot\text{s)} = 47.88\text{ kg/(m}\cdot\text{s)}$ \\
+Specific heat $\{L^2T^{-2}\Theta^{-1}\}$ & $\text{m}^2/(\text{s}^2\cdot\text{K})$ & $\text{ft}^2/(\text{s}^2\cdot^\circ\text{R})$ & $1\text{ m}^2/(\text{s}^2\cdot\text{K}) = 5.980\text{ ft}^2/(\text{s}^2\cdot^\circ\text{R})$ \\ \hline
+\end{tabular}%
+}
+\end{center}
+\vfill
 \end{frame}
 
 
 \section{Transformaci\'on de unidades}
 \begin{frame}{Transformaci\'on de unidades}
-\centering
-\includegraphics[width=11cm]{unitsDuarte}
+\vfill
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{0.98\textwidth}{!}{%
+\begin{tabular}{@{}l|l@{}}
+\multicolumn{2}{c}{\textbf{TABLA 1.1 Sistemas de unidades utilizados en hidráulica}} \\[2pt]
+\hline
+\begin{tabular}[t]{llllll}
+ & & \multicolumn{4}{c}{\textbf{Sistema de unidades}} \\ \cline{3-6}
+\textbf{Variable} & \textbf{Dimensiones} & \textbf{SI} & \textbf{Inglés} & \textbf{cgs} & \textbf{Técnico} \\ \hline
+Masa & $\text{M}$ & $\text{kg}$ & $\text{Slug}$ & $\text{gr}$ & $\text{UTM}$ \\ \hline
+Longitud & $\text{L}$ & $\text{m}$ & $\text{pie}$ & $\text{cm}$ & $\text{m}$ \\ \hline
+Tiempo & $\text{T}$ & $\text{s}$ & $\text{s}$ & $\text{s}$ & $\text{s}$ \\ \hline
+Temperatura & $\text{T}^\circ$ & $\text{K}^\circ$ & $\text{R}^\circ$ & $\text{C}^\circ$ & $\text{C}^\circ$ \\ \hline
+Fuerza $\text{F}$ & $\text{MLT}^{-2}$ & $\text{N}=(\text{kg}\cdot\text{m})/\text{s}^2$ & $\text{lb}$ & $\text{Dina}$ & $\text{kg}$ \\ \hline
+Presión $\text{P}$ & $\text{ML}^{-1}\text{T}^{-2}$ & $\text{Pa}=\text{N/m}^2$ & $\text{lb/pie}^2$ & $\text{Dina/cm}^2$ & $\text{kg/m}^2$ \\ \hline
+Densidad $\rho$ & $\text{ML}^{-3}$ & $\text{kg/m}^3$ & $\text{Slug/pie}^3$ & $\text{gr/cm}^3$ & $\text{UTM/m}^3$ \\ \hline
+Peso específico $\gamma$ & $\text{FL}^{-3}$ & $\text{N/m}^3$ & $\text{Lb/pie}^3$ & $\text{Dina/m}^3$ & $\text{kg/m}^3$ \\ \hline
+Viscosidad dinámica $\mu$ & $\text{ML}^{-1}\text{T}^{-1}$ & $\text{kg/(m}\cdot\text{s)}$ & $\text{Slug/(pie}\cdot\text{s)}$ & $\text{Poise}=\text{gr/(cm}\cdot\text{s)}$ & \\ \hline
+Viscosidad cinemática $\nu$ & $\text{L}^2\text{T}^{-1}$ & $\text{m}^2/\text{s}$ & $\text{pie}^2/\text{s}$ & $\text{Stoke}=\text{cm}^2/\text{s}$ & $\text{m}^2/\text{s}$ \\ \hline
+Energía $\text{H}$ & $\text{ML}^2\text{T}^{-2}$ & $\text{J}=\text{N}\cdot\text{m}=\text{Joule}$ & $\text{Lb}\cdot\text{pie}$ & $\text{Dina}\cdot\text{cm}=1\text{ ergio}$ & $\text{Kg}\cdot\text{m}$ \\ \hline
+Potencia $\text{P}_\text{T}$ & $\text{ML}^2\text{T}^{-3}$ & $\text{Watt}=\text{J/s}=\text{W}$ & $(\text{pie}\cdot\text{lb})/\text{s}$ & $\text{ergio/s}$ & $\text{Kg}\cdot\text{m/s}$ \\ \hline
+Calor específico $\text{C}_\text{v}$ & $\text{L}^2\text{T}^{-2}\text{T}^{-1}$ & $\text{m}^2/(\text{s}\cdot\text{K}^\circ)$ & $\text{pie}^2/(\text{s}\cdot\text{R}^\circ)$ & & \\
+\end{tabular}
+&
+\begin{tabular}[t]{l}
+ \\
+\textbf{Equivalencias} \\ \hline
+$1\text{m}=3.28\text{ pies}$ \\
+$1\text{pie}=0.305\text{ m}$ \\
+$1\text{pulg}=2.54\text{ cm}$ \\
+$1\text{pie}=12\text{ pulg}$ \\
+$1\text{km}=1000\text{ m}$ \\
+$1\text{ litro}=1000\text{ cm}^3$ \\
+$1\text{galón}=3.785\text{ litros}$ \\
+$1\text{kg}=2.2\text{ lb}$; $1\text{kg}=9.8\text{ N}$ \\
+$1\text{N}=0.2247\text{ lb}$ \\
+$\text{MPa}=10^6\text{ Pa}$ \\
+$1\text{bar}=10^5\text{ Pa}$ \\
+$1\text{mbar}=0.001\text{bar}=100\text{Pa}$ \\
+$1\text{ psi}=1\text{ lb/pulg}^2$ \\
+$1\text{hp}=550\text{ lb}\cdot\text{pie/s}$ \\
+$1\text{kw}=10^3\text{ N}\cdot\text{m/s}$ \\
+$1\text{cv}=75\text{ kg}\cdot\text{m/s}$ \\
+$1\text{ centistoke}=10^{-2}\text{ stokes}$ \\
+$1\text{ centipoise}=10^{-2}\text{ poise}$ \\
+\end{tabular} \\ \hline
+\multicolumn{2}{l}{\footnotesize $\text{m} = \text{metro}$, $\text{cm} = \text{centímetro}$, $\text{km} = \text{kilómetro}$, $\text{pulg} = \text{pulgada}$, $\text{s} = \text{segundo}$, $^\circ\text{K} = \text{Kelvin}$, $^\circ\text{R} = \text{Rankin}$,} \\
+\multicolumn{2}{l}{\footnotesize $^\circ\text{C} = \text{grado Celsius}$, $^\circ\text{F} = \text{grado Fahrenheit}$, $\text{hp} = \text{caballo de fuerza}$, $\text{kw} = \text{kilovatio}$, $\text{cv} = \text{caballo de vapor}$.}
+\end{tabular}%
+}
+\end{center}
+\vfill
 \end{frame}
 
 
