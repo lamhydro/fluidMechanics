@@ -1,4 +1,5 @@
 \documentclass [xcolor=svgnames, t] {beamer} 
+\usepackage{tikz}
 \usepackage[utf8]{inputenc}
 \usepackage{booktabs, comment} 
 \usepackage[absolute, overlay]{textpos} 
@@ -296,9 +297,24 @@ Dar a conocer las \alert{leyes físicas fundamentales} que tienen que ver con el
 \end{frame}
 
 \section{Evaluaci\'on del curso}
-\begin{frame}{Evaluaci\'on del curso}
+\begin{frame}[c]{Evaluaci\'on del curso}
 \centering
-\includegraphics[width=9cm]{eval}
+\Large
+\setlength{\tabcolsep}{18pt}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{lc}
+\toprule
+\textbf{EVALUACIÓN} & \textbf{VALOR} \\
+\midrule
+Parcial 1 & 20\% \\
+Parcial 2 & 20\% \\
+Parcial 3 & 20\% \\
+Examen final & 20\% \\
+Laboratorios & 20\% \\
+\midrule
+\textbf{Total} & \textbf{100\%} \\
+\bottomrule
+\end{tabular}
 \end{frame}
 
 \section{Referencias}

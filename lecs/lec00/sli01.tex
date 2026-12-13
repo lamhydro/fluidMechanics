@@ -156,22 +156,59 @@ La diferencia entre un liquido y un solido es en la habilidad de resistir esfuer
 %  }
 %]{}{https://www.youtube.com/watch?v=G53gvVh230U}   % Flash file
 \end{frame}
-
 \begin{frame}{Deformaciones en un fluido}
-%Sin consideramos la goma solida de la Figura~\ref{f1} la cual esta fija a una base y a la cual se le aplica una fuerza $F$ paralela a la base, la goma se deforma y su angulo de deformacion ($\alpha$), denominado \texttt{resistencia al esfuerzo} o \texttt{desplazamiento angular}, es proporcional a $F$. La fuerza actuante contraria a $F$ debido a la friccion entre la plaza superior y la goma, es igual $F=\tau A$ donde $\tau$ es el esfuerzo cortante y $A$ es el area de contacto entre ambas superficies. Si en lugar de la goma tuvieramos un liquido, las capas mas cercanas a la placa superior se moverian continuamente, sin importar la magnitud de la fuerza, y la velocidad decreceria con la profundidad.
 \centering
-\includegraphics[width=6cm]{fig1}
+\begin{tikzpicture}[
+    scale=0.88,
+    >=latex,
+    placa/.style={draw=black, line width=0.6pt, left color=blue!18!white, right color=blue!65!cyan!75},
+    flecha/.style={->, green!60!black, line width=1.4pt},
+    guia/.style={draw=black!85, line width=0.55pt}
+]
 
+% 1. Placa inferior fija
+\filldraw[placa] (0, 0) rectangle (6.4, 0.28);
+
+% 2. Bloque de goma deformada (paralelogramo naranja)
+\fill[orange!65!brown!55] (1.05, 0.28) -- (3.85, 0.28) -- (4.65, 1.85) -- (1.85, 1.85) -- cycle;
+\node[align=center, font=\footnotesize] at (2.82, 1.06) {Goma\\deformada};
+
+% 3. Placa superior móvil
+\filldraw[placa] (0, 1.85) rectangle (6.4, 2.13);
+
+% 4. Flechas de fuerza F y esfuerzo cortante \tau
+\draw[flecha] (6.4, 1.99) -- (7.45, 1.99) node[above, pos=0.55, text=black, font=\footnotesize] {Fuerza, $F$};
+\draw[flecha] (2.95, 1.85) -- (4.05, 1.85);
+
+% 5. Líneas guía y etiquetas superiores
+\draw[guia] (2.35, 1.85) -- (1.95, 2.45);
+\node[align=center, above, font=\footnotesize] at (1.55, 2.40) {\'Area de contacto,\\$A$};
+
+\draw[guia] (3.45, 1.85) -- (3.80, 2.45);
+\node[align=center, above, font=\footnotesize] at (4.45, 2.40) {Esfuerzo cortante\\$\tau = F/A$};
+
+% 6. Línea vertical de referencia, ángulo \alpha y etiqueta inferior
+\draw[guia] (1.05, 0.28) -- (1.05, 1.72);
+\draw[<->, black, line width=0.55pt] (1.05, 1.32) arc[start angle=90, end angle=63, radius=1.04];
+\node[font=\footnotesize] at (1.36, 1.48) {$\alpha$};
+
+\draw[guia] (1.28, 1.18) -- (0.72, -0.32);
+\node[align=center, below, font=\footnotesize] at (0.72, -0.30) {Deformaci\'on\\angular, $\alpha$};
+
+\end{tikzpicture}
+
+\vspace{0.1cm}
 \begin{itemize}
+\small
 \item $F$: Fuerza paralela a la base
-\item $\alpha$: \textbf{resistencia al esfuerzo} o \textbf{desplazamiento angular}. $\alpha$ $\propto$ $F$
-\item $F_f =\tau A$. Fuerza de fricci\'on, donde $\tau$ es el esfuerzo cortante y $A$ es el área de contacto
+\item $\alpha$: \textbf{resistencia al esfuerzo} o \textbf{desplazamiento angular}. $\alpha \propto F$
+\item $F_f = \tau A$. Fuerza de fricci\'on, donde $\tau$ es el esfuerzo cortante y $A$ es el \'area de contacto
 \end{itemize}
 \begin{exampleblock}{}
-Si en lugar de la goma tuviéramos un liquido, las capas mas cercanas a la placa superior se moverían continuamente, sin importar la magnitud de la fuerza, y la velocidad decrecería con la profundidad.
+\small
+Si en lugar de la goma tuvi\'eramos un l\'iquido, las capas m\'as cercanas a la placa superior se mover\'ian continuamente, sin importar la magnitud de la fuerza, y la velocidad decrecer\'ia con la profundidad.
 \end{exampleblock}
 \end{frame}
-
 %De la estatica de cuerpos podemos definir:
 %\begin{exampleblock}
 %Estres se define como la fuerza por unidad de area y se calcula como fuerza $F$ divida por el area $A$ sobre la cual actua la fuerza. Al descomponer la fuerza actuante, la fuerza normal dividad por el area es el estres normal y la componente tangencial por unidad de area es el esfuerzo cortante. Por ejemplo en un fluido en reposo (esfuerzo cortante igual a cero), el esfuerzo normal es la presion.
@@ -181,27 +218,173 @@ Si en lugar de la goma tuviéramos un liquido, las capas mas cercanas a la placa
 \begin{frame}{Líquidos vs gases}
 \vspace{-0.5cm}
 \begin{exampleblock}{}
-Líquidos y gases (o vapores) se diferencian en que al tener un liquido en un contenedor, el volumen del liquido permanece constante formando una superficie libre porque la fuerza de cohesión entre las moléculas es alta y las moléculas están cerca. En contraste, en un gas las moléculas se mueven aleatoriamente y están mas alejadas y tienden a ocupar todo el volumen del contenedor debido a la débil fuerza cohesiva de sus moléculas. Fluidos como el asfalto o lodos se comportan como solidos y líquidos dependiente de la magnitud de los esfuerzos aplicados. 
+Líquidos y gases (o vapores) se diferencian en que al tener un líquido en un contenedor, el volumen del líquido permanece constante formando una superficie libre porque la fuerza de cohesión entre las moléculas es alta y las moléculas están cerca. En contraste, en un gas las moléculas se mueven aleatoriamente y están más alejadas y tienden a ocupar todo el volumen del contenedor debido a la débil fuerza cohesiva de sus moléculas. Fluidos como el asfalto o lodos se comportan como sólidos y líquidos dependiendo de la magnitud de los esfuerzos aplicados.
 \end{exampleblock}
-\centering
-\includegraphics[width=5.5cm]{liqGas}
-\end{frame}
 
+\vspace{0.15cm}
+\centering
+\begin{tikzpicture}[
+    scale=0.82,
+    >=latex,
+    vaso/.style={draw=black!85, line width=2.4pt, rounded corners=9pt}
+]
+
+% --- 1. CONTENEDOR IZQUIERDO: LÍQUIDO ---
+\begin{scope}
+    % Recorte interior del recipiente para que el líquido siga las esquinas redondeadas
+    \clip[rounded corners=8pt] (0, 0) rectangle (2.3, 3.1);
+    % Relleno con degradado cian-crema-cian
+    \shade[left color=cyan!38!teal!45, middle color=yellow!15!white, right color=cyan!38!teal!45]
+        (0, 0) rectangle (2.3, 2.25);
+    % Línea de superficie libre
+    \draw[blue!60!black, line width=0.9pt] (0, 2.25) -- (2.3, 2.25);
+\end{scope}
+
+% Paredes del recipiente izquierdo (abierto arriba)
+\draw[vaso] (0, 2.75) -- (0, 0) -- (2.3, 0) -- (2.3, 2.75);
+
+% Símbolo estándar de nivel/superficie libre (triángulo invertido + base)
+\draw[black!85, line width=0.6pt, fill=white] (1.65, 2.25) -- (1.53, 2.47) -- (1.77, 2.47) -- cycle;
+\draw[black!85, line width=1.1pt] (1.56, 2.15) -- (1.74, 2.15);
+
+% Flecha curva y etiqueta "Superficie libre"
+\draw[->, black!85, line width=0.65pt] (1.15, 2.95) to[bend right=25] (0.55, 2.27);
+\node[above, font=\footnotesize] at (1.35, 2.92) {Superficie libre};
+
+% Etiqueta interior "Líquido"
+\node[font=\small, text=black!85] at (1.15, 1.05) {L\'iquido};
+
+% --- 2. CONTENEDOR DERECHO: GAS ---
+\begin{scope}[shift={(3.4, 0)}]
+    \pgfmathsetseed{42}
+    % Partículas de gas uniformes dentro del recipiente (malla perturbada)
+    \begin{scope}
+        \clip[rounded corners=8pt] (0.08, 0.08) rectangle (2.22, 2.75);
+        \foreach \x in {0.14, 0.25, ..., 2.18} {
+            \foreach \y in {0.14, 0.25, ..., 2.70} {
+                \pgfmathsetmacro{\dx}{0.045 * rand}
+                \pgfmathsetmacro{\dy}{0.045 * rand}
+                \fill[purple!65!brown!75] (\x + \dx, \y + \dy) circle (0.65pt);
+            }
+        }
+    \end{scope}
+
+    % Nube de partículas escapando por la parte superior (más dispersa hacia arriba)
+    \foreach \x in {-0.25, -0.07, ..., 2.55} {
+        \foreach \y in {2.80, 2.96, ..., 3.65} {
+            \pgfmathsetmacro{\dx}{0.08 * rand}
+            \pgfmathsetmacro{\dy}{0.07 * rand}
+            \pgfmathsetmacro{\prob}{rnd}
+            \pgfmathparse{\prob > (\y - 2.75)*0.65 ? 1 : 0}
+            \ifnum\pgfmathresult=1
+                \fill[purple!65!brown!75] (\x + \dx, \y + \dy) circle (0.65pt);
+            \fi
+        }
+    }
+
+    % Paredes del recipiente derecho (abierto arriba)
+    \draw[vaso] (0, 2.75) -- (0, 0) -- (2.3, 0) -- (2.3, 2.75);
+
+    % Etiqueta interior "Gas" con halo suave para legibilidad
+    \node[font=\small, text=black!85, fill=white, fill opacity=0.78, text opacity=1, inner sep=2pt, rounded corners=2pt]
+        at (1.15, 1.05) {Gas};
+\end{scope}
+
+\end{tikzpicture}
+\end{frame}
 
 \begin{frame}{Fluido como un continuo}
 \centering
-\includegraphics[width=5.5cm]{conti}
+\begin{tikzpicture}[
+    scale=0.68,
+    mol/.style={circle, minimum size=9.8pt, inner sep=0pt, ball color=cyan!50!white, draw=cyan!50!black, line width=0.45pt},
+    enlace/.style={draw=orange!75!red!85, line width=1.65pt}
+]
+
+% --- RECUADRO 1: SÓLIDO (Red cristalina 3D con enlaces visibles) ---
+\begin{scope}
+    \draw[black!85, line width=0.7pt] (0, 0) rectangle (2.6, 2.6);
+    % Enlaces en profundidad (z)
+    \foreach \ix in {0,1,2} {
+        \foreach \iy in {0,1,2} {
+            \pgfmathsetmacro{\bx}{0.38 + 0.68*\ix}
+            \pgfmathsetmacro{\by}{0.38 + 0.68*\iy}
+            \draw[enlace] (\bx, \by) -- (\bx + 0.48, \by + 0.48);
+        }
+    }
+    % Capas de atrás hacia adelante (k=2 fondo, k=1 medio, k=0 frente)
+    \foreach \k in {2,1,0} {
+        \pgfmathsetmacro{\ox}{0.38 + 0.24*\k}
+        \pgfmathsetmacro{\oy}{0.38 + 0.24*\k}
+        \foreach \i in {0,1,2} {
+            \draw[enlace] (\ox, \oy + 0.68*\i) -- (\ox + 1.36, \oy + 0.68*\i);
+            \draw[enlace] (\ox + 0.68*\i, \oy) -- (\ox + 0.68*\i, \oy + 1.36);
+        }
+        \foreach \ix in {0,1,2} {
+            \foreach \iy in {0,1,2} {
+                \node[mol] at (\ox + 0.68*\ix, \oy + 0.68*\iy) {};
+            }
+        }
+    }
+\end{scope}
+
+% --- RECUADRO 2: LÍQUIDO (Moléculas juntas con flechas amarillas de borde naranja) ---
+\begin{scope}[shift={(2.95, 0)}]
+    \begin{scope}
+        \clip (0, 0) rectangle (2.6, 2.6);
+        \foreach \x/\y/\ang in {
+            0.55/0.14/160, 0.92/0.12/-45, 0.72/0.46/135, 1.15/0.52/-50,
+            1.52/0.48/15, 1.88/0.55/110, 2.15/0.38/-35, 0.35/1.05/-160,
+            0.68/1.28/165, 1.18/0.95/-135, 1.55/1.05/25, 1.95/1.15/5,
+            1.02/1.48/145, 1.42/1.55/85, 1.85/1.62/115, 2.15/1.45/-30,
+            2.28/1.68/35, 1.05/1.92/140, 0.98/2.25/105
+        } {
+            \node[mol] at (\x, \y) {};
+            \begin{scope}[shift={(\x,\y)}, rotate=\ang]
+                \filldraw[fill=yellow!92!orange, draw=red!80!orange, line width=0.55pt]
+                    (0.14, -0.045) -- (0.28, -0.045) -- (0.28, -0.10) -- (0.43, 0) -- (0.28, 0.10) -- (0.28, 0.045) -- (0.14, 0.045) -- cycle;
+            \end{scope}
+        }
+    \end{scope}
+    \draw[black!85, line width=0.7pt] (0, 0) rectangle (2.6, 2.6);
+\end{scope}
+
+% --- RECUADRO 3: GAS (Moléculas dispersas con estelas detrás) ---
+\begin{scope}[shift={(5.90, 0)}]
+    \begin{scope}
+        \clip (0, 0) rectangle (2.6, 2.6);
+        \foreach \x/\y/\ang in {
+            0.38/2.05/85, 1.18/1.92/148, 2.04/1.98/155,
+            0.36/1.38/-28, 0.96/1.04/152, 1.72/1.32/95,
+            0.30/0.40/-35, 1.12/0.58/130, 1.64/0.46/135, 2.34/0.30/88
+        } {
+            \begin{scope}[shift={(\x,\y)}, rotate=\ang]
+                % Líneas laterales rojas de la estela (detrás de la esfera)
+                \draw[red!85!black, line width=0.55pt] (0.15, 0.14) -- (0.52, 0.14);
+                \draw[red!85!black, line width=0.55pt] (0.15, -0.14) -- (0.52, -0.14);
+                % Ondas/arcos negros de movimiento
+                \draw[black!80, line width=0.55pt] (0.29, -0.13) to[bend right=25] (0.29, 0.13);
+                \draw[black!80, line width=0.55pt] (0.43, -0.13) to[bend right=25] (0.43, 0.13);
+            \end{scope}
+            \node[mol] at (\x, \y) {};
+        }
+    \end{scope}
+    \draw[black!85, line width=0.7pt] (0, 0) rectangle (2.6, 2.6);
+\end{scope}
+
+\end{tikzpicture}
+
 \begin{exampleblock}{}
+\small
 \begin{itemize}
-\item El diámetro de las moléculas es pequeño comparado con el espaciamiento entre ellas
-\item Las moléculas se mueven libremente
-\item A nivel microscópico, la densidad cambia constantemente. Estos cambios son despreciables para volúmenes relativamente grandes 
-\item Sin embargo, la densidad $rho$ cambia suavemente con el espacio y con el tiempo en aplicaciones reales: a esto se le llama \emph{continuo}. Lo contrario seria un análisis molecular
-\item Calculo diferencial es utilizado para analizar estas substancias
+\item El di\'ametro de las mol\'eculas es peque\~no comparado con el espaciamiento entre ellas
+\item Las mol\'eculas se mueven libremente
+\item A nivel microsc\'opico, la densidad cambia constantemente. Estos cambios son despreciables para vol\'umenes relativamente grandes
+\item Sin embargo, la densidad $\rho$ cambia suavemente con el espacio y con el tiempo en aplicaciones reales: a esto se le llama \emph{continuo}. Lo contrario ser\'ia un an\'alisis molecular
+\item C\'alculo diferencial es utilizado para analizar estas substancias
 \end{itemize}
 \end{exampleblock}
 \end{frame}
-
 \section{Historia de la mec\'anica de fluidos}
 \begin{frame}{Historia de la mec\'anica de fluidos}
 \begin{exampleblock}{}
@@ -325,14 +508,102 @@ Molinos de agua y de viento fueron desarrollados para moler granos y trabajar el
 \vspace{-0.4cm}
 \begin{exampleblock}{}
 \begin{itemize}
-\item \emph{James Francis (1815–1892)} y \emph{Lester Pelton (1829–1908)}, aplicando la teoría hasta ahora desarrollada, construyeron y comercializaron turbinas.
-\item \emph{Clemens Herschel (1842–1930)} invento el \emph{tubo Venturi} para medir caudales de flujo.
+\item \emph{James Francis (1815–1892)} y \emph{Lester Pelton (1829–1908)}, aplicando la teor\'ia hasta ahora desarrollada, construyeron y comercializaron turbinas.
+\item \emph{Clemens Herschel (1842–1930)} invent\'o el \emph{tubo Venturi} para medir caudales de flujo.
 \end{itemize}
 \end{exampleblock}
+
+\vspace{0.15cm}
 \begin{center}
-\includegraphics[width=0.3\textwidth]{franc}
-\includegraphics[width=0.3\textwidth]{pelton}
-\includegraphics[width=0.3\textwidth]{ventu}
+\raisebox{-0.5\height}{\includegraphics[width=0.25\textwidth]{franc}}\hfill
+\raisebox{-0.5\height}{\includegraphics[width=0.25\textwidth]{pelton}}\hfill
+\raisebox{-0.5\height}{%
+\begin{tikzpicture}[
+    scale=0.52,
+    >=latex,
+    fluido/.style={fill=violet!42!blue!38},
+    borde/.style={draw=black!85, line width=0.55pt},
+    linea/.style={draw=blue!45!black, line width=0.42pt}
+]
+
+% 1. Cuerpo del tubo Venturi relleno de fluido
+\path[fluido]
+    (0, 0.22) -- (2.15, 0.22)
+    .. controls (2.85, 0.22) and (3.15, 0.56) .. (3.55, 0.56)
+    .. controls (3.95, 0.56) and (4.25, 0.22) .. (4.95, 0.22)
+    -- (7.30, 0.22)
+    arc[start angle=-90, end angle=90, x radius=0.20, y radius=0.58]
+    -- (4.95, 1.38)
+    .. controls (4.25, 1.38) and (3.95, 1.04) .. (3.55, 1.04)
+    .. controls (3.15, 1.04) and (2.85, 1.38) .. (2.15, 1.38)
+    -- (0, 1.38)
+    arc[start angle=90, end angle=270, x radius=0.20, y radius=0.58] -- cycle;
+
+% Elipses de entrada, sección 1, garganta 2 y salida
+\filldraw[fluido, borde] (0, 0.80) ellipse (0.20cm and 0.58cm);
+\draw[borde] (7.30, 0.22) arc[start angle=-90, end angle=90, x radius=0.20, y radius=0.58];
+\draw[borde, dashed] (7.30, 1.38) arc[start angle=90, end angle=270, x radius=0.20, y radius=0.58];
+
+\draw[borde] (0.85, 0.80) ellipse (0.19cm and 0.58cm);
+\draw[borde] (3.55, 0.80) ellipse (0.11cm and 0.24cm);
+
+% Contornos superior e inferior del tubo
+\draw[borde] (0, 1.38) -- (2.15, 1.38) .. controls (2.85, 1.38) and (3.15, 1.04) .. (3.55, 1.04)
+             .. controls (3.95, 1.04) and (4.25, 1.38) .. (4.95, 1.38) -- (7.30, 1.38);
+\draw[borde] (0, 0.22) -- (2.15, 0.22) .. controls (2.85, 0.22) and (3.15, 0.56) .. (3.55, 0.56)
+             .. controls (3.95, 0.56) and (4.25, 0.22) .. (4.95, 0.22) -- (7.30, 0.22);
+
+% 2. Líneas de corriente internas
+\foreach \dy in {-0.38, -0.19, 0, 0.19, 0.38} {
+    \draw[linea]
+        (0.28, 0.80 + \dy) -- (2.15, 0.80 + \dy)
+        .. controls (2.85, 0.80 + \dy) and (3.15, 0.80 + 0.38*\dy) .. (3.55, 0.80 + 0.38*\dy)
+        .. controls (3.95, 0.80 + 0.38*\dy) and (4.25, 0.80 + \dy) .. (4.95, 0.80 + \dy)
+        -- (7.05, 0.80 + \dy);
+}
+
+% Flecha roja de dirección de flujo
+\fill[red!80!pink, opacity=0.80]
+    (4.15, 0.74) -- (4.85, 0.74) -- (4.85, 0.63) -- (5.25, 0.80) -- (4.85, 0.97) -- (4.85, 0.86) -- (4.15, 0.86) -- cycle;
+
+% 3. Tubos piezométricos (1 y 2)
+\fill[fluido] (1.35, 1.38) rectangle (1.57, 2.72);
+\draw[borde] (1.35, 1.38) -- (1.35, 3.10);
+\draw[borde] (1.57, 1.38) -- (1.57, 3.10);
+\draw[borde] (1.46, 3.10) ellipse (0.11cm and 0.04cm);
+\filldraw[fluido, borde] (1.46, 2.72) ellipse (0.11cm and 0.04cm);
+\draw[borde] (1.46, 1.38) ellipse (0.11cm and 0.03cm);
+
+\fill[fluido] (3.44, 1.04) rectangle (3.66, 1.88);
+\draw[borde] (3.44, 1.04) -- (3.44, 3.10);
+\draw[borde] (3.66, 1.04) -- (3.66, 3.10);
+\draw[borde] (3.55, 3.10) ellipse (0.11cm and 0.04cm);
+\filldraw[fluido, borde] (3.55, 1.88) ellipse (0.11cm and 0.04cm);
+\draw[borde] (3.55, 1.04) ellipse (0.11cm and 0.03cm);
+
+% 4. Cota de diferencia de altura piezométrica h
+\draw[black!85, line width=0.45pt] (1.68, 2.72) -- (2.55, 2.72);
+\draw[black!85, line width=0.45pt] (2.40, 1.88) -- (3.32, 1.88);
+\draw[->, black!85, line width=0.55pt] (2.15, 3.10) -- (2.15, 2.72);
+\draw[->, black!85, line width=0.55pt] (2.15, 1.50) -- (2.15, 1.88);
+\node[font=\tiny] at (2.35, 2.30) {$h$};
+
+% 5. Puntos 1 y 2, variables y etiquetas
+\fill (1.46, 0.80) circle (2.2pt);
+\fill (3.55, 0.80) circle (1.8pt);
+
+\draw[black!85, line width=0.45pt] (1.46, 0.80) -- (1.72, -0.15) node[below, font=\tiny] {1};
+\draw[black!85, line width=0.45pt] (3.55, 0.80) -- (4.15, -0.15) node[below, font=\tiny] {2};
+
+\node[font=\tiny] at (0.85, 0.78) {$A_1$};
+\node[font=\tiny] at (3.53, 0.78) {$A_2$};
+\node[font=\tiny] at (1.18, 1.02) {$v_1$};
+\node[font=\tiny, fill=violet!42!blue!38, inner sep=0.5pt] at (1.18, 0.48) {$P_1$};
+\node[font=\tiny] at (5.60, 1.02) {$v_2$};
+\node[font=\tiny, fill=violet!42!blue!38, inner sep=0.5pt] at (5.60, 0.48) {$P_2$};
+\node[font=\tiny] at (7.30, 0.80) {$\rho$};
+
+\end{tikzpicture}}
 \end{center}
 \end{frame}
 
