@@ -1,512 +1,1339 @@
-\documentclass[10pt, oneside]{article} 
-\usepackage{amsmath, amsthm, amssymb, calrsfs, wasysym, verbatim, bbm, color, graphics, graphicx, geometry}
+\documentclass[10pt, oneside]{article}
+
+\usepackage{amsmath, amsthm, amssymb, calrsfs, wasysym, verbatim, bbm, color, graphics, graphicx, geometry, tikz}
+
 \usepackage[most]{tcolorbox}
+
 \usepackage{xcolor}
+
 \usepackage{framed}
+
 \colorlet{shadecolor}{blue!15}
+
 \graphicspath{ {./} }
 
-\geometry{tmargin=.75in, bmargin=.75in, lmargin=.75in, rmargin = .75in}  
+
+
+\geometry{tmargin=.75in, bmargin=.75in, lmargin=.75in, rmargin = .75in}
+
+
 
 \newcommand{\R}{\mathbb{R}}
+
 \newcommand{\C}{\mathbb{C}}
+
 \newcommand{\Z}{\mathbb{Z}}
+
 \newcommand{\N}{\mathbb{N}}
+
 \newcommand{\Q}{\mathbb{Q}}
+
 \newcommand{\Cdot}{\boldsymbol{\cdot}}
 
+
+
 \newtheorem{thm}{Theorem}
+
 \newtheorem{defn}{Definition}
+
 \newtheorem{conv}{Convention}
+
 \newtheorem{rem}{Remark}
+
 \newtheorem{lem}{Lemma}
+
 \newtheorem{cor}{Corollary}
+
 \newtheorem{exa}{Example}
 
 
+
+
+
 \title{Clase \# 2: Propiedades de los fluidos [MF100]}
-\author{\textbf{Luis Alejandro Morales}\\ \vspace{0.4cm} Profesor Asistente \\ Universidad Nacional de Colombia-Bogot\'a\\Facultad de Ingenier\'ia \\ Departamento de Ingenieria Civil y Agr\'icola}
+
+\author{\textbf{Luis Alejandro Morales}\\ \vspace{0.4cm} Profesor Asistente \\ Universidad Nacional de Colombia-Bogot\'a\\Facultad de Ingenier\'ia \\ Departamento de Ingenier\'ia Civil y Agr\'icola}
+
 \date{Periodo 2022-II}
+
+
 
 \begin{document}
 
+
+
 \maketitle
+
 \tableofcontents
+
+
 
 \vspace{.25in}
 
-\section{Introduccion}
-Cualquier caracteristica de un sistema se denomina \textbf{propiedad}. Las propiedades se clasifican en:
+
+
+\section{Introducci\'on}
+
+Cualquier caracter\'istica de un sistema se denomina \textbf{propiedad}. Las propiedades se clasifican en:
+
 \begin{itemize}
-\item \textbf{Intensivas}: Aquellas independientes de la masa del sistema como la presion $P$, la temperature $T$ y la densidad $\rho$.
-\item \textbf{Extensivas}: Aquellas que dependen del tamano o extension del sistema como la masa total, el volumen total y el momentum total.
+
+\item \textbf{Intensivas}: Aquellas independientes de la masa del sistema como la presi\'on $P$, la temperatura $T$ y la densidad $\rho$.
+
+\item \textbf{Extensivas}: Aquellas que dependen del tama\~no o extensi\'on del sistema como la masa total, el volumen total y el momentum total.
+
 \end{itemize}
-Un ejemplo para entender la clasificaci\'on de las propiedades es si por ejemplo tenemos un sistema cuyas propiedades son $m$, $V$, $T$, $P$ y $\rho$. Si dividimos en dos partes iguales las propiedades de una de las parter serian $\frac{1}{2}m$, $\frac{1}{2}V$, $T$, $P$ y $\rho$. Note que mientras $T$, $P$ y $\rho$ no cambian al dividir el sistema en dos, $im$ y $V$ son reducidas a la mitad.
 
-Aquellas propiedades extensivas dadas en unidades de masa son llamadas \textbf{propiedades especificas}. El volumne specifico, $v=V/m$, es una propiedad especifica.
+Un ejemplo para entender la clasificaci\'on de las propiedades es si por ejemplo tenemos un sistema cuyas propiedades son $m$, $V$, $T$, $P$ y $\rho$. Si dividimos en dos partes iguales las propiedades de una de las partes ser\'ian $\frac{1}{2}m$, $\frac{1}{2}V$, $T$, $P$ y $\rho$. Note que mientras $T$, $P$ y $\rho$ no cambian al dividir el sistema en dos, $m$ y $V$ son reducidas a la mitad.
 
-Como ya lo sabemos, un fluido esta compuesto por moleculas las cuales pueden estar muy separadas, particularmente los gases. Sin embargo, para el estudio que nos concierne aqui, esa naturaleza atomica de los gases es irrelevante por lo que un fluido es considerado como un medio continuo (sin \"huecos\") y con una homogenea distribucion de la materia, a esto se le denomina el \textbf{continuo}. Esto implica que las propiedades pueden ser analizadas en un punto del espacio y que dichas propiedades varian en el espacio continuamente. 
+
+
+Aquellas propiedades extensivas dadas en unidades de masa son llamadas \textbf{propiedades espec\'ificas}. El volumen espec\'ifico, $v=V/m$, es una propiedad espec\'ifica.
+
+
+
+Como ya lo sabemos, un fluido est\'a compuesto por mol\'eculas las cuales pueden estar muy separadas, particularmente los gases. Sin embargo, para el estudio que nos concierne aqu\'i, esa naturaleza at\'omica de los gases es irrelevante por lo que un fluido es considerado como un medio continuo (sin ``huecos'') y con una homog\'enea distribuci\'on de la materia, a esto se le denomina el \textbf{continuo}. Esto implica que las propiedades pueden ser analizadas en un punto del espacio y que dichas propiedades var\'ian en el espacio continuamente.
+
+
 
 %\section{Propiedades de los campos de velocidad}
+
 %\subsection{Descripci\'on Euleriana y Lagrangiana}
-%Existen dos aproximaciones para analisar problemas en mec\'anica. La primera se centra en el analisis de los campos de flujo y es conocido como el metodo \textbf{euleriano}.  En el metodo euleriano, se calcula la presi\'on del campo de flujo $p(x,y,z,t)$  (e.g en un punto del espacio $x,y,z$ o section) mas no los cambios de presion que experimentar\'ia una part\'icula moviendose en el flujo. Aqui, la posicion del sistema de coordenadas es constante para un intervalo de tiempo (ver Figura~\ref{eulan}).
-%La segunda aproximaci\'on se centra en seguir particulas individualmente moviendose a traves del flujo, esto es conocido como el metodo \textbf{lagrangiano}. En este, el sistema de coordenadas se mueve con el flujo. El metodo lagrangiano es mas apropiado para el analisis de solidos, mientras que el metodo euleriano esampliamente usado en mecanica de fluidos. 
-%En mediciones en fluidos, un sensor de presion introducido en un canal de laborario determina la presion del flujo en un punto ($x,y,z$) y en un instante ($t$) determinado. Dicha medicion es acorde con el metodo euleriano. De acuerdo con el metodo lagrangiano,  el mismo sensor arrojado al flujo y moviendose a la misma velocidad permitiria medir la presion de una particula que se mueve con el flujo.
+
+%Existen dos aproximaciones para analisar problemas en mec\'anica. La primera se centra en el analisis de los campos de flujo y es conocido como el metodo \textbf{euleriano}. En el metodo euleriano, se calcula la presi\'on del campo de flujo $p(x,y,z,t)$ (e.g en un punto del espacio $x,y,z$ o section) mas no los cambios de presion que experimentar\'ia una part\'icula moviendose en el flujo. Aqui, la posicion del sistema de coordenadas es constante para un intervalo de tiempo (ver Figura~\ref{eulan}).
+
+%La segunda aproximaci\'on se centra en seguir particulas individualmente moviendose a traves del flujo, esto es conocido como el metodo \textbf{lagrangiano}. En este, el sistema de coordenadas se mueve con el flujo. El metodo lagrangiano es mas apropiado para el analisis de solidos, mientras que el metodo euleriano esampliamente usado en mecanica de fluidos.
+
+%En mediciones en fluidos, un sensor de presion introducido en un canal de laborario determina la presion del flujo en un punto ($x,y,z$) y en un instante ($t$) determinado. Dicha medicion es acorde con el metodo euleriano. De acuerdo con el metodo lagrangiano, el mismo sensor arrojado al flujo y moviendose a la misma velocidad permitiria medir la presion de una particula que se mueve con el flujo.
+
 %
+
 %\begin{figure}[h]
+
 %\centering
+
 %\includegraphics[width=8cm]{MaterialDerivative}
+
 %\caption{Sistema euleriano y lagrangiano (http://www.flowillustrator.com/fluid-dynamics/basics/lagrangian-eulerian-viewpoints.php)}
+
 %\label{eulan}
+
 %\end{figure}
+
 %
+
 %\subsection{El campo de velocidad}
-%La   propiedad mas conocida de un flujo es el campo de velocidad $\mathbf{V}(x,y,z,t)$, de la cual se derivan otras propiedades. La velocidad es un vector en funcion de la posicion y del tiempo y por lo tanto tiene tres componentes escalares $u$, $v$ y $w$:
+
+%La propiedad mas conocida de un flujo es el campo de velocidad $\mathbf{V}(x,y,z,t)$, de la cual se derivan otras propiedades. La velocidad es un vector en funcion de la posicion y del tiempo y por lo tanto tiene tres componentes escalares $u$, $v$ y $w$:
+
 %$$
+
 %\mathbf{V}(x,y,z)=\mathbf{i}u(x,y,z,t) + \mathbf{j}v(x,y,z,t) + \mathbf{k}w(x,y,z,t)
+
 %$$
+
 %
+
 %\subsection{El campo de aceleracion}
+
 %El vector de aceleracion, $\mathbf{a}=\frac{d\mathbf{V}}{dt}$ es importante en flujos ssometidos a algun tipo de fuerza segun la segunda ley de Newton. El campo de aceleraci\'on de un fluido con respecto a un marco de referencia Euleriano, se define como:
+
 %$$
+
 %\mathbf{a}=\frac{d\mathbf{V}}{dt}
-%$$
-%
-%Si tenemos una  $y=f(u)$ donde $u=g(x)$, $y$ es una funcion compuesta $y=f(g(x))$ y derivable en $x$. De acuerdo con la \textbf{regla de la cadena}, la $\frac{dy}{dx}=\frac{dy}{du} \frac{du}{dx}$. Aplicando dicha regla a la ecuacion anterior tenemos: 
-%
-%$$
-%\mathbf{a}=\frac{\partial\mathbf{V}}{dt} + u\frac{\partial\mathbf{V}}{dx} + v\frac{\partial\mathbf{V}}{dy} + w\frac{\partial\mathbf{V}}{dz}
+
 %$$
 
-\section{Propiedades termodinamicas de un fluido}
-La $\mathbf{V}$ velocidad es la propiedad mas importante de los fluidos, la cual interactua con las propiedades  termodinamicas. Las propiedades mas importantes son:
+%
+
+%Si tenemos una $y=f(u)$ donde $u=g(x)$, $y$ es una funcion compuesta $y=f(g(x))$ y derivable en $x$. De acuerdo con la \textbf{regla de la cadena}, la $\frac{dy}{dx}=\frac{dy}{du} \frac{du}{dx}$. Aplicando dicha regla a la ecuacion anterior tenemos:
+
+%
+
+%$$
+
+%\mathbf{a}=\frac{\partial\mathbf{V}}{dt} + u\frac{\partial\mathbf{V}}{dx} + v\frac{d\mathbf{V}}{dy} + w\frac{\partial\mathbf{V}}{dz}
+
+%$$
+
+
+
+\section{Propiedades termodin\'amicas de un fluido}
+
+La velocidad $\mathbf{V}$ es la propiedad m\'as importante de los fluidos, la cual interact\'ua con las propiedades termodin\'amicas. Las propiedades m\'as importantes son:
+
 \begin{itemize}
-\item Pressure $p$
-\item Density $\rho$
-\item Temperature $T$
+
+\item Presi\'on $p$
+
+\item Densidad $\rho$
+
+\item Temperatura $T$
+
 \end{itemize}
 
-Cuando el balance de calor y energia en un fluido son considerados, las siguientes propiedades son analizadas:
+
+
+Cuando el balance de calor y energ\'ia en un fluido son considerados, las siguientes propiedades son analizadas:
+
 \begin{itemize}
-\item Internal energy $\hat{u}$
-\item Enthalpy $h=\hat{u}+p/\rho$
-\item Entropy $s$
-\item Specific heats $c_p$ and $c_v$
+
+\item Energ\'ia interna $\hat{u}$
+
+\item Entalp\'ia $h=\hat{u}+p/\rho$
+
+\item Entrop\'ia $s$
+
+\item Calores espec\'ificos $c_p$ y $c_v$
+
 \end{itemize}
 
-Por otra parte, los efectos de la fricci\'on y la conducci\'on de calor por dos propiedades del transporte:
+
+
+Por otra parte, los efectos de la fricci\'on y la conducci\'on de calor son gobernados por dos propiedades del transporte:
+
 \begin{itemize}
+
 \item Coeficiente de viscosidad $\mu$
+
 \item Conductividad t\'ermica $k$
+
 \end{itemize}
 
-Todasd estas nueve propiedades describen el estado del sistema, el cual se entinde como el conjunto de materia que interactual con sus alrededores.
 
-\subsection{Presion}
-La presion es el esfuerzo en un punto del espacio en un fluido estatico. Despues, de la velocidad, la presi\'on es la propiedad m\'as din\'amica en la mec\'anica de fluidos. Un gradiente de presion usualmente cause el flujo de un fluido, particularmente en tuberias. La presion en un fluido a baja velocidad puede no ser importante a no ser que esta baje considerablemente causando la formaci\'on de burbujas en el liquido. 
+
+Todas estas nueve propiedades describen el estado del sistema, el cual se entiende como el conjunto de materia que interact\'ua con sus alrededores.
+
+
+
+\subsection{Presi\'on}
+
+La presi\'on es el esfuerzo en un punto del espacio en un fluido est\'atico. Despu\'es de la velocidad, la presi\'on es la propiedad m\'as din\'amica en la mec\'anica de fluidos. Un gradiente de presi\'on usualmente causa el flujo de un fluido, particularmente en tuber\'ias. La presi\'on en un fluido a baja velocidad puede no ser importante a no ser que esta baje considerablemente causando la formaci\'on de burbujas en el l\'iquido.
+
+
 
 \subsection{Temperatura}
-La temperatura $T$ esta relacionada con el nivel de energia interna de un fluido. La temperature  en SI se mide en la \textbf{escala de Kelvin} y la unidades de la temperatura en esta escala es el \textbf{kelvin} ($K$). En el sistema ingles es la \textbf{escala de Rankine} cuyas unidades son el \textbf{rankine} ($R$). Las scalas de la temperature estan relacionadas como sigue:
+
+La temperatura $T$ est\'a relacionada con el nivel de energ\'ia interna de un fluido. La temperatura en SI se mide en la \textbf{escala de Kelvin} y las unidades de la temperatura en esta escala son el \textbf{kelvin} ($K$). En el sistema ingl\'es es la \textbf{escala de Rankine} cuyas unidades son el \textbf{rankine} ($R$). Las escalas de la temperatura est\'an relacionadas como sigue:
+
+
 
 \begin{equation}
-T(K)=T(^oC) + 273.15 = T(R)/1.8
-\end{equation}
-\begin{equation}
-T(R)=T(^oF) + 459.67 = 1.8T(K)
-\end{equation}
 
-\subsection{Densidad y gravedad especifica}
-La \textbf{densidad} esta definida como la masa ($m$) por unidad de volumen ($V$):
-\begin{equation}
-\rho = \frac{m}{V} \quad (kg/m^3)
-\end{equation}
+T(K)=T(^{\circ}\text{C}) + 273.15 = T(R)/1.8
 
-El reciproco de la densidad es el \textbf{volumen espec\'ifico}, $v$, el cual es definido como el volumen por unidad de masa $v=V/m=1/\rho$.
-La densidad de una substance depende de la temperature y de la presi\'on. En la mayoria de los gases $\rho$ es proporcional a la presi\'on e inversamente proporcional a la temperature. En liquidos y solidos, los cuales son considerados incompresibles, la variacion de $\rho$ con respecto a $P$ es despreciable. 
-Algunas veces la densidad de un fluido es dada con respecto a una densidad de una sustancia bien conocida. De acuerdo con esto, la \textbf{gravedad espec\'ifica} o \textbf{densidad relativa} se define como la proporci\'on entre la densidad de una sustancia y la densidad de una sustancia conocidad a una temperature especifica (usualmente agua a 4 $^oC$ para la cual $\rho_{H_2 O}=1000 kg/m^3$):
+\end{equation}
 
 \begin{equation}
-SG = \frac{\rho}{\rho_{H_2 O}} 
+
+T(R)=T(^{\circ}\text{F}) + 459.67 = 1.8T(K)
+
 \end{equation}
 
-La gravedad especifica de algunas substancias es dada en la Tabla~\ref{t1}.
+
+
+\subsection{Densidad y gravedad espec\'ifica}
+
+La \textbf{densidad} est\'a definida como la masa ($m$) por unidad de volumen ($V$):
+
+\begin{equation}
+
+\rho = \frac{m}{V} \quad (\text{kg/m}^3)
+
+\end{equation}
+
+
+
+El rec\'iproco de la densidad es el \textbf{volumen espec\'ifico}, $v$, el cual es definido como el volumen por unidad de masa $v=V/m=1/\rho$.
+
+La densidad de una sustancia depende de la temperatura y de la presi\'on. En la mayor\'ia de los gases $\rho$ es proporcional a la presi\'on e inversamente proporcional a la temperatura. En l\'iquidos y s\'olidos, los cuales son considerados incompresibles, la variaci\'on de $\rho$ con respecto a $P$ es despreciable.
+
+Algunas veces la densidad de un fluido es dada con respecto a una densidad de una sustancia bien conocida. De acuerdo con esto, la \textbf{gravedad espec\'ifica} o \textbf{densidad relativa} se define como la proporci\'on entre la densidad de una sustancia y la densidad de una sustancia conocida a una temperatura espec\'ifica (usualmente agua a $4\,^{\circ}\text{C}$ para la cual $\rho_{\text{H}_2\text{O}}=1000\ \text{kg/m}^3$):
+
+
+
+\begin{equation}
+
+SG = \frac{\rho}{\rho_{\text{H}_2\text{O}}}
+
+\end{equation}
+
+
+
+La gravedad espec\'ifica de algunas sustancias es dada en la Tabla~\ref{t1}.
+
+
 
 \begin{table}[h!]
+
 \centering
+
 \begin{tabular}{l c}
- \hline
- Substancia & SG \\ [0.5ex]
- \hline\hline
- Agua &  1.0  \\ 
- Sangre (a 37$^oC$) &  1.06  \\ 
- Agua de mar &  1.025 \\ 
- Gasolina &  0.68 \\ 
- Alcohol et\'ilico &  0.790  \\ 
- Mercurio &  13.6  \\ 
- Madera de balsa &  0.17  \\ 
- Madera de roble &  0.93  \\ 
- Oro &  19.3  \\ 
- Hueso &  1.7-2.0  \\ 
- Hielo (a 0$^oC$ &  0.916  \\ 
- Aire & 0.001204  \\ [1ex]
- \hline
+
+\hline
+
+Sustancia & SG \\ [0.5ex]
+
+\hline\hline
+
+Agua & 1.0 \\
+
+Sangre (a $37\,^{\circ}\text{C}$) & 1.06 \\
+
+Agua de mar & 1.025 \\
+
+Gasolina & 0.68 \\
+
+Alcohol et\'ilico & 0.790 \\
+
+Mercurio & 13.6 \\
+
+Madera de balsa & 0.17 \\
+
+Madera de roble & 0.93 \\
+
+Oro & 19.3 \\
+
+Hueso & 1.7-2.0 \\
+
+Hielo (a $0\,^{\circ}\text{C}$) & 0.916 \\
+
+Aire & 0.001204 \\ [1ex]
+
+\hline
+
 \end{tabular}
-\caption{Gravedad specifica de algunas substancias a 20$^oC$ y 1$atm$}
+
+\caption{Gravedad espec\'ifica de algunas sustancias a $20\,^{\circ}\text{C}$ y $1\ \text{atm}$}
+
 \label{t1}
+
 \end{table}
 
 
-El peso de una unidad de volumen es denominado \textbf{peso espec\'ifico} y si es expresa como:
+
+
+
+El peso de una unidad de volumen es denominado \textbf{peso espec\'ifico} y se expresa como:
+
+
 
 \begin{equation}
-\gamma_s = \rho g \quad (N/m^3)
+
+\gamma_s = \rho g \quad (\text{N/m}^3)
+
 \end{equation}
 
-donde $g$ es la aceleraci\'on de la gravedad. 
 
-\subsection{Energias potencial y cinematica}
-En termoestatica, la energia en una substancia es aquella almacenada en el sistema de acuerdo con la actividad molecular y las fuerzas de atraccion molecular. Esto es denominado comom la \textbf{energia interna} $\hat{u}$ del sistema. Dicha energia interna molecular es funcion de $T$ y $p$ en una substancia. En un fluido en movimiento y de acuerdo con la mecaninca newtoniana, es necesario considerar ademas la energia potencial y la energia cinematica. La energia potencial es igual al trabajo requerido para mover un sistema de masa $m$ desde su origen a una posicion determinada por el vector $\mathbf{r}=\mathbf{i}x + \mathbf{j}y + \mathbf{k}z$ contrarestando el campo gravitacional $\mathbf{g}$. Su valor es $m\mathbf{g}\cdot \mathbf{r}$. La energia cinematica es el trabajo requerido para cambiar la velocidad de un sistema de masa $m$ desde zero a una velocidad $V$. Su valor es $\frac{1}{2}mV^2$. Por lo tanto, la energia total $e$ almacenada en un sistema por unidad de masa en mecanica de fluidos es:
+
+donde $g$ es la aceleraci\'on de la gravedad.
+
+
+
+\subsection{Energ\'ias potencial y cin\'etica}
+
+En termoest\'atica, la energ\'ia en una sustancia es aquella almacenada en el sistema de acuerdo con la actividad molecular y las fuerzas de atracci\'on molecular. Esto es denominado como la \textbf{energ\'ia interna} $\hat{u}$ del sistema. Dicha energ\'ia interna molecular es funci\'on de $T$ y $p$ en una sustancia. En un fluido en movimiento y de acuerdo con la mec\'anica newtoniana, es necesario considerar adem\'as la energ\'ia potencial y la energ\'ia cin\'etica. La energ\'ia potencial es igual al trabajo requerido para mover un sistema de masa $m$ desde su origen a una posici\'on determinada por el vector $\mathbf{r}=\mathbf{i}x + \mathbf{j}y + \mathbf{k}z$ contrarrestando el campo gravitacional $\mathbf{g}$. Su valor es $m\mathbf{g}\cdot \mathbf{r}$. La energ\'ia cin\'etica es el trabajo requerido para cambiar la velocidad de un sistema de masa $m$ desde cero a una velocidad $V$. Su valor es $\frac{1}{2}mV^2$. Por lo tanto, la energ\'ia total $e$ almacenada en un sistema por unidad de masa en mec\'anica de fluidos es:
+
 $$
-e=\hat{u}+\frac{1}{2}V^2 + (-g\cdot r)
+
+e=\hat{u}+\frac{1}{2}V^2 + (-\mathbf{g}\cdot \mathbf{r})
+
 $$
-Teniendo en cuenta que $z$ es definido hacia arriba, por lo tanto $\mathbf{g}=-g\mathbf{k}$ y $\mathbf{g}\cdot \mathbf{r}=-gz$, la ecuacion anterior se convierte en:
+
+Teniendo en cuenta que $z$ es definido hacia arriba, por lo tanto $\mathbf{g}=-g\mathbf{k}$ y $\mathbf{g}\cdot \mathbf{r}=-gz$, la ecuaci\'on anterior se convierte en:
+
 $$
+
 e=\hat{u}+\frac{1}{2}V^2 + gz
+
 $$
 
-\subsection{Ecuacion de estado de un gas ideal}
-Una ecuacion  que relaciona la presi\'on, la temperatura y la densidad (o el volumen espec\'ifico) de una substancia de denomina \textbf{ecuaci\'on de estado}. La ecuaci\'on de estado para substancias en fase gaseosa se conoce como \textbf{ecuaci\'on de estado de un gas ideal} expresada como:
+
+
+\subsection{Ecuaci\'on de estado de un gas ideal}
+
+Una ecuaci\'on que relaciona la presi\'on, la temperatura y la densidad (o el volumen espec\'ifico) de una sustancia se denomina \textbf{ecuaci\'on de estado}. La ecuaci\'on de estado para sustancias en fase gaseosa se conoce como \textbf{ecuaci\'on de estado de un gas ideal} expresada como:
+
+
 
 \begin{equation}
-Pv=RT  \quad P=\rho R T
+
+Pv=RT \quad P=\rho R T
+
 \label{idg}
+
 \end{equation}
 
-donde $P$ es la presi\'on absoluta, $v$ es el volumen espec\'ifico, $T$ es la temperatura, $\rho$ es la densidad y $R$ es la constante de los gases. $R$ es diferente para cada gas y se calcula como $R=R_u /M$ donde $R_u$ es la \textbf{constante universal de los gases} igual a 8.314 $kJ/kmol.K$ = 1.986 $Btu/lbmol.R$, y $M$ es la masa molar (peso molecular) de un gas. Valores de $R$ y $M$ para varias substancias estan dados en Tabla A-1. Un gas que obedezca la Ecuaci\'on~\ref{idg} se llama un \textbf{gas ideal}. En un gas ideal el numero de moles es calculado como $N=m/M$ de donde la Ecuaci\'on~\ref{idg} puede escribirse como $PV=mRT$ o $PV=NR_u T$, donde $V$ es el volumen del gas. Para dos gases ideales de masa $m$, el estado de los dos gases se relaciona como $P_1 V_1 / T_1 = P_2 V_2 / T_2$. 
 
-Considerando la relaci\'on entre $P$, $\rho$ y $T$ que describe un gas ideal, si $\downarrow P \quad \uparrow T \Rightarrow \downarrow \rho$ y el gas se comporta como un gas ideal. Gases de baja densidad como el aire, el nitrogeno, el oxigeno, el hidrogeno, el helio, el argon, el neon y el kripton pueden ser analizados como gases ideales. Gases densos como el vapor de agua y aires acondicionados no pueden ser tratados como gases ideales por que estan cerca a un estado de saturaci\'on.
 
-La constante de los gases $R$ tambien puede ser expresada como $R=c_p - c_v$, donde $c_p$ and $c_v$ son los calores especificos. El calor especifico se define como las unidades de calor necesarias para aumentar en $n$ unidades la temperature de un gas de masa $m$. $c_p$ es el calor especifico a una presion constante mientras que $c_v$ es el calor espefifico en un volumen constante. Las unidades de calor especifico en SI son $J.kg^{-1}.K^{-1}$. Para que la Ecuacion~\ref{idg} sea posible, se requiere que la energia molecular interna $\hat{u}$ de un gas perfecto varia solo como funcion de la temperatura: $\hat{u}=\hat{u}(T)$. Por lo tanto el calor especifico $c_v$ varia solo en funcion de la temperatura:
+donde $P$ es la presi\'on absoluta, $v$ es el volumen espec\'ifico, $T$ es la temperatura, $\rho$ es la densidad y $R$ es la constante de los gases. $R$ es diferente para cada gas y se calcula como $R=R_u /M$ donde $R_u$ es la \textbf{constante universal de los gases} igual a $8.314\ \text{kJ/(kmol}\cdot\text{K)} = 1.986\ \text{Btu/(lbmol}\cdot^{\circ}\text{R)}$, y $M$ es la masa molar (peso molecular) de un gas. Valores de $R$ y $M$ para varias sustancias est\'an dados en Tabla A-1. Un gas que obedezca la Ecuaci\'on~\ref{idg} se llama un \textbf{gas ideal}. En un gas ideal el n\'umero de moles es calculado como $N=m/M$ de donde la Ecuaci\'on~\ref{idg} puede escribirse como $PV=mRT$ o $PV=NR_u T$, donde $V$ es el volumen del gas. Para dos gases ideales de masa $m$, el estado de los dos gases se relaciona como $P_1 V_1 / T_1 = P_2 V_2 / T_2$.
+
+
+
+Considerando la relaci\'on entre $P$, $\rho$ y $T$ que describe un gas ideal, si $\downarrow P \quad \uparrow T \Rightarrow \downarrow \rho$ y el gas se comporta como un gas ideal. Gases de baja densidad como el aire, el nitr\'ogeno, el ox\'igeno, el hidr\'ogeno, el helio, el arg\'on, el ne\'on y el kript\'on pueden ser analizados como gases ideales. Gases densos como el vapor de agua y refrigerantes no pueden ser tratados como gases ideales porque est\'an cerca de un estado de saturaci\'on.
+
+
+
+La constante de los gases $R$ tambi\'en puede ser expresada como $R=c_p - c_v$, donde $c_p$ y $c_v$ son los calores espec\'ificos. El calor espec\'ifico se define como las unidades de calor necesarias para aumentar en una unidad la temperatura de un gas de masa unitaria. $c_p$ es el calor espec\'ifico a una presi\'on constante mientras que $c_v$ es el calor espec\'ifico en un volumen constante. Las unidades de calor espec\'ifico en SI son $\text{J}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$. Para que la Ecuaci\'on~\ref{idg} sea posible, se requiere que la energ\'ia molecular interna $\hat{u}$ de un gas perfecto var\'ie solo como funci\'on de la temperatura: $\hat{u}=\hat{u}(T)$. Por lo tanto el calor espec\'ifico $c_v$ var\'ia solo en funci\'on de la temperatura:
+
 $$
+
 c_v=\left( \frac{\partial \hat{u}}{\partial T}\right)_{\rho} = \frac{d \hat{u}}{dT}=c_v (T) \quad d\hat{u} = c_v (T)dT
+
 $$
 
-De maner similar, $h$ y $c_p$ de un gas perfecto varia en funci\'on de la temperatura:
+
+
+De manera similar, $h$ y $c_p$ de un gas perfecto var\'ian en funci\'on de la temperatura:
+
 $$
+
 h=\hat{u} + \frac{p}{\rho}=\hat{u}+RT=h(T)
+
 $$
+
 $$
+
 c_p=\left( \frac{\partial h}{\partial T}\right)_{p} = \frac{d h}{dT}=c_p (T) \quad dh = c_p (T)dT
+
 $$
 
-El radio de los calores especificos de un gas perfecto es un parametro adimencional importante en el analisis de flujo compresible:
+
+
+La relaci\'on de los calores espec\'ificos de un gas perfecto es un par\'ametro adimensional importante en el an\'alisis de flujo compresible:
+
 $$
+
 k = \frac{c_p}{c_v}=k(T) \geq 1
+
 $$
-Como una primera aproximacion en problemas de flujo de aire, $c_p$, $c_v$ y $k$ son tomadas como como constantes:
+
+Como una primera aproximaci\'on en problemas de flujo de aire, $c_p$, $c_v$ y $k$ son tomados como constantes:
+
 $$
+
 k\approx 1.4
-$$
-$$
-c_v = \frac{R}{k-1} \approx 4293\ ft^2/(s^2 . ^oR) = 718\ m^2/(s^2 . K)
-$$
-$$
-c_p = \frac{kR}{k-1} \approx 6010\ ft^2/(s^2 . ^oR) = 1005\ m^2/(s^2 . K)
-$$
-Para todos los gases, $c_p$ y $c_v$ increase gradualmente con la temperature mientras $k$ decrece gradualmente. 
 
-\subsection{Relacion de estado para los luquidos}
-Liquidos son considerados incompresibles por lo que su calor espefico es constante. Por lo tanto una relacion de estado ideal para un liquido es:
 $$
-\rho \approx const \quad c_p \approx c_v \approx const  \quad dh\approx c_p dT
+
 $$
-En un liquido, la densidad decrese un poco con la temperature e incrementa moderadamente con la presion. Si despreciamos los efectos de la temperature, se puede establecer la siguiente relacion empirica entre la presion y la densidad:
+
+c_v = \frac{R}{k-1} \approx 4293\ \text{ft}^2/(\text{s}^2 \cdot {}^{\circ}\text{R}) = 718\ \text{m}^2/(\text{s}^2 \cdot \text{K})
+
 $$
+
+$$
+
+c_p = \frac{kR}{k-1} \approx 6010\ \text{ft}^2/(\text{s}^2 \cdot {}^{\circ}\text{R}) = 1005\ \text{m}^2/(\text{s}^2 \cdot \text{K})
+
+$$
+
+Para todos los gases, $c_p$ y $c_v$ incrementan gradualmente con la temperatura mientras $k$ decrece gradualmente.
+
+
+
+\subsection{Relaci\'on de estado para los l\'iquidos}
+
+Los l\'iquidos son considerados incompresibles por lo que su calor espec\'ifico es constante. Por lo tanto una relaci\'on de estado ideal para un l\'iquido es:
+
+$$
+
+\rho \approx \text{const} \quad c_p \approx c_v \approx \text{const} \quad dh\approx c_p dT
+
+$$
+
+En un l\'iquido, la densidad decrece un poco con la temperatura e incrementa moderadamente con la presi\'on. Si despreciamos los efectos de la temperatura, se puede establecer la siguiente relaci\'on emp\'irica entre la presi\'on y la densidad:
+
+$$
+
 \frac{p}{p_a}\approx (B+1) \left( \frac{\rho}{\rho_a} \right)^n - B
-$$
-donde $B$ y $n$ son parametros adimensionales que varian levemente con la temperatura, y $p_a$ y $\rho_a$ son valores estandard de la presion y la densidad atmosferica. Para el agua, $B\approx3000$ y $n=7$.
 
-En el caso del agua de mar, por ser una mezcla de sal y agua, se requieren tres propiedades termodinamicas para definir su estado: presion, temperatura y salinidad $\hat{S}$, esta ultima calculada como el peso de la sal disuelta divida por el peso de la mezcla. La salinidad promedio del agua de mar es 0.035 o usualmente escrita como 35 partes por 1000. La densidad promedio de agua de mar es 2.00 $slugs/ft^3$ $\approx$ 1030 $kg/m^3$. El agua de mar tiene tres calores especificos, todos approximadamente iguales al del agua pura 25200 $ft^2/(s^2. ^oR)$ = 4210 $m^2/(s^2. K)$.
+$$
+
+donde $B$ y $n$ son par\'ametros adimensionales que var\'ian levemente con la temperatura, y $p_a$ y $\rho_a$ son valores est\'andar de la presi\'on y la densidad atmosf\'erica. Para el agua, $B\approx 3000$ y $n=7$.
+
+
+
+En el caso del agua de mar, por ser una mezcla de sal y agua, se requieren tres propiedades termodin\'amicas para definir su estado: presi\'on, temperatura y salinidad $\hat{S}$, esta \'ultima calculada como el peso de la sal disuelta dividido por el peso de la mezcla. La salinidad promedio del agua de mar es $0.035$ o usualmente escrita como $35$ partes por $1000$. La densidad promedio de agua de mar es $2.00\ \text{slugs/ft}^3 \approx 1030\ \text{kg/m}^3$. El agua de mar tiene tres calores espec\'ificos, todos aproximadamente iguales al del agua pura $25200\ \text{ft}^2/(\text{s}^2\cdot {}^{\circ}\text{R}) = 4210\ \text{m}^2/(\text{s}^2\cdot \text{K})$.
+
+
 
 \section{Viscosidad}
-La \textbf{viscosidad} es una medida de la resistencia de un fluido a fluir. Esta determina la tasa de deformaci\'on de un fluido que es generada cuando este es sometido a un esfuerzo cortante $\tau$. Por ejemplo es mucho mas facil moverse en aire que en el agua, ya que esta ultima tiene una viscosidad 50 veces mas alta (ver Figura~\ref{visco0}). Mucho mas dificil es el movimiento en aceite que podria tener 300 veces mas viscosidad que el agua. 
 
-% Fig 2.23 Cengel 
+La \textbf{viscosidad} es una medida de la resistencia de un fluido a fluir. Esta determina la tasa de deformaci\'on de un fluido que es generada cuando este es sometido a un esfuerzo cortante $\tau$. Por ejemplo es mucho m\'as f\'acil moverse en aire que en el agua, ya que esta \'ultima tiene una viscosidad $50$ veces m\'as alta (ver Figura~\ref{visco0}). Mucho m\'as dif\'icil es el movimiento en aceite que podr\'ia tener $300$ veces m\'as viscosidad que el agua.
+
+
+
+% Fig 2.23 Cengel
+
 \begin{figure}[h]
+
 \centering
+
 \includegraphics[width=8cm]{visco0}
-\caption{El fluido ejerce una fuerza de atrastre sobre el cuerpo en movimiento debido a la friccion causada por la viscosidad.}
+
+\caption{El fluido ejerce una fuerza de arrastre sobre el cuerpo en movimiento debido a la fricci\'on causada por la viscosidad.}
+
 \label{visco0}
+
 \end{figure}
 
 
 
-Si consideramos un fluido que se mueve a una velocidad $u$ en un plano horizontal como resultado de una fuerza horizontal la cual produce un esfuerzo cortante, tenemos que el angulo de deformaci\'on $\delta \theta$ crece continuamente con el tiempo si $\tau$ se mantine (ver Figura~\ref{visco}).
+
+
+
+
+Si consideramos un fluido que se mueve a una velocidad $u$ en un plano horizontal como resultado de una fuerza horizontal la cual produce un esfuerzo cortante, tenemos que el \'angulo de deformaci\'on $\delta \theta$ crece continuamente con el tiempo si $\tau$ se mantiene (ver Figura~\ref{visco}).
+
+
 
 % Fig 1.6 White
+
 \begin{figure}[h]
+
 \centering
-\includegraphics[width=8cm]{visco}
-\caption{a)Deformacion de un fluido que flujo sobre una superficie horizontal a velocidad $u$ y  b) perfil de velocidades de fluido en la capa l\'imite.}
+
+\begin{tikzpicture}[scale=0.85]
+  % --- Parte (a): Deformación por esfuerzo cortante ---
+  \draw[dashed, thick] (0,0) rectangle (2.6,2.6);
+  \draw[very thick] (0,0) -- (2.6,0) -- (3.55,2.6) -- (0.95,2.6) -- cycle;
+
+  \draw[thick, fill=white] (0.85,2.6) rectangle (3.75,2.78);
+  \draw[->, thick] (3.9,2.69) -- (4.85,2.69) node[right, font=\footnotesize] {$u = \delta u$};
+
+  \draw[->, thick] (1.35,3.25) -- (2.95,3.25);
+  \node[above=2pt, font=\footnotesize] at (2.15,3.25) {$\tau \propto \dfrac{\delta\theta}{\delta t}$};
+
+  \draw[<-, thick] (0.75,-0.75) -- (2.05,-0.75);
+  \node[below=2pt, font=\footnotesize] at (1.4,-0.75) {$\tau$};
+
+  \draw[thin] (0,2.78) -- (0,3.85);
+  \draw[thin] (0.95,2.78) -- (0.95,3.85);
+  \draw[<->, thin] (0,3.68) -- (0.95,3.68);
+  \node[above=2pt, font=\footnotesize] at (0.475,3.68) {$\delta u\,\delta t$};
+
+  \node[left=5pt, font=\footnotesize] at (0,1.3) {$\delta y$};
+  \node[below=3pt, font=\footnotesize] at (1.3,0) {$\delta x$};
+  \node[right=4pt, font=\footnotesize] at (2.6,0.28) {$u = 0$};
+
+  \draw[->, thin] (0,1.35) arc[start angle=90, end angle=70, radius=1.35];
+  \node[font=\footnotesize] at (0.35,1.08) {$\delta\theta$};
+
+  \draw[->, thin] (2.6,1.35) arc[start angle=90, end angle=70, radius=1.35];
+  \node[font=\footnotesize] at (3.12,1.08) {$\delta\theta$};
+
+  \node[below, font=\footnotesize] at (1.85,-1.35) {$(a)$};
+
+  % --- Parte (b): Perfil de velocidades y no deslizamiento ---
+  \fill[gray!35] (7.0,-0.55) rectangle (11.2,-0.3);
+  \draw[thick] (7.0,-0.3) -- (11.2,-0.3);
+
+  \draw[->, thick] (7.6,-0.3) -- (7.6,3.75) node[above, font=\footnotesize] {$y$};
+  \node[below left=2pt, font=\footnotesize] at (7.6,-0.3) {$0$};
+
+  \draw[very thick, magenta!85!black, domain=-0.3:3.2, smooth, variable=\y]
+    plot ({7.6 + 0.34*(\y+0.3)^1.15}, {\y});
+
+  \draw[->, thick] (7.6,2.8) -- (9.02,2.8);
+  \node[above=2pt, font=\footnotesize] at (8.31,2.8) {$u(y)$};
+
+  \node[align=left, anchor=west, font=\footnotesize] at (9.35,2.55) {Perfil de\\velocidad};
+
+  \draw[thin] (7.6,1.15) -- (8.22,1.15) -- (8.22,1.75);
+  \node[left=3pt, font=\footnotesize] at (7.6,1.45) {$dy$};
+  \node[above=2pt, font=\footnotesize] at (7.91,1.75) {$du$};
+
+  \draw[thin] (8.65,1.15) rectangle (9.25,1.75);
+  \draw[->, thin] (8.75,1.92) -- (9.15,1.92);
+  \draw[<-, thin] (8.75,0.98) -- (9.15,0.98);
+  \draw[->, thin] (9.42,1.25) -- (9.42,1.65);
+  \draw[<-, thin] (8.48,1.25) -- (8.48,1.65);
+  \node[right=4pt, anchor=west, font=\footnotesize] at (9.55,1.45) {$\tau = \mu\dfrac{du}{dy}$};
+
+  \draw[thin] (7.6,-0.3) -- (8.45,0.35);
+  \node[right=3pt, anchor=west, font=\footnotesize] at (8.48,0.38) {No deslizamiento en la pared};
+
+  \node[below, font=\footnotesize] at (9.1,-1.35) {$(b)$};
+\end{tikzpicture}
+
+\caption{a) Deformaci\'on de un fluido que fluye sobre una superficie horizontal a velocidad $u$ y b) perfil de velocidades de fluido en la capa l\'imite.}
+
 \label{visco}
+
 \end{figure}
 
-Por lo tanto, en fluidos como el agua, el aceite o el aire, la tasa de deformacion se relaciona linealmente con el esfuerzo:
+
+
+Por lo tanto, en fluidos como el agua, el aceite o el aire, la tasa de deformaci\'on se relaciona linealmente con el esfuerzo:
+
 \begin{equation}
+
 \tau \propto \frac{\delta \theta}{\delta t}
+
 \label{vis1}
+
 \end{equation}
 
-De la figura~\ref{visco}a:
+
+
+De la Figura~\ref{visco}a:
+
 $$
+
 \tan \delta \theta = \frac{\delta u \delta t}{\delta y}
+
 $$
-En el limite infinitesimal cuando $\delta \theta$ se hace pequen\~no, $\tan \delta \theta \approx \delta \theta$ y la ecuacion anterior se comvierte en:
+
+En el l\'imite infinitesimal cuando $\delta \theta$ se hace peque\~no, $\tan \delta \theta \approx \delta \theta$ y la ecuaci\'on anterior se convierte en:
+
 $$
+
 \frac{d\theta}{dt}=\frac{du}{dy}
+
 $$
-la cual expresa la equivalencia entre la tasa de deformacion y el gradiente de velocidad. Reemplazando en la ecuaci\'on~\ref{vis1} y teniendo en cuenta que la constante de proporcionalidad es el coeficiente de viscosidad $\mu$:
+
+la cual expresa la equivalencia entre la tasa de deformaci\'on y el gradiente de velocidad. Reemplazando en la Ecuaci\'on~\ref{vis1} y teniendo en cuenta que la constante de proporcionalidad es el coeficiente de viscosidad $\mu$:
+
+
 
 \begin{equation}
-\tau = \mu \frac{d \theta}{d t} = \frac{d u}{d y}
+
+\tau = \mu \frac{d \theta}{d t} = \mu \frac{d u}{d y}
+
 \label{vis2}
+
 \end{equation}
 
-$\mu$ tiene dimensiones ${FT/L^2}$ o ${M/(LT}$, en SI son $kg/m.s$ y en BG son $slugs/ft.s$. Los fluidos que se comportan de acuerdo con la ecuacion~\ref{vis2} son denominados \textbf{fluidos newtonianos}.
-
-Si analisamos el perfil de velocidades en la \textbf{capa limite} (ver Figura\ref{visco}b) la cual es la capa de fluido mas cercana a la placa solida inferior, la velocidad $u \approx 0$ y $\tau$ es m\'aximo en cercanias a la placa solida. Dicho fenomeno es conocido como la \textbf{condicion de no deslizamiento} en fluidos viscosos. 
-
-La viscocidad es una propiedad termodinamica de los fluidos que depende de la presion $p$ y de la temperatura $T$. Sin embargo, la variacion de $\mu$ con respecto a la presion es menor, mientras qwue la variacion con respecto a la temperatura es significativa.
 
 
-Un problema  clasico es el flujo inducido entre una placa inferior fija y una placa superior que se mueve a una velocidad $\mathbf{V}$ (ver Figura~\ref{pla}). La distancia entre las placas es $h$ y dicho espacio esta ocupado por un fluido newtoniano. Si las placas son grandes, el movimiento permanente induce una distribucion de velocidad $u(y)$  (ver Figura~\ref{pla}) en donde $v=w=0$ y la aceleracion es zero. De acuerdo con lo anterior, a un balance de fuerza sobre un elemento de fluido resulta en un esfuerzo constante en cualquier punto del fluido. Por tanto la Equacion~\ref{vis2} se convierte en:
+$\mu$ tiene dimensiones ${FT/L^2}$ o ${M/(LT)}$, en SI son $\text{kg/(m}\cdot\text{s)}$ y en BG son $\text{slugs/(ft}\cdot\text{s)}$. Los fluidos que se comportan de acuerdo con la Ecuaci\'on~\ref{vis2} son denominados \textbf{fluidos newtonianos}.
+
+
+
+Si analizamos el perfil de velocidades en la \textbf{capa l\'imite} (ver Figura~\ref{visco}b) la cual es la capa de fluido m\'as cercana a la placa s\'olida inferior, la velocidad $u \approx 0$ y $\tau$ es m\'aximo en cercan\'ias a la placa s\'olida. Dicho fen\'omeno es conocido como la \textbf{condici\'on de no deslizamiento} en fluidos viscosos.
+
+
+
+La viscosidad es una propiedad termodin\'amica de los fluidos que depende de la presi\'on $p$ y de la temperatura $T$. Sin embargo, la variaci\'on de $\mu$ con respecto a la presi\'on es menor, mientras que la variaci\'on con respecto a la temperatura es significativa.
+
+
+
+
+
+Un problema cl\'asico es el flujo inducido entre una placa inferior fija y una placa superior que se mueve a una velocidad $\mathbf{V}$ (ver Figura~\ref{pla}). La distancia entre las placas es $h$ y dicho espacio est\'a ocupado por un fluido newtoniano. Si las placas son grandes, el movimiento permanente induce una distribuci\'on de velocidad $u(y)$ (ver Figura~\ref{pla}) en donde $v=w=0$ y la aceleraci\'on es cero. De acuerdo con lo anterior, un balance de fuerza sobre un elemento de fluido resulta en un esfuerzo constante en cualquier punto del fluido. Por tanto la Ecuaci\'on~\ref{vis2} se convierte en:
+
+
 
 % Fig 1.8 White
+
 \begin{figure}[h]
+
 \centering
-\includegraphics[width=8cm]{plate}
+
+\begin{tikzpicture}[scale=1.05]
+  \fill[gray!35] (-0.8,-0.35) rectangle (6.2,0);
+  \draw[very thick] (-0.8,0) -- (6.2,0);
+  \node[below=3pt, font=\footnotesize] at (1.5,-0.35) {$u = 0$};
+  \node[below=3pt, anchor=west, font=\footnotesize] at (6.35,-0.15) {Placa fija};
+
+  \draw[->, thick] (0,0) -- (0,4.5) node[above=2pt, font=\footnotesize] {$y$};
+  \draw[->, thick] (0,0) -- (5.8,0) node[right=2pt, font=\footnotesize] {$x$};
+
+  \draw[thick, fill=white] (-0.4,3.4) rectangle (5.2,3.62);
+  \node[above=2pt, font=\footnotesize] at (2.1,3.62) {$u = V$};
+  \draw[->, very thick, magenta!85!black] (5.3,3.51) -- (6.45,3.51);
+  \node[align=left, anchor=west, font=\footnotesize] at (6.6,3.51) {Placa m\'ovil:\\$u = V$};
+
+  \draw[<->, thin] (-0.75,0) -- (-0.75,3.4);
+  \node[left=3pt, font=\footnotesize] at (-0.75,1.7) {$h$};
+
+  \draw[very thick, magenta!85!black] (1.2,0.35) -- (4.5,3.35);
+  \node[above=2pt, right=2pt, font=\footnotesize] at (4.5,3.35) {$V$};
+  \node[below=2pt, right=4pt, font=\footnotesize] at (2.85,1.85) {$u(y)$};
+
+  \draw[thin] (1.2,0.35) -- (1.2,3.35);
+  \foreach \y/\xend in {0.75/1.64, 1.15/2.08, 1.55/2.52, 1.95/2.96, 2.35/3.40, 2.75/3.84, 3.15/4.28, 3.35/4.50} {
+    \draw[->, thick, black] (1.2,\y) -- (\xend,\y);
+  }
+
+  \foreach \px/\py in {
+    4.95/1.15, 5.25/1.35, 5.55/1.05, 5.85/1.45, 6.05/1.20, 5.05/1.70, 5.45/1.85, 5.75/1.65,
+    6.10/1.90, 5.15/2.15, 5.55/2.25, 5.85/2.10, 6.15/2.30, 5.00/2.50, 5.40/2.65
+  } {
+    \fill[black!75] (\px,\py) circle (0.7pt);
+  }
+  \node[align=left, anchor=west, font=\footnotesize] at (6.6,1.85) {Fluido\\viscoso};
+\end{tikzpicture}
+
 \caption{Flujo viscoso inducido por el movimiento relativo de dos placas paralelas.}
+
 \label{pla}
+
 \end{figure}
 
+
+
 $$
+
 \frac{du}{dy}=\frac{\tau}{\mu}=\text{const}
+
 $$
-Integrando esta ecuacion para $u$, tenemos
+
+Integrando esta ecuaci\'on para $u$, tenemos
+
 $$
+
 u=a+by
+
 $$
-lo cual indica una distribucion lineal de la velocidad tal como se muestra en la Figura~\ref{pla} en donde $a$ y $b$ son constantes que se evaluan como:
+
+lo cual indica una distribuci\'on lineal de la velocidad tal como se muestra en la Figura~\ref{pla} en donde $a$ y $b$ son constantes que se eval\'uan como:
+
 $$
-u= 
+
+u=
+
 \begin{cases}
+
 0 = a+b(0) & \quad \text{en}\ y=0 \\
-V = a+b(h) & \quad \text{en}\ y=h 
+
+V = a+b(h) & \quad \text{en}\ y=h
+
 \end{cases}
+
 $$
-de donde $a=0$ y $b=V/h$. Reemplazando en la ecuacion, el perfil de velocidades entre las placas esta dato por:
+
+de donde $a=0$ y $b=V/h$. Reemplazando en la ecuaci\'on, el perfil de velocidades entre las placas est\'a dado por:
+
 \begin{equation}
+
 u=V\frac{y}{h}
+
 \label{upl}
+
 \end{equation}
 
 
-\subsection{El Numero de Reynolds}
-El numero de Reynolds $Re$ es un numero adimensional que caracteriza el movimiento de un fluido y se define como:
+
+
+
+\subsection{El N\'umero de Reynolds}
+
+El n\'umero de Reynolds $Re$ es un n\'umero adimensional que caracteriza el movimiento de un fluido y se define como:
+
 \begin{equation}
+
 Re=\frac{\rho VL}{\mu}=\frac{VL}{\nu}
+
 \label{re1}
-\end{equation}
-donde $V$ es la velocidad, $L$ es la longitud caracteristica del flujo y $\nu=\mu/\rho$  es la \textbf{viscosidad cinematica}. La ecuacion~\ref{re1} indica que $Re$ es la relacion de las fuerzas convectivas o inerciales y las fuerzas viscosas presentes en el fluido. De acuerdo con esto, $Re$ muy bajos significan flujos muy viscosos donde las fuerzas inerciales son despreciables. $Re$ moderados son flujos \textbf{laminares} que se mueven suavemente en capas paralelas. Un $Re$ alto es caracteristico de un flujo \textbf{turbulento}.  
 
-\subsection{Variacion de la viscosidad con la temperatura}
-La viscosidad de un gas incrementa con la temperature. De acuerdo con esto existen dos leyes al respecto:
+\end{equation}
+
+donde $V$ es la velocidad, $L$ es la longitud caracter\'istica del flujo y $\nu=\mu/\rho$ es la \textbf{viscosidad cinem\'atica}. La Ecuaci\'on~\ref{re1} indica que $Re$ es la relaci\'on de las fuerzas convectivas o inerciales y las fuerzas viscosas presentes en el fluido. De acuerdo con esto, $Re$ muy bajos significan flujos muy viscosos donde las fuerzas inerciales son despreciables. $Re$ moderados son flujos \textbf{laminares} que se mueven suavemente en capas paralelas. Un $Re$ alto es caracter\'istico de un flujo \textbf{turbulento}.
+
+
+
+\subsection{Variaci\'on de la viscosidad con la temperatura}
+
+La viscosidad de un gas incrementa con la temperatura. De acuerdo con esto existen dos leyes al respecto:
+
 \begin{equation}
-\frac{\mu}{\mu_0} \approx 
+
+\frac{\mu}{\mu_0} \approx
+
 \begin{cases}
+
 \left( \frac{T}{T_0} \right)^n & \quad \text{ley de potencia} \\
-\frac{(T/T_0 )^{3/2}(T_0 + S)}{T+S} & \quad \text{ley de Sutherland} 
+
+\frac{(T/T_0 )^{3/2}(T_0 + S)}{T+S} & \quad \text{ley de Sutherland}
+
 \end{cases}
+
 \label{vist}
+
 \end{equation}
 
-donde $\mu_0$ es la viscosidad a una temperature absoluta $T_0$ (usualmente 273 K). Las constantes $n$ y $S$ son constantes ajustadas con base en datos. Por ejemplo para aire, $n\approx 0.7$ y $S\approx 110$ 
 
-En liquidos, la viscosidad decrece con la temperatura de una forma casi exponencial $\mu \approx ae^{-bT}$. Con base en esta ecuacion esta expresion es derivada:
+
+donde $\mu_0$ es la viscosidad a una temperatura absoluta $T_0$ (usualmente $273\ \text{K}$). Las constantes $n$ y $S$ son constantes ajustadas con base en datos. Por ejemplo para aire, $n\approx 0.7$ y $S\approx 110$.
+
+
+
+En l\'iquidos, la viscosidad decrece con la temperatura de una forma casi exponencial $\mu \approx ae^{-bT}$. Con base en esta ecuaci\'on esta expresi\'on es derivada:
+
 \begin{equation}
-\ln \frac{\mu}{\mu_0} \approx  a + b \left(\frac{T_0}{T}\right)+ c\left(\frac{T_0}{T}\right)^2
+
+\ln \frac{\mu}{\mu_0} \approx a + b \left(\frac{T_0}{T}\right)+ c\left(\frac{T_0}{T}\right)^2
+
 \label{visf}
+
 \end{equation}
 
-en donde para agua con $T_0 = 273.16\ K$ y $\mu = 0.001792\ kg/(m.s)$, $a=-1.94$, $b=-4.80$ y $c=6.74$ con una  exactitud del $\pm 1$ \%.
+
+
+en donde para agua con $T_0 = 273.16\ \text{K}$ y $\mu = 0.001792\ \text{kg/(m}\cdot\text{s)}$, $a=-1.94$, $b=-4.80$ y $c=6.74$ con una exactitud del $\pm 1\%$.
+
+
 
 \subsection{Fluidos no newtonianos}
-Fluidos que no siguen la equacion lineal ~\ref{vis2} son llamados \textbf{no newtonianos}. Mientras que en los flujos newtonianos la viscosidad es constante con el aumento del esfuerzo, en los fluidosno newtonianos la viscosidad cambia. Algunos tipos de fluidos no newtonianos son:
+
+Fluidos que no siguen la ecuaci\'on lineal~\ref{vis2} son llamados \textbf{no newtonianos}. Mientras que en los flujos newtonianos la viscosidad es constante con el aumento del esfuerzo, en los fluidos no newtonianos la viscosidad cambia. Algunos tipos de fluidos no newtonianos son:
+
+
 
 % Fig 2.26 Cengel
+
 \begin{figure}[h]
+
 \centering
-\includegraphics[width=8cm]{nonew}
-\caption{Variacion del esfuerzo con la tasa de deformacion para fluidos newtonianos y no newtonianos.}
+
+\begin{tikzpicture}[scale=0.95]
+  \fill[yellow!20!orange!22] (0,0) rectangle (6.2,5.6);
+  \draw[thick, black] (0,5.6) -- (0,0) -- (6.2,0);
+
+  \node[left=6pt, rotate=90, anchor=south, font=\footnotesize] at (0,2.8) {Esfuerzo cortante, $\tau$};
+  \node[below=6pt, font=\footnotesize] at (3.1,0) {Tasa de deformaci\'on, $du/dy$};
+
+  \draw[very thick, green!55!black] (0,2.1) -- (3.7,5.05);
+  \node[align=center, font=\footnotesize] at (1.15,4.75) {Pl\'astico de\\Bingham};
+
+  \draw[very thick, green!55!black, domain=0:4.5, smooth, variable=\x]
+    plot ({\x}, {1.62*(\x)^0.60});
+  \node[font=\footnotesize, anchor=west] at (3.25,3.75) {Seudopl\'astico};
+
+  \draw[very thick, green!55!black] (0,0) -- (4.8,2.25);
+  \node[font=\footnotesize, anchor=west] at (4.15,2.45) {Newtoniano};
+
+  \draw[very thick, green!55!black, domain=0:5.2, smooth, variable=\x]
+    plot ({\x}, {0.062*(\x)^1.92});
+  \node[font=\footnotesize, anchor=west] at (4.55,1.05) {Dilatante};
+\end{tikzpicture}
+
+\caption{Variaci\'on del esfuerzo con la tasa de deformaci\'on para fluidos newtonianos y no newtonianos.}
+
 \label{nonew}
+
 \end{figure}
 
+
+
 \begin{itemize}
-\item \textbf{Dilatante}: Increase its resistencia cuando la tasa de deformacion incrementa.
-\item \textbf{Seudoplastico}: La resistencia disminuye a altas tasas de deformacion. Por ejemplo: pintura y soluciones de polimeros. La pintura es gruesa antes de aplicarla pero se hace delgada cuando se aplica a una alta taza de deformacion.
-\item \textbf{Bingham plastico}: Requieren un esfuerzo inicial antes de que inicie a fluir o deformarse. Por ejemplo: mayonesa, crema de dientes, lodos, salsa de tomate. La salsa de tomate no sale del recipiente a menos que se le aplique un esfuerzo inicial (se sacuda o se exprima el recipiente). 
+
+\item \textbf{Dilatante}: Incrementa su resistencia cuando la tasa de deformaci\'on incrementa.
+
+\item \textbf{Seudopl\'astico}: La resistencia disminuye a altas tasas de deformaci\'on. Por ejemplo: pintura y soluciones de pol\'imeros. La pintura es gruesa antes de aplicarla pero se hace delgada cuando se aplica a una alta tasa de deformaci\'on.
+
+\item \textbf{Pl\'astico de Bingham}: Requieren un esfuerzo inicial antes de que inicien a fluir o deformarse. Por ejemplo: mayonesa, crema de dientes, lodos, salsa de tomate. La salsa de tomate no sale del recipiente a menos que se le aplique un esfuerzo inicial (se sacuda o se exprima el recipiente).
+
 \end{itemize}
+
+
 
 \subsection{Tensi\'on superficial}
 
+
+
 \begin{figure}[h]
+
 \centering
+
 \includegraphics[width=8cm]{SurfaceTension}
+
 \end{figure}
 
 
-En una superficie de contacto entre dos fluidos diferentes (e.g aire y agua) se forma una interface en donde fuerzas de tension actuan para mantener la cohesion del fluido. La magnitud de esta fuerza por unidad de longitud es llamada \textbf{tensi\'on superficial}. Si cortamos una seccion $dl$ de la superficie de interface, fuerzas iguales y opuestas cuya magnitud es $\Upsilon\ dl$ actuan normal al corte y paralelas a la superficie. $\Upsilon$ es conocido como el \textbf{coeficiente de tensi\'on superficial} y sus dimensiones  son ${F/L}$; $N/m$ en SI y $lbf/ft$ en BG.
 
-Dos interfaces comunes son: agua-aire y mercurio-aire. Para una superficie limpia a 20$^oC$, $\Upsilon$ es estimado igual a:
+
+
+En una superficie de contacto entre dos fluidos diferentes (e.g.\ aire y agua) se forma una interfaz en donde fuerzas de tensi\'on act\'uan para mantener la cohesi\'on del fluido. La magnitud de esta fuerza por unidad de longitud es llamada \textbf{tensi\'on superficial}. Si cortamos una secci\'on $dl$ de la superficie de interfaz, fuerzas iguales y opuestas cuya magnitud es $\Upsilon\,dl$ act\'uan normal al corte y paralelas a la superficie. $\Upsilon$ es conocido como el \textbf{coeficiente de tensi\'on superficial} y sus dimensiones son ${F/L}$; $\text{N/m}$ en SI y $\text{lbf/ft}$ en BG.
+
+
+
+Dos interfaces comunes son: agua-aire y mercurio-aire. Para una superficie limpia a $20\,^{\circ}\text{C}$, $\Upsilon$ es estimado igual a:
+
 \begin{equation}
+
 \Upsilon =
+
 \begin{cases}
-0.0050\ lbf/ft = 0.073\ N/m & \quad \text{air-water} \\
-0.033\ lbf/ft = 0.48\ N/m& \quad \text{air-mercury} 
+
+0.0050\ \text{lbf/ft} = 0.073\ \text{N/m} & \quad \text{aire-agua} \\
+
+0.033\ \text{lbf/ft} = 0.48\ \text{N/m} & \quad \text{aire-mercurio}
+
 \end{cases}
+
 \end{equation}
 
-Estos values pueden variar considerablemente si por ejemplo la superficie contienen contaminantes como detergentes o si la temperature del fluido cambia (e.g. $\Upsilon\ \downarrow$ cuando $T\ \uparrow$).
 
-Si la interface es curva, el balance mecanico muestra que existe diferencias de presion en diferentes puntos sobre la superficie, en donde las presiones mayores existen sobre la parte concava de la interface (ver figura~\ref{tesu}. En la figura~\ref{tesu}a, el incremento de presion al interior de la superficia es balanceada por las fuerzas de tensi\'on:
+
+Estos valores pueden variar considerablemente si por ejemplo la superficie contiene contaminantes como detergentes o si la temperatura del fluido cambia (e.g.\ $\Upsilon\ \downarrow$ cuando $T\ \uparrow$).
+
+
+
+Si la interfaz es curva, el balance mec\'anico muestra que existen diferencias de presi\'on en diferentes puntos sobre la superficie, en donde las presiones mayores existen sobre la parte c\'oncava de la interfaz (ver Figura~\ref{tesu}). En la Figura~\ref{tesu}a, el incremento de presi\'on al interior de la superficie es balanceada por las fuerzas de tensi\'on:
+
+
 
 % Fig 1.11 White
+
 \begin{figure}[h]
+
 \centering
-\includegraphics[width=10cm]{tesu}
-\caption{Cambios de presi\'on sobre la interface curva debido a la tension superficial a) en el interior de un liquido con forma cilindrica, b) al interior de una gota esferica de liquido y c) al interior de una interface curva general.}
+
+\begin{tikzpicture}[scale=0.88]
+  % --- (a) Semicilindro ---
+  \fill[magenta!25!white] (0,0) arc[start angle=180, end angle=360, radius=1.05] -- cycle;
+  \draw[thick] (0,0) arc[start angle=180, end angle=360, radius=1.05] -- cycle;
+
+  \fill[magenta!14!white] (0,0) -- (2.1,0) -- (3.85,1.45) -- (1.75,1.45) -- cycle;
+  \draw[thick] (0,0) -- (2.1,0) -- (3.85,1.45) -- (1.75,1.45) -- cycle;
+
+  \draw[thick] (2.1,0) .. controls (2.95,-0.55) and (3.75,-0.10) .. (3.85,1.45);
+  \draw[dashed, thick] (1.75,1.45) arc[start angle=180, end angle=345, radius=1.05];
+  \draw[->, thin] (2.95,0.62) arc[start angle=-25, end angle=32, radius=0.85];
+
+  % 2R dentro del semicírculo y cota L
+  \node[font=\footnotesize] at (1.05,-0.48) {$2R$};
+  \draw[thin] (1.05,-1.05) -- (1.75,-1.05);
+  \draw[thin] (2.80,0.40) -- (3.50,0.40);
+  \draw[<->, thin] (1.55,-1.05) -- (3.30,0.40);
+  \node[below right=2pt, font=\footnotesize] at (2.42,-0.32) {$L$};
+
+  % Flechas laterales (Upsilon L)
+  \draw[->, thick] (0,0) -- (0,0.85);
+  \draw[->, thick] (0.58,0.48) -- (0.58,1.33);
+  \draw[->, thick] (1.17,0.97) -- (1.17,1.82);
+  \draw[->, thick] (1.75,1.45) -- (1.75,2.30);
+
+  \draw[->, thick] (2.1,0) -- (2.1,0.85);
+  \draw[->, thick] (2.68,0.48) -- (2.68,1.33);
+  \draw[->, thick] (3.27,0.97) -- (3.27,1.82);
+  \draw[->, thick] (3.85,1.45) -- (3.85,2.30);
+
+  \node[left=4pt, font=\footnotesize] at (0.35,1.25) {$\Upsilon L$};
+  \node[right=3pt, font=\footnotesize] at (3.85,1.72) {$\Upsilon L$};
+
+  % Fuerza de presión (2RL Delta p)
+  \fill (1.925,0.725) circle (1.5pt);
+  \draw[->, very thick, magenta!85!black] (1.925,2.45) -- (1.925,0.84);
+  \node[above=3pt, font=\footnotesize] at (1.925,2.45) {$2RL\,\Delta p$};
+  \node[font=\footnotesize] at (1.85,-1.65) {$(a)$};
+
+  % --- (b) Semiesfera ---
+  \fill[magenta!28!white] (5.6,0) arc[start angle=180, end angle=360, radius=1.55] -- cycle;
+  \draw[thick] (5.6,0) arc[start angle=180, end angle=360, radius=1.55];
+
+  \fill[magenta!14!white] (7.15,0) ellipse (1.55cm and 0.45cm);
+  \draw[thick] (7.15,0) ellipse (1.55cm and 0.45cm);
+
+  \draw[->, thick] (5.6,0) -- (5.6,0.85);
+  \draw[->, thick] (5.95,-0.32) -- (5.95,0.53);
+  \draw[->, thick] (6.55,-0.44) -- (6.55,0.41);
+  \draw[->, thick] (7.15,-0.45) -- (7.15,0.40);
+  \draw[->, thick] (7.75,-0.44) -- (7.75,0.41);
+  \draw[->, thick] (8.35,-0.32) -- (8.35,0.53);
+  \draw[->, thick] (8.7,0) -- (8.7,0.85);
+  \draw[->, thick] (8.35,0.32) -- (8.35,1.17);
+  \draw[->, thick] (7.75,0.44) -- (7.75,1.29);
+  \draw[->, thick] (7.15,0.45) -- (7.15,1.30);
+  \draw[->, thick] (6.55,0.44) -- (6.55,1.29);
+  \draw[->, thick] (5.95,0.32) -- (5.95,1.17);
+
+  \node[right=1pt, font=\footnotesize] at (8.45,1.22) {$2\pi R\Upsilon$};
+  \fill (7.15,0) circle (1.5pt);
+  \draw[->, very thick, magenta!85!black] (7.15,2.45) -- (7.15,0.12);
+  \node[above=3pt, font=\footnotesize] at (7.15,2.45) {$\pi R^2 \Delta p$};
+  \node[font=\footnotesize] at (7.15,-1.65) {$(b)$};
+
+  % --- (c) Superficie curva ---
+  \fill[magenta!45!white]
+    (11.15,-0.95) .. controls (12.15,-0.50) and (13.35,-0.40) .. (14.45,0.22)
+    -- (14.35,0.42) .. controls (13.3,-0.20) and (12.15,-0.30) .. (11.22,-0.75) -- cycle;
+
+  \fill[magenta!22!white]
+    (10.55,1.25) .. controls (11.95,1.02) and (13.25,1.25) .. (14.65,1.65)
+    .. controls (14.45,0.92) and (14.35,0.52) .. (14.45,0.22)
+    .. controls (13.35,-0.40) and (12.15,-0.50) .. (11.15,-0.95)
+    .. controls (10.95,-0.30) and (10.75,0.52) .. (10.55,1.25) -- cycle;
+  \draw[thick]
+    (10.55,1.25) .. controls (11.95,1.02) and (13.25,1.25) .. (14.65,1.65)
+    .. controls (14.45,0.92) and (14.35,0.52) .. (14.45,0.22)
+    .. controls (13.35,-0.40) and (12.15,-0.50) .. (11.15,-0.95)
+    .. controls (10.95,-0.30) and (10.75,0.52) .. (10.55,1.25) -- cycle;
+
+  % Radios R1 y R2
+  \node[font=\footnotesize] at (11.85,0.42) {$+$};
+  \draw[->, thin] (11.85,0.42) -- (11.48,-0.22);
+  \node[left=2pt, font=\footnotesize] at (11.52,0.05) {$R_1$};
+
+  \node[font=\footnotesize] at (13.15,0.82) {$+$};
+  \draw[->, thin] (13.15,0.82) -- (13.78,0.48);
+  \node[below right=1pt, font=\footnotesize] at (13.52,0.58) {$R_2$};
+
+  % Flechas bordes superior e inferior
+  \draw[->, thick] (11.43,1.22) -- (11.58,1.87);
+  \draw[->, thick] (12.63,1.23) -- (12.78,1.88);
+  \draw[->, thick] (13.83,1.45) -- (13.98,2.10);
+  \node[above right=2pt, font=\footnotesize] at (13.85,1.95) {$\Upsilon dL_1$};
+
+  \draw[->, thick] (11.88,-0.65) -- (12.10,-1.27);
+  \draw[->, thick] (12.87,-0.44) -- (13.09,-1.06);
+  \draw[->, thick] (13.72,-0.12) -- (13.94,-0.74);
+  \node[below right=2pt, font=\footnotesize] at (13.75,-0.58) {$\Upsilon dL_2$};
+
+  % Flechas bordes izquierdo y derecho
+  \draw[->, thick] (10.70,0.72) -- (10.05,0.57);
+  \draw[->, thick] (10.85,0.20) -- (10.20,0.05);
+  \draw[->, thick] (11.00,-0.33) -- (10.35,-0.48);
+  \node[below left=2pt, font=\footnotesize] at (10.95,-0.78) {$\Upsilon dL_1$};
+
+  \draw[->, thick] (14.60,1.31) -- (15.25,1.41);
+  \draw[->, thick] (14.50,0.96) -- (15.15,1.06);
+  \draw[->, thick] (14.40,0.60) -- (15.05,0.70);
+  \node[above left=2pt, font=\footnotesize] at (11.75,1.52) {$\Upsilon dL_2$};
+
+  % Fuerza de presión (Delta p dA)
+  \fill (12.60,0.62) circle (1.5pt);
+  \draw[->, very thick, magenta!85!black] (12.60,2.45) -- (12.60,0.74);
+  \node[above=3pt, font=\footnotesize] at (12.60,2.45) {$\Delta p\,dA$};
+  \node[font=\footnotesize] at (12.60,-1.65) {$(c)$};
+\end{tikzpicture}
+
+\caption{Cambios de presi\'on sobre la interfaz curva debido a la tensi\'on superficial a) en el interior de un l\'iquido con forma cil\'indrica, b) al interior de una gota esf\'erica de l\'iquido y c) al interior de una interfaz curva general.}
+
 \label{tesu}
+
 \end{figure}
 
+
+
 \begin{equation}
+
 2RL \Delta p = 2 \Upsilon L \quad \Delta p = \frac{\Upsilon}{R}
+
 \end{equation}
 
-en donde el peso del liquido no es considerado. Al interior de una gota esferica de liquido (figura~\ref{tesu}b), el balance de fuerzas es:
+
+
+en donde el peso del l\'iquido no es considerado. Al interior de una gota esf\'erica de l\'iquido (Figura~\ref{tesu}b), el balance de fuerzas es:
+
+
 
 \begin{equation}
+
 \pi R^2 \Delta p = 2 \pi R \Upsilon \quad \Delta p = \frac{2\Upsilon}{R}
+
 \end{equation}
 
-En el caso de una burbuja de jabon, la cual tiene una interface interna y externa con el aire, cuyos radios son aproximadamente iguales $R$, el balance de fuerzas es:
+
+
+En el caso de una burbuja de jab\'on, la cual tiene una interfaz interna y externa con el aire, cuyos radios son aproximadamente iguales $R$, el balance de fuerzas es:
+
 \begin{equation}
-\Delta p_{burbuja} \approx 2 \Delta p_{gota} = \frac{4\Upsilon}{R}
+
+\Delta p_{\text{burbuja}} \approx 2 \Delta p_{\text{gota}} = \frac{4\Upsilon}{R}
+
 \end{equation}
 
-Para el caso general de una interface curva arbitraria, cuyos radios de curvatura principales son $R_1$ y $R_2$, el balance de fuerzas normal a la superficie  muestra que el incremento de presion en la parte concava es:
+
+
+Para el caso general de una interfaz curva arbitraria, cuyos radios de curvatura principales son $R_1$ y $R_2$, el balance de fuerzas normal a la superficie muestra que el incremento de presi\'on en la parte c\'oncava es:
+
 \begin{equation}
+
 \Delta p = \Upsilon (R^{-1}_1 + R^{-1}_2)
+
 \label{ts1}
+
 \end{equation}
 
-Notara que las ecuaciones anteriores podrian haber sido derivadas a partir de la ecuacion~\ref{ts1} si $R_1 = R$ y $R_2 = \inf$.
+
+
+Notar\'a que las ecuaciones anteriores podr\'ian haber sido derivadas a partir de la Ecuaci\'on~\ref{ts1} si $R_1 = R$ y $R_2 = \infty$.
+
+
+
 
 
 \subsubsection{Efecto capilar}
-Otra consecuencia interesante de la tension superficial es el \textbf{efecto capilar} el cual es el incremento o la reduccion de un liquido en un tubo de diametro pequeno al insertarse en dicho liquido (ver figura~\ref{efc}). La superficie libre del liquido en el tubo se llama \textbf{menisco}. 
+
+Otra consecuencia interesante de la tensi\'on superficial es el \textbf{efecto capilar} el cual es el incremento o la reducci\'on de un l\'iquido en un tubo de di\'ametro peque\~no al insertarse en dicho l\'iquido (ver Figura~\ref{efc}). La superficie libre del l\'iquido en el tubo se llama \textbf{menisco}.
+
+
 
 % Fig 2.36 Cengel
+
 \begin{figure}[h]
+
 \centering
+
 \includegraphics[width=10cm]{ecapilar}
-\caption{Efecto capilar en un tubo de 4mm de diametro con agua de color.}
+
+\caption{Efecto capilar en un tubo de 4mm de di\'ametro con agua de color.}
+
 \label{efc}
+
 \end{figure}
 
 
-Gracias al efecto capilar, en un vaso con agua se puede observar que la superficie del agua se curva cerca a las paredes del vaso formando un \textbf{angulo de contacto} $\phi$. Algo opuesto occurre con el mercurio (ver figura~\ref{eca}). De acuerdo con esto, un liquido moja las paredes del vaso si $\phi < 90^o$, para el caso en que no mojaria las paredes $\phi > 90^o$. 
+
+
+
+Gracias al efecto capilar, en un vaso con agua se puede observar que la superficie del agua se curva cerca a las paredes del vaso formando un \textbf{\'angulo de contacto} $\phi$. Algo opuesto ocurre con el mercurio (ver Figura~\ref{eca}). De acuerdo con esto, un l\'iquido moja las paredes del vaso si $\phi < 90^{\circ}$, para el caso en que no mojara las paredes $\phi > 90^{\circ}$.
+
+
 
 % Fig 2.35 Cengel
+
 \begin{figure}[h]
+
 \centering
-\includegraphics[width=10cm]{ecangulo}
-\caption{Angulo de contacto en el a) agua y en el b) mercurio.}
+
+\begin{tikzpicture}[scale=0.95]
+  % --- (a) Fluido mojante (Agua) ---
+  \fill[cyan!22!white]
+    (0,0) -- (3.0,0) -- (3.0,2.35)
+    .. controls (2.82,2.15) and (2.72,2.10) .. (1.5,2.10)
+    .. controls (0.28,2.10) and (0.18,2.15) .. (0,2.35) -- cycle;
+
+  \draw[very thick, cyan!75!blue]
+    (0,2.35) .. controls (0.18,2.15) and (0.28,2.10) .. (1.5,2.10)
+    .. controls (2.72,2.10) and (2.82,2.15) .. (3.0,2.35);
+
+  \draw[very thick] (0,3.4) -- (0,0) -- (3.0,0) -- (3.0,3.85);
+
+  \node[font=\footnotesize] at (1.5,1.15) {Agua};
+
+  \draw[thin] (3.0,2.35) -- (3.85,3.55);
+  \draw[->, thin] (3.0,2.82) arc[start angle=90, end angle=54, radius=0.47];
+  \node[above right=1pt, font=\footnotesize] at (3.22,2.85) {$\phi$};
+
+  \node[align=center, anchor=north, font=\footnotesize] at (1.5,-0.35) {$(a)$ Fluido mojante};
+
+  % --- (b) Fluido no mojante (Mercurio) ---
+  \fill[gray!35!white]
+    (5.2,0) -- (8.2,0) -- (8.2,2.15)
+    .. controls (8.02,2.35) and (7.92,2.40) .. (6.7,2.40)
+    .. controls (5.48,2.40) and (5.38,2.35) .. (5.2,2.15) -- cycle;
+
+  \draw[very thick, cyan!75!blue]
+    (5.2,2.15) .. controls (5.38,2.35) and (5.48,2.40) .. (6.7,2.40)
+    .. controls (7.92,2.40) and (8.02,2.35) .. (8.2,2.15);
+
+  \draw[very thick] (5.2,3.4) -- (5.2,0) -- (8.2,0) -- (8.2,3.85);
+
+  \node[font=\footnotesize] at (6.7,1.15) {Mercurio};
+
+  \draw[thin] (8.2,2.15) -- (9.05,1.15);
+  \draw[->, thin] (8.2,2.65) arc[start angle=90, end angle=-40, radius=0.50];
+  \node[right=3pt, font=\footnotesize] at (8.68,2.35) {$\phi$};
+
+  \node[align=center, anchor=north, font=\footnotesize] at (6.7,-0.35) {$(b)$ Fluido no mojante};
+\end{tikzpicture}
+
+\caption{\'Angulo de contacto en el a) agua y en el b) mercurio.}
+
 \label{eca}
+
 \end{figure}
 
-El efecto capilar occurre debido a que las fuerzas de tension superficial en la interface de contacto (fuerzas adesivas) tienden a elevar el fluido en cercanias a esta interface. El equilibrio se presenta cuando el peso iguala dicha tensi\'on superficial (fuerzas cohesivas). En el mercurio, las fuerzas cohesivas son mucho mayores que las fuerzas adesivas en la interface lo cual crea distaciamento de las paredes.  
 
-La magnitud de la elevacion capilar $h$  en un tubo circular se puede determinar a partir de un balance de fuerzas (ver figura~\ref{ecfu}). Note que la fuerzas por presion atmosferica son iguales dentro y por fuerza del tubo, dicha fuerzas se anulan.  
+
+El efecto capilar ocurre debido a que las fuerzas de tensi\'on superficial en la interfaz de contacto (fuerzas adhesivas) tienden a elevar el fluido en cercan\'ias a esta interfaz. El equilibrio se presenta cuando el peso iguala dicha tensi\'on superficial (fuerzas cohesivas). En el mercurio, las fuerzas cohesivas son mucho mayores que las fuerzas adhesivas en la interfaz lo cual crea distanciamiento de las paredes.
+
+
+
+La magnitud de la elevaci\'on capilar $h$ en un tubo circular se puede determinar a partir de un balance de fuerzas (ver Figura~\ref{ecfu}). Note que las fuerzas por presi\'on atmosf\'erica son iguales dentro y por fuera del tubo, dichas fuerzas se anulan.
+
+
 
 % Fig 2.38 Cengel
+
 \begin{figure}[h]
+
 \centering
-\includegraphics[width=10cm]{ecfuer}
-\caption{Fuerzas que actuan sobre una column de liquido en un tubo debido al efecto capilar.}
+
+\begin{tikzpicture}[scale=1.18]
+  % Nivel base del líquido fuera del tubo y relleno inferior verde claro
+  \fill[green!18!white] (-2.6,-2.4) rectangle (3.6,0);
+  \draw[very thick, cyan!70!blue] (-2.6,0) -- (-0.95,0);
+  \draw[very thick, cyan!70!blue] (0.95,0) -- (3.6,0);
+
+  % Columna de líquido ascendido dentro del tubo (relleno verde claro)
+  \fill[green!18!white]
+    (-0.95,0) -- (0.95,0) -- (0.95,1.85)
+    .. controls (0.45,1.42) and (-0.45,1.42) .. (-0.95,1.85) -- cycle;
+
+  % Menisco azul y contorno rojo punteado del volumen de control
+  \draw[very thick, cyan!70!blue]
+    (-0.95,1.85) .. controls (-0.45,1.42) and (0.45,1.42) .. (0.95,1.85);
+  \draw[dashed, thick, red!80!black]
+    (-0.95,1.85) -- (-0.95,0) -- (0.95,0) -- (0.95,1.85);
+
+  % Paredes verticales del tubo capilar
+  \draw[very thick] (-0.95,-1.55) -- (-0.95,2.65);
+  \draw[very thick] (0.95,-1.55) -- (0.95,2.65);
+
+  % Etiqueta Líquido a la izquierda
+  \node[font=\small] at (-1.85,-0.95) {L\'iquido};
+
+  % Diámetro 2R en la parte inferior
+  \draw[<->, thick] (-0.95,-1.25) -- (0.95,-1.25);
+  \node[below=2pt, font=\small] at (0,-1.25) {$2R$};
+
+  % Altura capilar h a la derecha
+  \draw[thin] (0.95,1.45) -- (1.85,1.45);
+  \draw[<->, thick] (1.55,0) -- (1.55,1.45);
+  \node[right=3pt, font=\small] at (1.55,0.72) {$h$};
+
+  % Ángulo de contacto phi en la pared derecha
+  \draw[->, thin] (0.95,2.15) arc[start angle=-90, end angle=-42, radius=0.45];
+  \node[right=1pt, font=\small] at (1.22,2.18) {$\phi$};
+
+  % Flechas verdes de tensión superficial en ambos lados
+  \draw[->, ultra thick, green!60!black] (-0.95,1.85) -- (-2.05,2.85);
+  \draw[->, ultra thick, green!60!black] (0.95,1.85) -- (2.05,2.85);
+  \node[above right=2pt, font=\small] at (1.55,2.85) {$2\pi R\sigma_s$};
+
+  % Flecha verde hacia abajo del peso W
+  \draw[->, ultra thick, green!60!black] (0,1.25) -- (0,-0.65);
+  \node[right=3pt, font=\small] at (0,-0.25) {$W$};
+\end{tikzpicture}
+
+\caption{Fuerzas que act\'uan sobre una columna de l\'iquido en un tubo debido al efecto capilar.}
+
 \label{ecfu}
+
 \end{figure}
 
-El peso de la columna de liquido es:
+
+
+El peso de la columna de l\'iquido es:
+
 $$
+
 W = mg = \rho V g = \rho g (\pi R^2 h)
+
 $$
 
-Igualando el peso a la componente vertical de la tension superficial:
-$$
-W=F_{surface} \rightarrow \rho g (\pi R^2 h) = 2\pi R \Upsilon \cos \phi
+
+
+Igualando el peso a la componente vertical de la tensi\'on superficial:
+
 $$
 
-Por lo tanto, la elevacion capillar es:
+W=F_{\text{superficie}} \rightarrow \rho g (\pi R^2 h) = 2\pi R \Upsilon \cos \phi
+
+$$
+
+
+
+Por lo tanto, la elevaci\'on capilar es:
+
 \begin{equation}
+
 h=\frac{2 \Upsilon}{\rho g R} \cos \phi
+
 \label{crise}
+
 \end{equation}
 
- Si tenemos mercurio, por ejemplo, tenemos una caida capillar, que es igual a -$h$ ya que  $\phi > 90^o$ $\cos \phi$ es negativo. Notara que en la ecuaci\'on~\ref{crise}, cuando $R$ o $\rho$ disminuyen $h$ aumenta.  
+
+
+Si tenemos mercurio, por ejemplo, tenemos una ca\'ida capilar, que es igual a $-h$ ya que $\phi > 90^{\circ}$ y $\cos \phi$ es negativo. Notar\'a que en la Ecuaci\'on~\ref{crise}, cuando $R$ o $\rho$ disminuyen $h$ aumenta.
+
+
 
 \section{Presi\'on de vapor}
-La \textbf{presion de vapor} es la presion a la cual un liquido hierve y esta en equilibrio con su propio vapor. Por ejemplo, la presion de vapor del agua a 68 $^o$F es 49 $lbf/ft^2$ mientras que la del mercurio es solo 0.0035 $lbf/ft^2$. Si la presion en el liquido es mayor que la presion de vapor, el intercambio entre el liquido y el vapor es por evaporacion en la interface. Si la presion del liquido cae por debajo de la presion de vapor, burbujas empiezan a aparecer en el liquido. Si el agua es calentada a 212 $^o$F, su presion de vapor aumenta a 2116 $lbf/ft^2$ y el agua a presion atmosferica empieza a hervir. Cuando la presion de liquido cae por debajo de la presion de vapor debido a un fenomeno de flujo, esto es conocido \textbf{cavitaci\'on}. El numero de cavitacion es:
+
+La \textbf{presi\'on de vapor} es la presi\'on a la cual un l\'iquido hierve y est\'a en equilibrio con su propio vapor. Por ejemplo, la presi\'on de vapor del agua a $68\,^{\circ}\text{F}$ es $49\ \text{lbf/ft}^2$ mientras que la del mercurio es solo $0.0035\ \text{lbf/ft}^2$. Si la presi\'on en el l\'iquido es mayor que la presi\'on de vapor, el intercambio entre el l\'iquido y el vapor es por evaporaci\'on en la interfaz. Si la presi\'on del l\'iquido cae por debajo de la presi\'on de vapor, burbujas empiezan a aparecer en el l\'iquido. Si el agua es calentada a $212\,^{\circ}\text{F}$, su presi\'on de vapor aumenta a $2116\ \text{lbf/ft}^2$ y el agua a presi\'on atmosf\'erica empieza a hervir. Cuando la presi\'on del l\'iquido cae por debajo de la presi\'on de vapor debido a un fen\'omeno de flujo, esto es conocido como \textbf{cavitaci\'on}. El n\'umero de cavitaci\'on es:
+
+
 
 % Fig 2.38 Cengel
+
 \begin{figure}[h]
+
 \centering
+
 \includegraphics[width=10cm]{Cavitating-prop}
-\caption{Cavitacion en una helice en un canal de agua.}
+
+\caption{Cavitaci\'on en una h\'elice en un canal de agua.}
+
 \label{cavi}
+
 \end{figure}
 
+
+
 \begin{equation}
+
 Ca = \frac{p_a - p_v}{\frac{1}{2}\rho V^2}
+
 \label{can}
+
 \end{equation}
-donde $p_a$ es la presion ambiental, $p_v$ es la presion de vapor, $V$ es la velocidad del flujo y $\rho$ es la densidad del fluido.
+
+donde $p_a$ es la presi\'on ambiental, $p_v$ es la presi\'on de vapor, $V$ es la velocidad del flujo y $\rho$ es la densidad del fluido.
+
+
+
 
 
 \section{Velocidad del sonido}
-Un parametro importante en el estudio de flujo compresible es la \textbf{velocidad del sonido}, definida como la velocidad a la cual una pequena onda de presion, creada por una perturbacion local, viaja a traves de un medio (e.g. fluido). En temas futuros, veremos que con base en la termodinamica y el momentum, la velocidad del sonido $a$ es definida como la derivada de la presion con respecto a la densidad y es proporcional al modulo isentropico $B$ (el cual mide la compresibilidad del fluido bajo cambios de presion:
+
+Un par\'ametro importante en el estudio de flujo compresible es la \textbf{velocidad del sonido}, definida como la velocidad a la cual una peque\~na onda de presi\'on, creada por una perturbaci\'on local, viaja a trav\'es de un medio (e.g.\ fluido). En temas futuros, veremos que con base en la termodin\'amica y el momentum, la velocidad del sonido $a$ es definida como la derivada de la presi\'on con respecto a la densidad y es proporcional al m\'odulo isentr\'opico $B$ (el cual mide la compresibilidad del fluido bajo cambios de presi\'on):
+
 \begin{equation}
-a^2 = \frac{B}{\rho} = \left (\frac{\partial p}{\partial \rho} \right )_s = k \left (\frac{\partial p}{\partial \rho} \right )_T 
+
+a^2 = \frac{B}{\rho} = \left (\frac{\partial p}{\partial \rho} \right )_s = k \left (\frac{\partial p}{\partial \rho} \right )_T
+
 \label{vso}
+
 \end{equation}
 
-donde $k=\frac{c_p}{c_v}$ es el radio de calor especifico y los subindices $s$ y $T$ indican a entropia y temperatura constante, respectivamente. Note que $B= \rho \left (\frac{\partial p}{\partial \rho} \right )_s$. 
 
-Cuando el fluido es  un gas ideal ($P=\rho RT$), usando la equacion~\ref{vso}, la velocidad del sonido es:
+
+donde $k=\frac{c_p}{c_v}$ es la relaci\'on de calores espec\'ificos y los sub\'indices $s$ y $T$ indican a entrop\'ia y temperatura constante, respectivamente. Note que $B= \rho \left (\frac{\partial p}{\partial \rho} \right )_s$.
+
+
+
+Cuando el fluido es un gas ideal ($P=\rho RT$), usando la Ecuaci\'on~\ref{vso}, la velocidad del sonido es:
+
 \begin{equation}
+
 a^2 = k \left (\frac{\partial p}{\partial \rho} \right )_T = k \left[ \frac{\partial (\rho RT)}{\partial \rho} \right]_T = kRT
+
 \end{equation}
+
 o
+
 \begin{equation}
+
 a = \sqrt{kRT}
+
 \end{equation}
 
-donde $R$ es la constante de los gases $T$ es la temperatura absoluta. 
 
-Otro importante parametro en fluidos compresibles es el \textbf{numero de Match} definido como:
+
+donde $R$ es la constante de los gases y $T$ es la temperatura absoluta.
+
+
+
+Otro importante par\'ametro en fluidos compresibles es el \textbf{n\'umero de Mach} definido como:
+
 \begin{equation}
+
 Ma = \frac{V}{a}
+
 \end{equation}
-donde $V$ es la velocidad del fluido. Note que como $Ma$ depende de $a$ la cual depende del estado del fluido, para un avion que viaja a una velocidad constante $Ma$ puede ser diferente a diferentes localizaciones.
+
+donde $V$ es la velocidad del fluido. Note que como $Ma$ depende de $a$, la cual depende del estado del fluido, para un avi\'on que viaja a una velocidad constante $Ma$ puede ser diferente en diferentes localizaciones.
+
+
+
 
 
 \end{document}

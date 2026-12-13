@@ -93,7 +93,44 @@ La \textbf{viscosidad} es una medida de la resistencia de un fluido a fluir (res
 % Fig 2.23 Cengel 
 \begin{figure}[h]
 \centering
-\includegraphics[width=0.9\textwidth]{visco0}
+% Fig 2.23 Cengel
+\begin{figure}[h]
+\centering
+\resizebox{0.95\linewidth}{!}{%
+\begin{tikzpicture}
+  % Imagen base
+  \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics{visco0}};
+
+  % --- Panel superior: Aire ---
+  \fill[white, opacity=0.85] (1.65,6.25) rectangle (2.65,6.75);
+  \fill[cyan!25!white, opacity=0.75] (3.15,3.55) rectangle (4.45,4.35);
+
+  \node[blue!80!black, font=\small] at (0.85,6.55) {$V$};
+  \foreach \y in {4.3, 4.65, 5.0, 5.35, 5.7, 6.05} {
+    \draw[->, thick, blue!80!black] (0.55,\y) -- (1.35,\y);
+  }
+
+  \node[black, font=\small] at (2.15,6.5) {Aire};
+  \draw[->, ultra thick, green!65!black] (3.25,5.15) -- (4.15,5.15);
+  \node[black, font=\scriptsize, align=center] at (3.8,3.95) {Fuerza de\\arrastre};
+
+  % --- Panel inferior: Agua ---
+  \fill[cyan!50!blue!35, opacity=0.85] (1.65,2.75) rectangle (2.85,3.25);
+  \fill[cyan!60!blue!55, opacity=0.85] (3.15,0.35) rectangle (4.45,1.15);
+
+  \node[blue!80!black, font=\small] at (0.85,3.05) {$V$};
+  \foreach \y in {0.95, 1.3, 1.65, 2.0, 2.35, 2.7} {
+    \draw[->, thick, blue!80!black] (0.55,\y) -- (1.35,\y);
+  }
+
+  \node[black, font=\small] at (2.25,3.0) {Agua};
+  \draw[->, ultra thick, green!65!black] (3.25,1.85) -- (4.15,1.85);
+  \node[black, font=\scriptsize, align=center] at (3.8,0.75) {Fuerza de\\arrastre};
+\end{tikzpicture}%
+}
+\caption{El fluido ejerce una fuerza de arrastre sobre el cuerpo en movimiento debido a la fricci\'on causada por la viscosidad.}
+%\label{visco0}
+\end{figure}
 \caption{El fluido ejerce una fuerza de arrastre sobre el cuerpo en movimiento debido a la fricci\'on causada por la viscosidad.}
 %\label{visco0}
 \end{figure}
@@ -107,7 +144,79 @@ Si consideramos un fluido que se mueve a una velocidad $u$ en un plano horizonta
 % Fig 1.6 White
 \begin{figure}[h]
 \centering
-\includegraphics[width=7cm]{visco}
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+  % ==========================================
+  % PARTE (a): Deformación cortante del fluido
+  % ==========================================
+  \draw[thick] (0,0) -- (3.2,0) -- (3.2,3.0) -- (0,3.0) -- cycle;
+  \draw[dashed, thick] (0,0) -- (0.85,3.0);
+  \draw[dashed, thick] (3.2,0) -- (4.05,3.0);
+
+  \draw[thick, fill=white] (0.85,3.0) -- (4.35,3.0) -- (4.35,3.22) -- (0.85,3.22) -- cycle;
+
+  \draw[->, thick] (1.6,3.55) -- (2.6,3.55);
+  \node[above, font=\small] at (2.1,3.62) {$\tau \propto \frac{\delta \theta}{\delta t}$};
+
+  \draw[thick] (0,3.05) -- (0,3.95);
+  \draw[thick] (0.85,3.25) -- (0.85,3.95);
+  \draw[<->, thick] (0,3.8) -- (0.85,3.8) node[midway, above=2pt, font=\footnotesize] {$\delta u\,\delta t$};
+
+  % Flecha de velocidad u = delta u más compacta para no chocar con u(y)
+  \draw[->, thick] (4.42,3.11) -- (5.05,3.11) node[right=1pt, font=\footnotesize] {$u = \delta u$};
+
+  % Ángulos delta theta
+  \draw[->, >=stealth, semithick] (0.35,1.3) arc[start angle=74, end angle=90, radius=1.35];
+  \node[left=2pt, font=\footnotesize] at (0.18,1.35) {$\delta \theta$};
+
+  \draw[->, >=stealth, semithick] (3.55,1.3) arc[start angle=74, end angle=90, radius=1.35];
+  \node[right=2pt, font=\footnotesize] at (3.72,1.35) {$\delta \theta$};
+
+  % delta y con más margen a la izquierda
+  \node[left=4pt, font=\small] at (-0.25,1.5) {$\delta y$};
+
+  % delta x y tau bien separados verticalmente
+  \node[below=2pt, font=\small] at (1.6,0) {$\delta x$};
+  \draw[<-, thick] (1.2,-0.78) -- (2.1,-0.78);
+  \node[below=1pt, font=\small] at (1.65,-0.78) {$\tau$};
+
+  \node[font=\small] at (2.1,-1.45) {$(a)$};
+
+  % ==========================================
+  % PARTE (b): Perfil de velocidades y capa límite
+  % ==========================================
+  \begin{scope}[xshift=7.8cm, yshift=-0.4cm]
+    \fill[gray!35] (-0.4,-0.35) rectangle (3.8,0);
+    \draw[very thick] (-0.4,0) -- (3.8,0);
+    \node[below left, font=\small] at (0,0) {$0$};
+
+    \draw[->, thick] (0,0) -- (0,4.2) node[above, font=\small] {$y$};
+
+    \draw[ultra thick, magenta!80!red] (0,0) .. controls (1.1,1.3) and (2.1,2.6) .. (2.95,3.75);
+
+    \draw[->, thick] (0,3.1) -- (2.52,3.1);
+    \node[above=2pt, font=\small] at (1.26,3.1) {$u(y)$};
+
+    \draw[thick] (1.58,1.72) -- (1.58,2.45) -- (2.06,2.45);
+    \node[left=2pt, font=\footnotesize] at (1.58,2.08) {$dy$};
+    \node[above=2pt, font=\footnotesize] at (1.82,2.45) {$du$};
+
+    \node[right, align=left, font=\footnotesize] at (2.85,2.85) {Perfil de\\velocidad};
+
+    \draw[thick] (2.22,1.55) rectangle (2.72,2.05);
+    \draw[->, semithick] (2.25,2.18) -- (2.68,2.18);
+    \draw[->, semithick] (2.68,1.42) -- (2.25,1.42);
+    \draw[->, semithick] (2.08,1.58) -- (2.08,2.02);
+    \draw[->, semithick] (2.86,2.02) -- (2.86,1.58);
+    \node[right, font=\small] at (3.0,1.8) {$\tau = \mu \frac{du}{dy}$};
+
+    \draw[thick] (1.15,0.65) -- (0.12,0.05);
+    \node[right, font=\footnotesize] at (1.18,0.68) {Sin deslizamiento en la pared};
+
+    \node[font=\small] at (1.7,-1.05) {$(b)$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
 \caption{a)Deformaci\'on de un fluido que fluye sobre una superficie horizontal a velocidad $u$ y  b) perfil de velocidades de fluido en la capa l\'imite.}
 %\label{visco}
 \end{figure}
@@ -119,7 +228,79 @@ Si consideramos un fluido que se mueve a una velocidad $u$ en un plano horizonta
 % Fig 1.6 White
 \begin{figure}[h]
 \centering
-\includegraphics[width=7cm]{visco}
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+  % ==========================================
+  % PARTE (a): Deformación cortante del fluido
+  % ==========================================
+  \draw[thick] (0,0) -- (3.2,0) -- (3.2,3.0) -- (0,3.0) -- cycle;
+  \draw[dashed, thick] (0,0) -- (0.85,3.0);
+  \draw[dashed, thick] (3.2,0) -- (4.05,3.0);
+
+  \draw[thick, fill=white] (0.85,3.0) -- (4.35,3.0) -- (4.35,3.22) -- (0.85,3.22) -- cycle;
+
+  \draw[->, thick] (1.6,3.55) -- (2.6,3.55);
+  \node[above, font=\small] at (2.1,3.62) {$\tau \propto \frac{\delta \theta}{\delta t}$};
+
+  \draw[thick] (0,3.05) -- (0,3.95);
+  \draw[thick] (0.85,3.25) -- (0.85,3.95);
+  \draw[<->, thick] (0,3.8) -- (0.85,3.8) node[midway, above=2pt, font=\footnotesize] {$\delta u\,\delta t$};
+
+  % Flecha de velocidad u = delta u más compacta para no chocar con u(y)
+  \draw[->, thick] (4.42,3.11) -- (5.05,3.11) node[right=1pt, font=\footnotesize] {$u = \delta u$};
+
+  % Ángulos delta theta
+  \draw[->, >=stealth, semithick] (0.35,1.3) arc[start angle=74, end angle=90, radius=1.35];
+  \node[left=2pt, font=\footnotesize] at (0.18,1.35) {$\delta \theta$};
+
+  \draw[->, >=stealth, semithick] (3.55,1.3) arc[start angle=74, end angle=90, radius=1.35];
+  \node[right=2pt, font=\footnotesize] at (3.72,1.35) {$\delta \theta$};
+
+  % delta y con más margen a la izquierda
+  \node[left=4pt, font=\small] at (-0.25,1.5) {$\delta y$};
+
+  % delta x y tau bien separados verticalmente
+  \node[below=2pt, font=\small] at (1.6,0) {$\delta x$};
+  \draw[<-, thick] (1.2,-0.78) -- (2.1,-0.78);
+  \node[below=1pt, font=\small] at (1.65,-0.78) {$\tau$};
+
+  \node[font=\small] at (2.1,-1.45) {$(a)$};
+
+  % ==========================================
+  % PARTE (b): Perfil de velocidades y capa límite
+  % ==========================================
+  \begin{scope}[xshift=7.8cm, yshift=-0.4cm]
+    \fill[gray!35] (-0.4,-0.35) rectangle (3.8,0);
+    \draw[very thick] (-0.4,0) -- (3.8,0);
+    \node[below left, font=\small] at (0,0) {$0$};
+
+    \draw[->, thick] (0,0) -- (0,4.2) node[above, font=\small] {$y$};
+
+    \draw[ultra thick, magenta!80!red] (0,0) .. controls (1.1,1.3) and (2.1,2.6) .. (2.95,3.75);
+
+    \draw[->, thick] (0,3.1) -- (2.52,3.1);
+    \node[above=2pt, font=\small] at (1.26,3.1) {$u(y)$};
+
+    \draw[thick] (1.58,1.72) -- (1.58,2.45) -- (2.06,2.45);
+    \node[left=2pt, font=\footnotesize] at (1.58,2.08) {$dy$};
+    \node[above=2pt, font=\footnotesize] at (1.82,2.45) {$du$};
+
+    \node[right, align=left, font=\footnotesize] at (2.85,2.85) {Perfil de\\velocidad};
+
+    \draw[thick] (2.22,1.55) rectangle (2.72,2.05);
+    \draw[->, semithick] (2.25,2.18) -- (2.68,2.18);
+    \draw[->, semithick] (2.68,1.42) -- (2.25,1.42);
+    \draw[->, semithick] (2.08,1.58) -- (2.08,2.02);
+    \draw[->, semithick] (2.86,2.02) -- (2.86,1.58);
+    \node[right, font=\small] at (3.0,1.8) {$\tau = \mu \frac{du}{dy}$};
+
+    \draw[thick] (1.15,0.65) -- (0.12,0.05);
+    \node[right, font=\footnotesize] at (1.18,0.68) {Sin deslizamiento en la pared};
+
+    \node[font=\small] at (1.7,-1.05) {$(b)$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
 \caption{a)Deformaci\'on de un fluido que fluye sobre una superficie horizontal a velocidad $u$ y  b) perfil de velocidades de fluido en la capa l\'imite.}
 %\label{visco}
 \end{figure}
@@ -137,7 +318,79 @@ Por lo tanto, en fluidos como el agua, el aceite o el aire, la tasa de deformaci
 % Fig 1.6 White
 \begin{figure}[h]
 \centering
-\includegraphics[width=6cm]{visco}
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+  % ==========================================
+  % PARTE (a): Deformación cortante del fluido
+  % ==========================================
+  \draw[thick] (0,0) -- (3.2,0) -- (3.2,3.0) -- (0,3.0) -- cycle;
+  \draw[dashed, thick] (0,0) -- (0.85,3.0);
+  \draw[dashed, thick] (3.2,0) -- (4.05,3.0);
+
+  \draw[thick, fill=white] (0.85,3.0) -- (4.35,3.0) -- (4.35,3.22) -- (0.85,3.22) -- cycle;
+
+  \draw[->, thick] (1.6,3.55) -- (2.6,3.55);
+  \node[above, font=\small] at (2.1,3.62) {$\tau \propto \frac{\delta \theta}{\delta t}$};
+
+  \draw[thick] (0,3.05) -- (0,3.95);
+  \draw[thick] (0.85,3.25) -- (0.85,3.95);
+  \draw[<->, thick] (0,3.8) -- (0.85,3.8) node[midway, above=2pt, font=\footnotesize] {$\delta u\,\delta t$};
+
+  % Flecha de velocidad u = delta u más compacta para no chocar con u(y)
+  \draw[->, thick] (4.42,3.11) -- (5.05,3.11) node[right=1pt, font=\footnotesize] {$u = \delta u$};
+
+  % Ángulos delta theta
+  \draw[->, >=stealth, semithick] (0.35,1.3) arc[start angle=74, end angle=90, radius=1.35];
+  \node[left=2pt, font=\footnotesize] at (0.18,1.35) {$\delta \theta$};
+
+  \draw[->, >=stealth, semithick] (3.55,1.3) arc[start angle=74, end angle=90, radius=1.35];
+  \node[right=2pt, font=\footnotesize] at (3.72,1.35) {$\delta \theta$};
+
+  % delta y con más margen a la izquierda
+  \node[left=4pt, font=\small] at (-0.25,1.5) {$\delta y$};
+
+  % delta x y tau bien separados verticalmente
+  \node[below=2pt, font=\small] at (1.6,0) {$\delta x$};
+  \draw[<-, thick] (1.2,-0.78) -- (2.1,-0.78);
+  \node[below=1pt, font=\small] at (1.65,-0.78) {$\tau$};
+
+  \node[font=\small] at (2.1,-1.45) {$(a)$};
+
+  % ==========================================
+  % PARTE (b): Perfil de velocidades y capa límite
+  % ==========================================
+  \begin{scope}[xshift=7.8cm, yshift=-0.4cm]
+    \fill[gray!35] (-0.4,-0.35) rectangle (3.8,0);
+    \draw[very thick] (-0.4,0) -- (3.8,0);
+    \node[below left, font=\small] at (0,0) {$0$};
+
+    \draw[->, thick] (0,0) -- (0,4.2) node[above, font=\small] {$y$};
+
+    \draw[ultra thick, magenta!80!red] (0,0) .. controls (1.1,1.3) and (2.1,2.6) .. (2.95,3.75);
+
+    \draw[->, thick] (0,3.1) -- (2.52,3.1);
+    \node[above=2pt, font=\small] at (1.26,3.1) {$u(y)$};
+
+    \draw[thick] (1.58,1.72) -- (1.58,2.45) -- (2.06,2.45);
+    \node[left=2pt, font=\footnotesize] at (1.58,2.08) {$dy$};
+    \node[above=2pt, font=\footnotesize] at (1.82,2.45) {$du$};
+
+    \node[right, align=left, font=\footnotesize] at (2.85,2.85) {Perfil de\\velocidad};
+
+    \draw[thick] (2.22,1.55) rectangle (2.72,2.05);
+    \draw[->, semithick] (2.25,2.18) -- (2.68,2.18);
+    \draw[->, semithick] (2.68,1.42) -- (2.25,1.42);
+    \draw[->, semithick] (2.08,1.58) -- (2.08,2.02);
+    \draw[->, semithick] (2.86,2.02) -- (2.86,1.58);
+    \node[right, font=\small] at (3.0,1.8) {$\tau = \mu \frac{du}{dy}$};
+
+    \draw[thick] (1.15,0.65) -- (0.12,0.05);
+    \node[right, font=\footnotesize] at (1.18,0.68) {Sin deslizamiento en la pared};
+
+    \node[font=\small] at (1.7,-1.05) {$(b)$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
 \caption{a)Deformaci\'on de un fluido que fluye sobre una superficie horizontal a velocidad $u$ y  b) perfil de velocidades de fluido en la capa l\'imite.}
 %\label{visco}
 \end{figure}
@@ -182,7 +435,46 @@ Un problema  cl\'asico es el flujo inducido entre una placa inferior fija y una 
 % Fig 1.8 White
 \begin{figure}[h]
 \centering
-\includegraphics[width=5cm]{plate}
+\begin{tikzpicture}[scale=0.58]
+  % Placa inferior fija sombreada
+  \fill[gray!35] (0,-0.45) rectangle (4.8,0);
+  \draw[very thick] (0,-0.45) -- (4.8,-0.45);
+  \draw[very thick] (0,0) -- (4.8,0);
+  \node[below, font=\footnotesize] at (2.4,-0.52) {$u = 0$};
+
+  % Ejes x y y
+  \draw[->, thick] (0.8,0) -- (0.8,4.3) node[above, font=\small] {$y$};
+  \draw[->, thick] (0.8,0) -- (5.5,0) node[right, font=\small] {$x$};
+  \node[right, font=\footnotesize, align=left] at (6.2,-0.22) {Placa fija};
+
+  % Cota de separación h
+  \draw[<->, thick] (0.35,0) -- (0.35,3.2) node[midway, left=2pt, font=\small] {$h$};
+
+  % Placa superior móvil
+  \draw[thick, fill=white] (0.45,3.2) rectangle (5.2,3.48);
+  \node[above, font=\footnotesize] at (2.2,3.55) {$u = V$};
+
+  % Flecha magenta de movimiento de la placa superior
+  \draw[->, ultra thick, magenta!80!red] (5.25,3.34) -- (6.1,3.34);
+  \node[right, font=\footnotesize, align=left] at (6.15,3.34) {Placa móvil:\\$u = V$};
+
+  % Perfil lineal de velocidades u(y) en magenta
+  \draw[ultra thick, magenta!80!red] (2.1,0.25) -- (4.1,3.2);
+  \node[below right, font=\small] at (3.25,1.5) {$u(y)$};
+  \node[right, font=\small] at (4.22,2.65) {$V$};
+
+  % Vectores horizontales del perfil de velocidad
+  \draw[thick] (2.1,0.25) -- (2.1,3.2);
+  \foreach \y/\xf in {0.65/2.37, 1.15/2.70, 1.65/3.03, 2.15/3.37, 2.65/3.70, 3.2/4.1} {
+    \draw[->, semithick] (2.1,\y) -- (\xf,\y);
+  }
+
+  % Etiqueta de fluido viscoso separada de u(y) y del perfil
+  \foreach \px/\py in {5.1/1.2, 5.4/1.4, 5.7/1.1, 5.2/1.7, 5.6/1.8, 5.0/2.0, 5.8/1.5, 5.5/2.2} {
+    \fill[gray!60] (\px,\py) circle (0.5pt);
+  }
+  \node[right, align=left, font=\footnotesize] at (4.65,1.65) {Fluido\\viscoso};
+\end{tikzpicture}
 \caption{Flujo viscoso inducido por el movimiento relativo de dos placas paralelas.}
 \label{pla}
 \end{figure}
@@ -285,7 +577,40 @@ $$
 en donde la pendiente de la recta determina la viscosidad $\mu$.
 \end{block}
 \begin{textblock*}{4.6cm}(3.4cm,4.5cm) % {block width} (coords)
-\includegraphics[width=\textwidth]{fnewt}
+\begin{tikzpicture}[scale=0.53]
+  % Fondo crema claro del gráfico
+  \fill[orange!20!white] (0,0) rectangle (7.2,6.4);
+  \draw[thick] (0,0) rectangle (7.2,6.4);
+
+  % Ejes principales
+  \draw[->, very thick] (0,0) -- (0,6.7);
+  \draw[->, very thick] (0,0) -- (7.55,0);
+
+  % Etiquetas de ejes en español
+  \node[rotate=90, above=4pt, font=\footnotesize] at (0,3.2) {Esfuerzo cortante, $\tau$};
+  \node[below=4pt, font=\footnotesize] at (5.2,0) {Tasa de deformaci\'on, $du/dy$};
+
+  % Recta de Aceite (más hacia el centro para dejar espacio limpio a "Aceite")
+  \draw[very thick, green!60!black] (0,0) -- (2.95,5.65);
+  \node[anchor=north west, font=\footnotesize] at (0.35,6.15) {Aceite};
+
+  % Recta de Agua
+  \draw[very thick, green!60!black] (0,0) -- (6.45,2.25);
+  \node[anchor=south west, font=\footnotesize] at (4.45,2.35) {Agua};
+
+  % Recta de Aire
+  \draw[very thick, green!60!black] (0,0) -- (6.95,0.42);
+  \node[anchor=south west, font=\footnotesize] at (5.55,0.72) {Aire};
+
+  % Triángulo de pendiente a/b sobre la recta de Aceite
+  \draw[semithick] (1.35,2.58) -- (1.35,4.35) -- (2.15,4.35);
+  \node[right=2pt, font=\footnotesize] at (1.35,3.46) {$a$};
+  \node[below=2pt, font=\footnotesize] at (1.75,2.58) {$b$};
+
+  % Título y fórmula a la derecha sin tocar la recta de Aceite
+  \node[anchor=north west, font=\footnotesize] at (3.25,6.05) {Viscosidad = Pendiente};
+  \node[anchor=north west, font=\small] at (3.25,5.15) {$\mu = \dfrac{\tau}{du/dy} = \dfrac{a}{b}$};
+\end{tikzpicture}
 \end{textblock*}
 \end{frame}
 
@@ -306,7 +631,35 @@ Se deforman de manera que la tensi\'on de corte no es proporcional al gradiente 
 %Fluidos que no siguen la ecuaci\'on lineal ~\ref{vis2} son llamados \textbf{no Newtonianos}. Mientras que en los flujos Newtonianos la viscosidad es constante con el aumento del esfuerzo, en los fluidos no Newtonianos la viscosidad cambia. Algunos tipos de fluidos no Newtonianos son:
 \end{block}
 \begin{textblock*}{5cm}(4.0cm,4cm) % {block width} (coords)
-\includegraphics[width=\textwidth]{nonew}
+\begin{tikzpicture}[scale=0.52]
+  % Fondo crema claro del gráfico
+  \fill[orange!20!white] (0,0) rectangle (7.2,6.4);
+  \draw[thick] (0,0) rectangle (7.2,6.4);
+
+  % Ejes principales
+  \draw[->, very thick] (0,0) -- (0,6.7);
+  \draw[->, very thick] (0,0) -- (7.55,0);
+
+  % Etiquetas de ejes en español
+  \node[rotate=90, above=4pt, font=\footnotesize] at (0,3.2) {Esfuerzo cortante, $\tau$};
+  \node[below=4pt, font=\footnotesize] at (5.2,0) {Tasa de deformaci\'on, $du/dy$};
+
+  % 1. Plástico de Bingham (inicia en tau_0 > 0 y sube linealmente)
+  \draw[very thick, green!60!black] (0,2.25) -- (4.85,5.95);
+  \node[align=center, font=\footnotesize] at (2.15,5.55) {Pl\'astico de\\Bingham};
+
+  % 2. Seudoplástico (cóncava hacia abajo desde el origen)
+  \draw[very thick, green!60!black] (0,0) .. controls (0.55,2.15) and (2.15,3.05) .. (5.85,4.55);
+  \node[anchor=south west, font=\footnotesize] at (3.55,4.35) {Seudopl\'astico};
+
+  % 3. Newtoniano (recta desde el origen)
+  \draw[very thick, green!60!black] (0,0) -- (6.45,3.25);
+  \node[anchor=south west, font=\footnotesize] at (4.65,3.15) {Newtoniano};
+
+  % 4. Dilatante (cóncava hacia arriba desde el origen)
+  \draw[very thick, green!60!black] (0,0) .. controls (2.35,0.08) and (4.25,1.15) .. (6.45,2.45);
+  \node[anchor=north west, font=\footnotesize] at (4.95,1.55) {Dilatante};
+\end{tikzpicture}
 \end{textblock*}
 \end{frame}
 
@@ -347,7 +700,30 @@ Se deforman de manera que la tensi\'on de corte no es proporcional al gradiente 
 \vspace{-0.3cm}
 \begin{block}{Flujo laminar}
 \begin{center}
-\includegraphics[width=0.5\textwidth]{flami}
+\begin{tikzpicture}[scale=0.55]
+  % Fondo celeste claro del canal/flujo
+  \fill[cyan!18!white] (0,0) rectangle (10.5,3.4);
+
+  % Bordes superior e inferior
+  \draw[very thick, black] (0,3.4) -- (10.5,3.4);
+  \draw[very thick, black] (0,0) -- (10.5,0);
+
+  % Líneas de flujo paralelas con longitudes proporcionales al perfil (máximo en el centro)
+  % y=3.0 (cerca del borde superior)
+  \draw[->, >=stealth, very thick, blue!75!black] (0.3,3.0) -- (7.4,3.0);
+  % y=2.5
+  \draw[->, >=stealth, very thick, blue!75!black] (0.3,2.5) -- (8.8,2.5);
+  % y=2.0
+  \draw[->, >=stealth, very thick, blue!75!black] (0.3,2.0) -- (9.6,2.0);
+  % y=1.7 (centro: velocidad máxima)
+  \draw[->, >=stealth, very thick, blue!75!black] (0.3,1.7) -- (10.0,1.7);
+  % y=1.4
+  \draw[->, >=stealth, very thick, blue!75!black] (0.3,1.4) -- (9.6,1.4);
+  % y=0.9
+  \draw[->, >=stealth, very thick, blue!75!black] (0.3,0.9) -- (8.8,0.9);
+  % y=0.4 (cerca del borde inferior)
+  \draw[->, >=stealth, very thick, blue!75!black] (0.3,0.4) -- (7.4,0.4);
+\end{tikzpicture}
 \end{center}
 Es un fluido que fluye puramente en l\'aminas o capas en donde las part\'iculas se mueven paralelamente gracias a la viscosidad del fluido. Este flujo esta gobernado por la \emph{Ley de viscosidad de Newton}.
 \end{block}
@@ -365,7 +741,48 @@ Es un fluido que fluye puramente en l\'aminas o capas en donde las part\'iculas 
 \vspace{-0.3cm}
 \begin{block}{Flujo turbulento}
 \begin{center}
-\includegraphics[width=0.5\textwidth]{ftur}
+\begin{tikzpicture}[scale=0.55]
+  % Fondo celeste claro del canal/flujo
+  \fill[cyan!18!white] (0,0) rectangle (10.5,3.4);
+
+  % Bordes superior e inferior
+  \draw[very thick, black] (0,3.4) -- (10.5,3.4);
+  \draw[very thick, black] (0,0) -- (10.5,0);
+
+  % Trayectorias principales (onduladas y cruzadas en la zona inferior)
+  \draw[->, >=stealth, very thick, blue!75!black] (0.3,3.0) .. controls (2.2,3.1) and (3.8,2.85) .. (5.2,2.65);
+  \draw[->, >=stealth, very thick, blue!75!black] (5.2,2.65) .. controls (6.8,2.35) and (8.2,2.45) .. (10.1,2.95);
+
+  \draw[->, >=stealth, very thick, blue!75!black] (0.3,2.45) .. controls (1.8,2.5) and (2.6,2.3) .. (3.5,2.2);
+  \draw[->, >=stealth, very thick, blue!75!black] (3.5,2.2) .. controls (5.0,1.95) and (6.2,2.05) .. (7.5,2.2);
+  \draw[->, >=stealth, very thick, blue!75!black] (7.5,2.2) .. controls (8.5,2.3) and (9.3,2.2) .. (10.1,2.2);
+
+  \draw[->, >=stealth, very thick, blue!75!black] (0.3,1.7) -- (10.1,1.7);
+
+  \draw[->, >=stealth, very thick, blue!75!black] (0.3,0.95) .. controls (1.8,0.85) and (2.8,1.15) .. (4.0,1.15);
+  \draw[->, >=stealth, very thick, blue!75!black] (4.0,1.15) .. controls (5.5,1.15) and (6.6,0.75) .. (8.2,0.55);
+  \draw[->, >=stealth, very thick, blue!75!black] (8.2,0.55) .. controls (9.0,0.45) and (9.6,0.55) .. (10.1,0.7);
+
+  \draw[->, >=stealth, very thick, blue!75!black] (0.3,0.4) .. controls (2.0,0.35) and (3.4,0.85) .. (5.0,0.85);
+  \draw[->, >=stealth, very thick, blue!75!black] (5.0,0.85) .. controls (6.8,0.85) and (8.2,0.55) .. (10.1,1.15);
+
+  % Remolinos / vórtices turbulentos (arcos con punta de flecha)
+  \draw[->, >=stealth, thick, blue!75!black] (4.45,2.55) arc[start angle=30, end angle=315, radius=0.28];
+  \draw[->, >=stealth, thick, blue!75!black] (6.15,3.05) arc[start angle=30, end angle=315, radius=0.26];
+  \draw[->, >=stealth, thick, blue!75!black] (8.35,3.05) arc[start angle=30, end angle=315, radius=0.20];
+
+  \draw[->, >=stealth, thick, blue!75!black] (2.45,2.05) arc[start angle=30, end angle=315, radius=0.18];
+  \draw[->, >=stealth, thick, blue!75!black] (8.85,2.05) arc[start angle=30, end angle=315, radius=0.18];
+
+  \draw[->, >=stealth, thick, blue!75!black] (2.35,1.35) arc[start angle=30, end angle=315, radius=0.25];
+  \draw[->, >=stealth, thick, blue!75!black] (5.25,1.35) arc[start angle=30, end angle=315, radius=0.22];
+  \draw[->, >=stealth, thick, blue!75!black] (7.15,1.35) arc[start angle=30, end angle=315, radius=0.18];
+  \draw[->, >=stealth, thick, blue!75!black] (9.15,1.35) arc[start angle=30, end angle=315, radius=0.16];
+
+  \draw[->, >=stealth, thick, blue!75!black] (3.85,0.65) arc[start angle=30, end angle=315, radius=0.26];
+  \draw[->, >=stealth, thick, blue!75!black] (5.75,0.35) arc[start angle=30, end angle=315, radius=0.18];
+  \draw[->, >=stealth, thick, blue!75!black] (8.85,0.35) arc[start angle=30, end angle=315, radius=0.16];
+\end{tikzpicture}
 \end{center}
 En flujo turbulento, las part\'iculas se mueven en forma desordenada y ca\'otica. Este flujo es el mas frequente en problemas de ingenier\'ia como por ejemplo el flujo en tuber\'ias, en rios, y en estructuras hidr\'aulicas. El esfuerzo de corte en flujo turbulento se puede expresar como:
 $$
@@ -374,15 +791,14 @@ $$
 donde $\nu$ es un factor que depende de la densidad del flujo y de las caracter\'isticas del movimiento (efecto de la turbulencia).
 \end{block}
 \end{frame}
-
 \begin{frame}{Tipos de flujo}
 \vspace{-0.3cm}
 \centering
 \includegraphics[width=0.55\textwidth]{ftur2}
 \begin{columns}
 \column{0.5\textwidth}
-\begin{textblock*}{4.0cm}(0.4cm,4.7cm) % {block width} (coords)
-\includegraphics[width=\textwidth]{ftur3}
+\begin{textblock*}{4.2cm}(0.4cm,3.9cm) % {block width} (coords)
+\includegraphics[height=4.2cm,keepaspectratio]{ftur3}
 \end{textblock*}
 \column{0.5\textwidth}
 \begin{textblock*}{6cm}(6.5cm,4.7cm) % {block width} (coords)
