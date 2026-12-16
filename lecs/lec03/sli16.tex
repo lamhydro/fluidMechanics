@@ -44,6 +44,55 @@
 %\definecolor{myuniversity}{RGB}{56, 28, 0}
 %\usecolortheme[named=myuniversity]{structure}
 
+% Comando auxiliar para dibujar el casco (permite rotación limpia en TikZ)
+\newcommand{\dibujarbarco}[1]{
+    \begin{scope}[rotate=#1]
+        % Superestructura superior
+        \filldraw[cabina2] (-0.75, 1.85) -- (0.75, 1.85) -- (0.68, 2.15) -- (-0.68, 2.15) -- cycle;
+        \filldraw[cabina1] (-1.02, 1.38) -- (1.02, 1.38) -- (0.90, 1.85) -- (-0.90, 1.85) -- cycle;
+        % Ventanas/paneles cabina
+        \draw[black!85, thin] (-0.52, 1.38) -- (-0.46, 1.85);
+        \draw[black!85, thin] (0.0, 1.38) -- (0.0, 1.85);
+        \draw[black!85, thin] (0.52, 1.38) -- (0.46, 1.85);
+        % Barandilla de cubierta
+        \draw[black!85, thin] (-1.32, 1.38) -- (-1.32, 1.50) -- (1.32, 1.50) -- (1.32, 1.38);
+        \foreach \x in {-1.10, -0.85, -0.60, -0.35, 0.35, 0.60, 0.85, 1.10} {
+            \draw[black!85, thin] (\x, 1.38) -- (\x, 1.50);
+        }
+        % Casco con quilla
+        \filldraw[casco] (-1.38, 1.38)
+            .. controls (-1.38, 0.35) and (-0.42, -0.35) .. (0.0, -0.78)
+            .. controls (0.42, -0.35) and (1.38, 0.35) .. (1.38, 1.38)
+            -- cycle;
+        % Eje de simetría del barco
+        \draw[eje] (0, -1.65) -- (0, 2.95);
+    \end{scope}
+}
+
+% Comando auxiliar para dibujar el casco (permite rotación limpia en TikZ)
+% \newcommand{\dibujarbarco}[1]{
+    % \begin{scope}[rotate=#1]
+        % % Superestructura superior
+        % \filldraw[cabina2] (-0.75, 1.85) -- (0.75, 1.85) -- (0.68, 2.15) -- (-0.68, 2.15) -- cycle;
+        % \filldraw[cabina1] (-1.02, 1.38) -- (1.02, 1.38) -- (0.90, 1.85) -- (-0.90, 1.85) -- cycle;
+        % % Ventanas/paneles cabina
+        % \draw[black!85, thin] (-0.52, 1.38) -- (-0.46, 1.85);
+        % \draw[black!85, thin] (0.0, 1.38) -- (0.0, 1.85);
+        % \draw[black!85, thin] (0.52, 1.38) -- (0.46, 1.85);
+        % % Barandilla de cubierta
+        % \draw[black!85, thin] (-1.32, 1.38) -- (-1.32, 1.50) -- (1.32, 1.50) -- (1.32, 1.38);
+        % \foreach \x in {-1.10, -0.85, -0.60, -0.35, 0.35, 0.60, 0.85, 1.10} {
+            % \draw[black!85, thin] (\x, 1.38) -- (\x, 1.50);
+        % }
+        % % Casco con quilla
+        % \filldraw[casco] (-1.38, 1.38)
+            % .. controls (-1.38, 0.35) and (-0.42, -0.35) .. (0.0, -0.78)
+            % .. controls (0.42, -0.35) and (1.38, 0.35) .. (1.38, 1.38)
+            % -- cycle;
+        % % Eje de simetría del barco
+        % \draw[eje] (0, -1.65) -- (0, 2.95);
+    % \end{scope}
+% }
 
 
 \title[Viscosidad]{Clase No.16: Est\'atica de los fluidos}
@@ -913,30 +962,7 @@ La estabilidad de rotaci\'on es similar para cuerpos flotantes. Sin embargo, a d
     etiqueta/.style={font=\scriptsize, text=black!85}
 ]
 
-% Comando auxiliar para dibujar el casco (permite rotación limpia en TikZ)
-\newcommand{\dibujarbarco}[1]{
-    \begin{scope}[rotate=#1]
-        % Superestructura superior
-        \filldraw[cabina2] (-0.75, 1.85) -- (0.75, 1.85) -- (0.68, 2.15) -- (-0.68, 2.15) -- cycle;
-        \filldraw[cabina1] (-1.02, 1.38) -- (1.02, 1.38) -- (0.90, 1.85) -- (-0.90, 1.85) -- cycle;
-        % Ventanas/paneles cabina
-        \draw[black!85, thin] (-0.52, 1.38) -- (-0.46, 1.85);
-        \draw[black!85, thin] (0.0, 1.38) -- (0.0, 1.85);
-        \draw[black!85, thin] (0.52, 1.38) -- (0.46, 1.85);
-        % Barandilla de cubierta
-        \draw[black!85, thin] (-1.32, 1.38) -- (-1.32, 1.50) -- (1.32, 1.50) -- (1.32, 1.38);
-        \foreach \x in {-1.10, -0.85, -0.60, -0.35, 0.35, 0.60, 0.85, 1.10} {
-            \draw[black!85, thin] (\x, 1.38) -- (\x, 1.50);
-        }
-        % Casco con quilla
-        \filldraw[casco] (-1.38, 1.38)
-            .. controls (-1.38, 0.35) and (-0.42, -0.35) .. (0.0, -0.78)
-            .. controls (0.42, -0.35) and (1.38, 0.35) .. (1.38, 1.38)
-            -- cycle;
-        % Eje de simetría del barco
-        \draw[eje] (0, -1.65) -- (0, 2.95);
-    \end{scope}
-}
+
 
 % 1. Masa de agua y superficie libre
 \fill[agua] (0.0, 0.0) rectangle (13.2, 2.55);
@@ -1057,31 +1083,6 @@ Una medida de la estabilidad de un cuerpo flotante es la \textbf{altura metacent
     eje/.style={black!75, dash pattern=on 4pt off 1.5pt on 1.2pt off 1.5pt, thin},
     etiqueta/.style={font=\tiny, text=black!85}
 ]
-
-% Comando auxiliar para dibujar el casco (permite rotación limpia en TikZ)
-\newcommand{\dibujarbarco}[1]{
-    \begin{scope}[rotate=#1]
-        % Superestructura superior
-        \filldraw[cabina2] (-0.75, 1.85) -- (0.75, 1.85) -- (0.68, 2.15) -- (-0.68, 2.15) -- cycle;
-        \filldraw[cabina1] (-1.02, 1.38) -- (1.02, 1.38) -- (0.90, 1.85) -- (-0.90, 1.85) -- cycle;
-        % Ventanas/paneles cabina
-        \draw[black!85, thin] (-0.52, 1.38) -- (-0.46, 1.85);
-        \draw[black!85, thin] (0.0, 1.38) -- (0.0, 1.85);
-        \draw[black!85, thin] (0.52, 1.38) -- (0.46, 1.85);
-        % Barandilla de cubierta
-        \draw[black!85, thin] (-1.32, 1.38) -- (-1.32, 1.50) -- (1.32, 1.50) -- (1.32, 1.38);
-        \foreach \x in {-1.10, -0.85, -0.60, -0.35, 0.35, 0.60, 0.85, 1.10} {
-            \draw[black!85, thin] (\x, 1.38) -- (\x, 1.50);
-        }
-        % Casco con quilla
-        \filldraw[casco] (-1.38, 1.38)
-            .. controls (-1.38, 0.35) and (-0.42, -0.35) .. (0.0, -0.78)
-            .. controls (0.42, -0.35) and (1.38, 0.35) .. (1.38, 1.38)
-            -- cycle;
-        % Eje de simetría del barco
-        \draw[eje] (0, -1.65) -- (0, 2.95);
-    \end{scope}
-}
 
 % 1. Masa de agua y superficie libre
 \fill[agua] (0.0, 0.0) rectangle (13.2, 2.55);
@@ -1567,7 +1568,7 @@ Si tomamos como origen el punto 1 ($x=0$ y $z=0$) en donde la presi\'on $P=P_0$,
 %$$
 %P = P_0 - \rho a_x x - \rho(g + a_z) z
 %$$
-\end{frame}
+% \end{frame}
 
 \begin{frame}{Aceleraci\'on en l\'inea recta}
 \vspace{-0.4cm}

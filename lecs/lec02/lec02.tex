@@ -96,65 +96,59 @@ Como ya lo sabemos, un fluido est\'a compuesto por mol\'eculas las cuales pueden
 
 
 
-%\section{Propiedades de los campos de velocidad}
+% \section{Propiedades de los campos de velocidad}
 
-%\subsection{Descripci\'on Euleriana y Lagrangiana}
+% \subsection{Descripci\'on Euleriana y Lagrangiana}
 
-%Existen dos aproximaciones para analisar problemas en mec\'anica. La primera se centra en el analisis de los campos de flujo y es conocido como el metodo \textbf{euleriano}. En el metodo euleriano, se calcula la presi\'on del campo de flujo $p(x,y,z,t)$ (e.g en un punto del espacio $x,y,z$ o section) mas no los cambios de presion que experimentar\'ia una part\'icula moviendose en el flujo. Aqui, la posicion del sistema de coordenadas es constante para un intervalo de tiempo (ver Figura~\ref{eulan}).
+% Existen dos aproximaciones para analisar problemas en mec\'anica. La primera se centra en el analisis de los campos de flujo y es conocido como el metodo \textbf{euleriano}. En el metodo euleriano, se calcula la presi\'on del campo de flujo $p(x,y,z,t)$ (e.g en un punto del espacio $x,y,z$ o section) mas no los cambios de presion que experimentar\'ia una part\'icula moviendose en el flujo. Aqui, la posicion del sistema de coordenadas es constante para un intervalo de tiempo (ver Figura~\ref{eulan}).
 
-%La segunda aproximaci\'on se centra en seguir particulas individualmente moviendose a traves del flujo, esto es conocido como el metodo \textbf{lagrangiano}. En este, el sistema de coordenadas se mueve con el flujo. El metodo lagrangiano es mas apropiado para el analisis de solidos, mientras que el metodo euleriano esampliamente usado en mecanica de fluidos.
+% La segunda aproximaci\'on se centra en seguir particulas individualmente moviendose a traves del flujo, esto es conocido como el metodo \textbf{lagrangiano}. En este, el sistema de coordenadas se mueve con el flujo. El metodo lagrangiano es mas apropiado para el analisis de solidos, mientras que el metodo euleriano esampliamente usado en mecanica de fluidos.
 
-%En mediciones en fluidos, un sensor de presion introducido en un canal de laborario determina la presion del flujo en un punto ($x,y,z$) y en un instante ($t$) determinado. Dicha medicion es acorde con el metodo euleriano. De acuerdo con el metodo lagrangiano, el mismo sensor arrojado al flujo y moviendose a la misma velocidad permitiria medir la presion de una particula que se mueve con el flujo.
+% En mediciones en fluidos, un sensor de presion introducido en un canal de laborario determina la presion del flujo en un punto ($x,y,z$) y en un instante ($t$) determinado. Dicha medicion es acorde con el metodo euleriano. De acuerdo con el metodo lagrangiano, el mismo sensor arrojado al flujo y moviendose a la misma velocidad permitiria medir la presion de una particula que se mueve con el flujo.
 
-%
 
-%\begin{figure}[h]
 
-%\centering
+% \begin{figure}[h]
 
-%\includegraphics[width=8cm]{MaterialDerivative}
+% \centering
 
-%\caption{Sistema euleriano y lagrangiano (http://www.flowillustrator.com/fluid-dynamics/basics/lagrangian-eulerian-viewpoints.php)}
+% \includegraphics[width=8cm]{MaterialDerivative}
 
-%\label{eulan}
+% \caption{Sistema euleriano y lagrangiano (http://www.flowillustrator.com/fluid-dynamics/basics/lagrangian-eulerian-viewpoints.php)}
 
-%\end{figure}
+% \label{eulan}
 
-%
+% \end{figure}
 
-%\subsection{El campo de velocidad}
 
-%La propiedad mas conocida de un flujo es el campo de velocidad $\mathbf{V}(x,y,z,t)$, de la cual se derivan otras propiedades. La velocidad es un vector en funcion de la posicion y del tiempo y por lo tanto tiene tres componentes escalares $u$, $v$ y $w$:
 
-%$$
+% \subsection{El campo de velocidad}
 
-%\mathbf{V}(x,y,z)=\mathbf{i}u(x,y,z,t) + \mathbf{j}v(x,y,z,t) + \mathbf{k}w(x,y,z,t)
+% La propiedad mas conocida de un flujo es el campo de velocidad $\mathbf{V}(x,y,z,t)$, de la cual se derivan otras propiedades. La velocidad es un vector en funcion de la posicion y del tiempo y por lo tanto tiene tres componentes escalares $u$, $v$ y $w$:
 
-%$$
+% $$
+% \mathbf{V}(x,y,z)=\mathbf{i}u(x,y,z,t) + \mathbf{j}v(x,y,z,t) + \mathbf{k}w(x,y,z,t)
+% $$
 
-%
 
-%\subsection{El campo de aceleracion}
 
-%El vector de aceleracion, $\mathbf{a}=\frac{d\mathbf{V}}{dt}$ es importante en flujos ssometidos a algun tipo de fuerza segun la segunda ley de Newton. El campo de aceleraci\'on de un fluido con respecto a un marco de referencia Euleriano, se define como:
+% \subsection{El campo de aceleracion}
 
-%$$
+% El vector de aceleracion, $\mathbf{a}=\frac{d\mathbf{V}}{dt}$ es importante en flujos ssometidos a algun tipo de fuerza segun la segunda ley de Newton. El campo de aceleraci\'on de un fluido con respecto a un marco de referencia Euleriano, se define como:
 
-%\mathbf{a}=\frac{d\mathbf{V}}{dt}
+% $$
+% \mathbf{a}=\frac{d\mathbf{V}}{dt}
+% $$
 
-%$$
 
-%
 
-%Si tenemos una $y=f(u)$ donde $u=g(x)$, $y$ es una funcion compuesta $y=f(g(x))$ y derivable en $x$. De acuerdo con la \textbf{regla de la cadena}, la $\frac{dy}{dx}=\frac{dy}{du} \frac{du}{dx}$. Aplicando dicha regla a la ecuacion anterior tenemos:
+% Si tenemos una $y=f(u)$ donde $u=g(x)$, $y$ es una funcion compuesta $y=f(g(x))$ y derivable en $x$. De acuerdo con la \textbf{regla de la cadena}, la $\frac{dy}{dx}=\frac{dy}{du} \frac{du}{dx}$. Aplicando dicha regla a la ecuacion anterior tenemos:
 
-%
 
-%$$
 
-%\mathbf{a}=\frac{\partial\mathbf{V}}{dt} + u\frac{\partial\mathbf{V}}{dx} + v\frac{d\mathbf{V}}{dy} + w\frac{\partial\mathbf{V}}{dz}
-
-%$$
+% $$
+% \mathbf{a}=\frac{\partial\mathbf{V}}{dt} + u\frac{\partial\mathbf{V}}{dx} + v\frac{d\mathbf{V}}{dy} + w\frac{\partial\mathbf{V}}{dz}
+% $$
 
 
 
@@ -219,15 +213,11 @@ La temperatura $T$ est\'a relacionada con el nivel de energ\'ia interna de un fl
 
 
 \begin{equation}
-
 T(K)=T(^{\circ}\text{C}) + 273.15 = T(R)/1.8
-
 \end{equation}
 
 \begin{equation}
-
 T(R)=T(^{\circ}\text{F}) + 459.67 = 1.8T(K)
-
 \end{equation}
 
 
@@ -237,9 +227,7 @@ T(R)=T(^{\circ}\text{F}) + 459.67 = 1.8T(K)
 La \textbf{densidad} est\'a definida como la masa ($m$) por unidad de volumen ($V$):
 
 \begin{equation}
-
 \rho = \frac{m}{V} \quad (\text{kg/m}^3)
-
 \end{equation}
 
 
@@ -253,9 +241,7 @@ Algunas veces la densidad de un fluido es dada con respecto a una densidad de un
 
 
 \begin{equation}
-
 SG = \frac{\rho}{\rho_{\text{H}_2\text{O}}}
-
 \end{equation}
 
 
@@ -319,9 +305,7 @@ El peso de una unidad de volumen es denominado \textbf{peso espec\'ifico} y se e
 
 
 \begin{equation}
-
 \gamma_s = \rho g \quad (\text{N/m}^3)
-
 \end{equation}
 
 
@@ -335,17 +319,13 @@ donde $g$ es la aceleraci\'on de la gravedad.
 En termoest\'atica, la energ\'ia en una sustancia es aquella almacenada en el sistema de acuerdo con la actividad molecular y las fuerzas de atracci\'on molecular. Esto es denominado como la \textbf{energ\'ia interna} $\hat{u}$ del sistema. Dicha energ\'ia interna molecular es funci\'on de $T$ y $p$ en una sustancia. En un fluido en movimiento y de acuerdo con la mec\'anica newtoniana, es necesario considerar adem\'as la energ\'ia potencial y la energ\'ia cin\'etica. La energ\'ia potencial es igual al trabajo requerido para mover un sistema de masa $m$ desde su origen a una posici\'on determinada por el vector $\mathbf{r}=\mathbf{i}x + \mathbf{j}y + \mathbf{k}z$ contrarrestando el campo gravitacional $\mathbf{g}$. Su valor es $m\mathbf{g}\cdot \mathbf{r}$. La energ\'ia cin\'etica es el trabajo requerido para cambiar la velocidad de un sistema de masa $m$ desde cero a una velocidad $V$. Su valor es $\frac{1}{2}mV^2$. Por lo tanto, la energ\'ia total $e$ almacenada en un sistema por unidad de masa en mec\'anica de fluidos es:
 
 $$
-
 e=\hat{u}+\frac{1}{2}V^2 + (-\mathbf{g}\cdot \mathbf{r})
-
 $$
 
 Teniendo en cuenta que $z$ es definido hacia arriba, por lo tanto $\mathbf{g}=-g\mathbf{k}$ y $\mathbf{g}\cdot \mathbf{r}=-gz$, la ecuaci\'on anterior se convierte en:
 
 $$
-
 e=\hat{u}+\frac{1}{2}V^2 + gz
-
 $$
 
 
@@ -357,11 +337,8 @@ Una ecuaci\'on que relaciona la presi\'on, la temperatura y la densidad (o el vo
 
 
 \begin{equation}
-
 Pv=RT \quad P=\rho R T
-
 \label{idg}
-
 \end{equation}
 
 
@@ -377,9 +354,7 @@ Considerando la relaci\'on entre $P$, $\rho$ y $T$ que describe un gas ideal, si
 La constante de los gases $R$ tambi\'en puede ser expresada como $R=c_p - c_v$, donde $c_p$ y $c_v$ son los calores espec\'ificos. El calor espec\'ifico se define como las unidades de calor necesarias para aumentar en una unidad la temperatura de un gas de masa unitaria. $c_p$ es el calor espec\'ifico a una presi\'on constante mientras que $c_v$ es el calor espec\'ifico en un volumen constante. Las unidades de calor espec\'ifico en SI son $\text{J}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$. Para que la Ecuaci\'on~\ref{idg} sea posible, se requiere que la energ\'ia molecular interna $\hat{u}$ de un gas perfecto var\'ie solo como funci\'on de la temperatura: $\hat{u}=\hat{u}(T)$. Por lo tanto el calor espec\'ifico $c_v$ var\'ia solo en funci\'on de la temperatura:
 
 $$
-
 c_v=\left( \frac{\partial \hat{u}}{\partial T}\right)_{\rho} = \frac{d \hat{u}}{dT}=c_v (T) \quad d\hat{u} = c_v (T)dT
-
 $$
 
 
@@ -387,45 +362,31 @@ $$
 De manera similar, $h$ y $c_p$ de un gas perfecto var\'ian en funci\'on de la temperatura:
 
 $$
-
 h=\hat{u} + \frac{p}{\rho}=\hat{u}+RT=h(T)
-
 $$
 
 $$
-
 c_p=\left( \frac{\partial h}{\partial T}\right)_{p} = \frac{d h}{dT}=c_p (T) \quad dh = c_p (T)dT
-
 $$
-
-
 
 La relaci\'on de los calores espec\'ificos de un gas perfecto es un par\'ametro adimensional importante en el an\'alisis de flujo compresible:
 
 $$
-
 k = \frac{c_p}{c_v}=k(T) \geq 1
-
 $$
 
 Como una primera aproximaci\'on en problemas de flujo de aire, $c_p$, $c_v$ y $k$ son tomados como constantes:
 
 $$
-
 k\approx 1.4
-
 $$
 
 $$
-
 c_v = \frac{R}{k-1} \approx 4293\ \text{ft}^2/(\text{s}^2 \cdot {}^{\circ}\text{R}) = 718\ \text{m}^2/(\text{s}^2 \cdot \text{K})
-
 $$
 
 $$
-
 c_p = \frac{kR}{k-1} \approx 6010\ \text{ft}^2/(\text{s}^2 \cdot {}^{\circ}\text{R}) = 1005\ \text{m}^2/(\text{s}^2 \cdot \text{K})
-
 $$
 
 Para todos los gases, $c_p$ y $c_v$ incrementan gradualmente con la temperatura mientras $k$ decrece gradualmente.
@@ -437,21 +398,16 @@ Para todos los gases, $c_p$ y $c_v$ incrementan gradualmente con la temperatura 
 Los l\'iquidos son considerados incompresibles por lo que su calor espec\'ifico es constante. Por lo tanto una relaci\'on de estado ideal para un l\'iquido es:
 
 $$
-
 \rho \approx \text{const} \quad c_p \approx c_v \approx \text{const} \quad dh\approx c_p dT
-
 $$
 
 En un l\'iquido, la densidad decrece un poco con la temperatura e incrementa moderadamente con la presi\'on. Si despreciamos los efectos de la temperatura, se puede establecer la siguiente relaci\'on emp\'irica entre la presi\'on y la densidad:
 
 $$
-
 \frac{p}{p_a}\approx (B+1) \left( \frac{\rho}{\rho_a} \right)^n - B
-
 $$
 
 donde $B$ y $n$ son par\'ametros adimensionales que var\'ian levemente con la temperatura, y $p_a$ y $\rho_a$ son valores est\'andar de la presi\'on y la densidad atmosf\'erica. Para el agua, $B\approx 3000$ y $n=7$.
-
 
 
 En el caso del agua de mar, por ser una mezcla de sal y agua, se requieren tres propiedades termodin\'amicas para definir su estado: presi\'on, temperatura y salinidad $\hat{S}$, esta \'ultima calculada como el peso de la sal disuelta dividido por el peso de la mezcla. La salinidad promedio del agua de mar es $0.035$ o usualmente escrita como $35$ partes por $1000$. La densidad promedio de agua de mar es $2.00\ \text{slugs/ft}^3 \approx 1030\ \text{kg/m}^3$. El agua de mar tiene tres calores espec\'ificos, todos aproximadamente iguales al del agua pura $25200\ \text{ft}^2/(\text{s}^2\cdot {}^{\circ}\text{R}) = 4210\ \text{m}^2/(\text{s}^2\cdot \text{K})$.
@@ -477,11 +433,6 @@ La \textbf{viscosidad} es una medida de la resistencia de un fluido a fluir. Est
 \label{visco0}
 
 \end{figure}
-
-
-
-
-
 
 
 Si consideramos un fluido que se mueve a una velocidad $u$ en un plano horizontal como resultado de una fuerza horizontal la cual produce un esfuerzo cortante, tenemos que el \'angulo de deformaci\'on $\delta \theta$ crece continuamente con el tiempo si $\tau$ se mantiene (ver Figura~\ref{visco}).
@@ -568,11 +519,8 @@ Si consideramos un fluido que se mueve a una velocidad $u$ en un plano horizonta
 Por lo tanto, en fluidos como el agua, el aceite o el aire, la tasa de deformaci\'on se relaciona linealmente con el esfuerzo:
 
 \begin{equation}
-
 \tau \propto \frac{\delta \theta}{\delta t}
-
 \label{vis1}
-
 \end{equation}
 
 
@@ -580,17 +528,13 @@ Por lo tanto, en fluidos como el agua, el aceite o el aire, la tasa de deformaci
 De la Figura~\ref{visco}a:
 
 $$
-
 \tan \delta \theta = \frac{\delta u \delta t}{\delta y}
-
 $$
 
 En el l\'imite infinitesimal cuando $\delta \theta$ se hace peque\~no, $\tan \delta \theta \approx \delta \theta$ y la ecuaci\'on anterior se convierte en:
 
 $$
-
 \frac{d\theta}{dt}=\frac{du}{dy}
-
 $$
 
 la cual expresa la equivalencia entre la tasa de deformaci\'on y el gradiente de velocidad. Reemplazando en la Ecuaci\'on~\ref{vis1} y teniendo en cuenta que la constante de proporcionalidad es el coeficiente de viscosidad $\mu$:
@@ -598,11 +542,8 @@ la cual expresa la equivalencia entre la tasa de deformaci\'on y el gradiente de
 
 
 \begin{equation}
-
 \tau = \mu \frac{d \theta}{d t} = \mu \frac{d u}{d y}
-
 \label{vis2}
-
 \end{equation}
 
 
@@ -675,47 +616,31 @@ Un problema cl\'asico es el flujo inducido entre una placa inferior fija y una p
 
 
 $$
-
 \frac{du}{dy}=\frac{\tau}{\mu}=\text{const}
-
 $$
 
 Integrando esta ecuaci\'on para $u$, tenemos
 
 $$
-
 u=a+by
-
 $$
 
 lo cual indica una distribuci\'on lineal de la velocidad tal como se muestra en la Figura~\ref{pla} en donde $a$ y $b$ son constantes que se eval\'uan como:
 
 $$
-
 u=
-
 \begin{cases}
-
 0 = a+b(0) & \quad \text{en}\ y=0 \\
-
 V = a+b(h) & \quad \text{en}\ y=h
-
 \end{cases}
-
 $$
 
 de donde $a=0$ y $b=V/h$. Reemplazando en la ecuaci\'on, el perfil de velocidades entre las placas est\'a dado por:
 
 \begin{equation}
-
 u=V\frac{y}{h}
-
 \label{upl}
-
 \end{equation}
-
-
-
 
 
 \subsection{El N\'umero de Reynolds}
@@ -723,11 +648,8 @@ u=V\frac{y}{h}
 El n\'umero de Reynolds $Re$ es un n\'umero adimensional que caracteriza el movimiento de un fluido y se define como:
 
 \begin{equation}
-
 Re=\frac{\rho VL}{\mu}=\frac{VL}{\nu}
-
 \label{re1}
-
 \end{equation}
 
 donde $V$ es la velocidad, $L$ es la longitud caracter\'istica del flujo y $\nu=\mu/\rho$ es la \textbf{viscosidad cinem\'atica}. La Ecuaci\'on~\ref{re1} indica que $Re$ es la relaci\'on de las fuerzas convectivas o inerciales y las fuerzas viscosas presentes en el fluido. De acuerdo con esto, $Re$ muy bajos significan flujos muy viscosos donde las fuerzas inerciales son despreciables. $Re$ moderados son flujos \textbf{laminares} que se mueven suavemente en capas paralelas. Un $Re$ alto es caracter\'istico de un flujo \textbf{turbulento}.
@@ -739,21 +661,13 @@ donde $V$ es la velocidad, $L$ es la longitud caracter\'istica del flujo y $\nu=
 La viscosidad de un gas incrementa con la temperatura. De acuerdo con esto existen dos leyes al respecto:
 
 \begin{equation}
-
 \frac{\mu}{\mu_0} \approx
-
 \begin{cases}
-
 \left( \frac{T}{T_0} \right)^n & \quad \text{ley de potencia} \\
-
 \frac{(T/T_0 )^{3/2}(T_0 + S)}{T+S} & \quad \text{ley de Sutherland}
-
 \end{cases}
-
 \label{vist}
-
 \end{equation}
-
 
 
 donde $\mu_0$ es la viscosidad a una temperatura absoluta $T_0$ (usualmente $273\ \text{K}$). Las constantes $n$ y $S$ son constantes ajustadas con base en datos. Por ejemplo para aire, $n\approx 0.7$ y $S\approx 110$.
@@ -763,11 +677,8 @@ donde $\mu_0$ es la viscosidad a una temperatura absoluta $T_0$ (usualmente $273
 En l\'iquidos, la viscosidad decrece con la temperatura de una forma casi exponencial $\mu \approx ae^{-bT}$. Con base en esta ecuaci\'on esta expresi\'on es derivada:
 
 \begin{equation}
-
 \ln \frac{\mu}{\mu_0} \approx a + b \left(\frac{T_0}{T}\right)+ c\left(\frac{T_0}{T}\right)^2
-
 \label{visf}
-
 \end{equation}
 
 
@@ -853,23 +764,15 @@ En una superficie de contacto entre dos fluidos diferentes (e.g.\ aire y agua) s
 Dos interfaces comunes son: agua-aire y mercurio-aire. Para una superficie limpia a $20\,^{\circ}\text{C}$, $\Upsilon$ es estimado igual a:
 
 \begin{equation}
-
 \Upsilon =
-
 \begin{cases}
-
 0.0050\ \text{lbf/ft} = 0.073\ \text{N/m} & \quad \text{aire-agua} \\
-
 0.033\ \text{lbf/ft} = 0.48\ \text{N/m} & \quad \text{aire-mercurio}
-
 \end{cases}
-
 \end{equation}
 
 
-
 Estos valores pueden variar considerablemente si por ejemplo la superficie contiene contaminantes como detergentes o si la temperatura del fluido cambia (e.g.\ $\Upsilon\ \downarrow$ cuando $T\ \uparrow$).
-
 
 
 Si la interfaz es curva, el balance mec\'anico muestra que existen diferencias de presi\'on en diferentes puntos sobre la superficie, en donde las presiones mayores existen sobre la parte c\'oncava de la interfaz (ver Figura~\ref{tesu}). En la Figura~\ref{tesu}a, el incremento de presi\'on al interior de la superficie es balanceada por las fuerzas de tensi\'on:
@@ -1010,9 +913,7 @@ Si la interfaz es curva, el balance mec\'anico muestra que existen diferencias d
 
 
 \begin{equation}
-
 2RL \Delta p = 2 \Upsilon L \quad \Delta p = \frac{\Upsilon}{R}
-
 \end{equation}
 
 
@@ -1022,9 +923,7 @@ en donde el peso del l\'iquido no es considerado. Al interior de una gota esf\'e
 
 
 \begin{equation}
-
 \pi R^2 \Delta p = 2 \pi R \Upsilon \quad \Delta p = \frac{2\Upsilon}{R}
-
 \end{equation}
 
 
@@ -1032,9 +931,7 @@ en donde el peso del l\'iquido no es considerado. Al interior de una gota esf\'e
 En el caso de una burbuja de jab\'on, la cual tiene una interfaz interna y externa con el aire, cuyos radios son aproximadamente iguales $R$, el balance de fuerzas es:
 
 \begin{equation}
-
 \Delta p_{\text{burbuja}} \approx 2 \Delta p_{\text{gota}} = \frac{4\Upsilon}{R}
-
 \end{equation}
 
 
@@ -1042,11 +939,8 @@ En el caso de una burbuja de jab\'on, la cual tiene una interfaz interna y exter
 Para el caso general de una interfaz curva arbitraria, cuyos radios de curvatura principales son $R_1$ y $R_2$, el balance de fuerzas normal a la superficie muestra que el incremento de presi\'on en la parte c\'oncava es:
 
 \begin{equation}
-
 \Delta p = \Upsilon (R^{-1}_1 + R^{-1}_2)
-
 \label{ts1}
-
 \end{equation}
 
 
@@ -1213,9 +1107,7 @@ La magnitud de la elevaci\'on capilar $h$ en un tubo circular se puede determina
 El peso de la columna de l\'iquido es:
 
 $$
-
 W = mg = \rho V g = \rho g (\pi R^2 h)
-
 $$
 
 
@@ -1223,9 +1115,7 @@ $$
 Igualando el peso a la componente vertical de la tensi\'on superficial:
 
 $$
-
 W=F_{\text{superficie}} \rightarrow \rho g (\pi R^2 h) = 2\pi R \Upsilon \cos \phi
-
 $$
 
 
@@ -1233,11 +1123,8 @@ $$
 Por lo tanto, la elevaci\'on capilar es:
 
 \begin{equation}
-
 h=\frac{2 \Upsilon}{\rho g R} \cos \phi
-
 \label{crise}
-
 \end{equation}
 
 
@@ -1269,11 +1156,8 @@ La \textbf{presi\'on de vapor} es la presi\'on a la cual un l\'iquido hierve y e
 
 
 \begin{equation}
-
 Ca = \frac{p_a - p_v}{\frac{1}{2}\rho V^2}
-
 \label{can}
-
 \end{equation}
 
 donde $p_a$ es la presi\'on ambiental, $p_v$ es la presi\'on de vapor, $V$ es la velocidad del flujo y $\rho$ es la densidad del fluido.
@@ -1287,11 +1171,8 @@ donde $p_a$ es la presi\'on ambiental, $p_v$ es la presi\'on de vapor, $V$ es la
 Un par\'ametro importante en el estudio de flujo compresible es la \textbf{velocidad del sonido}, definida como la velocidad a la cual una peque\~na onda de presi\'on, creada por una perturbaci\'on local, viaja a trav\'es de un medio (e.g.\ fluido). En temas futuros, veremos que con base en la termodin\'amica y el momentum, la velocidad del sonido $a$ es definida como la derivada de la presi\'on con respecto a la densidad y es proporcional al m\'odulo isentr\'opico $B$ (el cual mide la compresibilidad del fluido bajo cambios de presi\'on):
 
 \begin{equation}
-
 a^2 = \frac{B}{\rho} = \left (\frac{\partial p}{\partial \rho} \right )_s = k \left (\frac{\partial p}{\partial \rho} \right )_T
-
 \label{vso}
-
 \end{equation}
 
 
@@ -1303,17 +1184,13 @@ donde $k=\frac{c_p}{c_v}$ es la relaci\'on de calores espec\'ificos y los sub\'i
 Cuando el fluido es un gas ideal ($P=\rho RT$), usando la Ecuaci\'on~\ref{vso}, la velocidad del sonido es:
 
 \begin{equation}
-
 a^2 = k \left (\frac{\partial p}{\partial \rho} \right )_T = k \left[ \frac{\partial (\rho RT)}{\partial \rho} \right]_T = kRT
-
 \end{equation}
 
 o
 
 \begin{equation}
-
 a = \sqrt{kRT}
-
 \end{equation}
 
 
@@ -1325,15 +1202,10 @@ donde $R$ es la constante de los gases y $T$ es la temperatura absoluta.
 Otro importante par\'ametro en fluidos compresibles es el \textbf{n\'umero de Mach} definido como:
 
 \begin{equation}
-
 Ma = \frac{V}{a}
-
 \end{equation}
 
 donde $V$ es la velocidad del fluido. Note que como $Ma$ depende de $a$, la cual depende del estado del fluido, para un avi\'on que viaja a una velocidad constante $Ma$ puede ser diferente en diferentes localizaciones.
-
-
-
 
 
 \end{document}
